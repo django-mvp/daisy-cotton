@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The modal's template moves from `cotton/modal.html` to `cotton/modal/index.html`, the place every
+  other component with a directory uses. `<c-modal>` is unchanged. A project that overrides the
+  modal at `cotton/modal/index.html` now replaces it; an override at `cotton/modal.html` still
+  works, since django-cotton looks there first.
+
 ## [v0.3.0] - 2026-11-26
 
 ### Changed

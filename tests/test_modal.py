@@ -23,7 +23,8 @@ MODAL_TEMPLATE = (
     Path(next(iter(daisy_cotton.__path__))).resolve()
     / "templates"
     / "cotton"
-    / "modal.html"
+    / "modal"
+    / "index.html"
 )
 
 
