@@ -16,7 +16,7 @@ Five shapes were weighed against the containers in this package and against a re
 
 ## D2 Defaults are shared, and worked out once
 
-Blade's `@aware` documents that a parent's defaults cannot be read. django-cotton has the same timing, since the slot renders before the container's `<c-vars>`. This feature reads them anyway: when a component asks for a shared prop the page did not set, the container's `<c-vars>` default is worked out and written onto the container's attributes, so the container uses that same value when its own template renders. A generated id is therefore generated once. The prototype's tests prove it for a component in the slot and one in the container's own template.
+Blade's `@aware` documents that a parent's defaults cannot be read. django-cotton has the same timing, since the slot renders before the container's `<c-vars>`. This feature reads them anyway: when a component asks for a shared prop the page did not set, the container's `<c-vars>` default is worked out and stored as one of the container's named slots, so the container's own `<c-vars>` uses that same value and a named slot the page writes later still replaces it (D7). A generated id is therefore generated once. The prototype's tests prove it for a component in the slot and one in the container's own template.
 
 ## D3 Errors are not TemplateSyntaxError
 
