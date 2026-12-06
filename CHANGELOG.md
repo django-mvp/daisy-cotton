@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   README.
 - `tabs` takes a `name`. Each `tabs.tab` inside it that sets no name of its own is a radio tab in that
   group, so the group is named once.
+- `button`, `form.input` and `form.select` placed directly inside a `join` take daisyUI's `join-item` class on their
+  root element (the wrapping label when `start` or `end` is filled), once even when the page already gave it. A button
+  inside a dropdown inside a join does not take it.
+- `form.fieldset`'s `name` is rendered on the fieldset element.
+- Controls inside a `form.fieldset` with an id point `aria-describedby` at its description and errors, and the new
+  `described_by` tag gives those ids for your own controls.
+- `form.radio` inside a `form.fieldset` with a name takes the fieldset's name.
 
 ### Changed
 

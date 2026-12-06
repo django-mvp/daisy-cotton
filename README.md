@@ -174,6 +174,7 @@ A container is a component that shares some of its props, under a name, with the
 | `drawer` | `id` | `drawer` | `drawer.button` |
 | `megamenu` | `id` | `megamenu` | `megamenu.item` |
 | `form.fieldset` | `id`, `name`, `description`, `errors` | `fieldset` | `form.input`, `form.select`, `form.textarea`, `form.checkbox`, `form.radio`, `form.toggle`, `form.range`, `form.file_input` (`aria-describedby`), and `form.radio` (`name`) |
+| `join` | none | `join` | `button`, `form.input` and `form.select` (`join-item` on their root element, when the join is their nearest enclosing component) |
 
 For your own controls inside a `form.fieldset`, write `{% inject "fieldset" as fieldset %}` and then `aria-describedby="{% described_by fieldset %}"`: the tag gives the ids of the fieldset's description and errors, each only when the fieldset has an id and renders it.
 

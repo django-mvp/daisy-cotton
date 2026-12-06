@@ -1,4 +1,4 @@
-{# @description A group of joined items, such as buttons or an input with a button, sharing borders and rounded ends. Give each child the join-item class. Any further attributes reach the group element. #}
+{# @description A group of joined items, such as buttons or an input with a button, sharing borders and rounded ends. A button, form.input or form.select placed directly inside it joins it without the join-item class; give any other child the join-item class. Any further attributes reach the group element. #}
 {# @prop horizontal:boolean | description:"Lay the items out in a row. Accepts a breakpoint such as lg to apply it from that width up." #}
 {# @prop vertical:boolean | description:"Stack the items in a column. Accepts a breakpoint such as lg to apply it from that width up." #}
 {# @prop role:text | description:"ARIA role of the group. Leave empty for group; name the group with an aria-label attribute." #}
@@ -11,6 +11,7 @@
 {% endcomment %}
 {% load daisy_cotton %}
 <c-vars horizontal="" vertical="" role="" class:merge="join" />
+{% provide "join" %}
 <div class="{{ class }} {% if vertical %}{% responsive vertical 'join-vertical' %}{% endif %} {% if horizontal %}{% responsive horizontal 'join-horizontal' %}{% endif %}"
      role="{{ role|default:'group' }}"
      {{ attrs }}>{{ slot }}</div>
