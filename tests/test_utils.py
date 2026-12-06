@@ -286,3 +286,9 @@ class TestReadmeExample:
 
     def test_the_section_has_a_row_for_tabs(self):
         assert "`tabs`" in readme_section()
+
+
+class TestDjangoCottonCap:
+    def test_django_cotton_is_capped_below_the_next_major(self):
+        pyproject = (ROOT / "pyproject.toml").read_text()
+        assert '"django-cotton>=2.9,<3"' in pyproject
