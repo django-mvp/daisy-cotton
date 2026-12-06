@@ -33,7 +33,15 @@ class InjectError(LookupError):
 
     Not a ``TemplateSyntaxError``: django-cotton catches that inside a ``<c-vars>``
     default and prints the tag as text, which would hide the mistake.
+
+    ``template_debug`` is set so Django's template debug mode leaves the error as
+    it is. Debug mode annotates an error with its template, and a ``<c-vars>``
+    default is rendered by django-cotton's ``InlineTemplate``, which cannot
+    provide that annotation: Django would raise an ``AttributeError`` in its
+    place. Django skips the annotation when the attribute is already present.
     """
+
+    template_debug = None
 
 
 class ProvideNode(Node):

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 from django.core.exceptions import ImproperlyConfigured
-from django.template import Context
+from django.template import Context, engines
 from django.test import override_settings
 
 from daisy_cotton.utils import ComponentStack, InjectError, Provided
@@ -178,9 +178,14 @@ class TestWholeObject:
 
 
 class TestErrors:
+    @pytest.mark.parametrize("debug", [False, True], ids=["debug-off", "debug-on"])
     def test_a_prop_not_shared_raises_naming_container_name_and_props(
-        self, cotton_render_string
+        self, cotton_render_string, monkeypatch, debug
     ):
+        # Template debug mode is on in any project with DEBUG = True. Django then
+        # annotates the error with the template it came from, which a <c-vars>
+        # default cannot provide; the error must still reach the developer.
+        monkeypatch.setattr(engines["django"].engine, "debug", debug)
         with pytest.raises(
             InjectError,
             match=r"<c-shared_props.container> shares 'group' with name, id, class, "
