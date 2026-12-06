@@ -1,9 +1,12 @@
-{# @description daisyUI's radio: a native one-of-many control. type is written by the template — radio does not accept it, and a caller passing type would produce a duplicate attribute the browser resolves to the first. Give every radio in a group the same name and group them in a c-form.fieldset whose legend names the group. A control still needs a c-form.label, an aria-label or an aria-labelledby for its accessible name. See the fieldset gallery entry for labelled, disabled and invalid examples. #}
+{% load daisy_cotton %}
+{# @description daisyUI's radio: a native one-of-many control. type is written by the template — radio does not accept it, and a caller passing type would produce a duplicate attribute the browser resolves to the first. Give every radio in a group the same name and group them in a c-form.fieldset whose legend names the group. A control still needs a c-form.label, an aria-label or an aria-labelledby for its accessible name. See the fieldset gallery entry for labelled, disabled and invalid examples. Inside a form.fieldset with an id, it points aria-describedby at the fieldset's description and errors, unless given its own aria-describedby. #}
 {# @prop variant:select['neutral','primary','secondary','accent','info','success','warning','error'] | description:"Colour variant." #}
 {# @prop size:select['xs','sm','md','lg','xl'] | description:"Radio size." #}
+{# @prop name:text | description:"Group name. Defaults to the name on the enclosing form.fieldset; a name written on the radio wins." #}
 {# @prop class:text | description:"Extra classes added to the radio." #}
 {% load daisy_cotton %}
-<c-vars variant="" size="" class:merge="radio" />
+<c-vars variant="" size="" name="{% inject 'fieldset' 'name' %}" class:merge="radio" />
+{% inject "fieldset" as fieldset %}{% described_by fieldset as describedby %}
 {# djlint:off #}
-<input type="radio" class="{{ class }} {% variation variant "radio" "neutral,primary,secondary,accent,info,success,warning,error" %} {% variation size "radio" "xs,sm,md,lg,xl" %}" {{ attrs }}>
+<input type="radio" class="{{ class }} {% variation variant "radio" "neutral,primary,secondary,accent,info,success,warning,error" %} {% variation size "radio" "xs,sm,md,lg,xl" %}"{% if name %} name="{{ name }}"{% endif %} {% if describedby and "aria-describedby" not in attrs.dict %}aria-describedby="{{ describedby }}" {% endif %}{{ attrs }}>
 {# djlint:on #}
