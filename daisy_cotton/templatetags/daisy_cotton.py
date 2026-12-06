@@ -316,3 +316,22 @@ def described_by(fieldset: Any) -> str:
     if fieldset.get("errors"):
         parts.append(f"{fieldset_id}-errors")
     return " ".join(parts)
+
+
+@register.filter
+def has_class(classes: object, name: str) -> bool:
+    """Return whether ``classes``, a class attribute's value, holds the class ``name``.
+
+    Classes are compared whole, so ``join-items`` does not hold ``join-item``.
+
+    Args:
+        classes: A space-separated class string, or nothing.
+        name: One class name.
+
+    Returns:
+        True when ``name`` is one of the classes.
+
+    Example:
+        ``"btn join-item"|has_class:"join-item"`` -> ``True``
+    """
+    return name in str(classes or "").split()

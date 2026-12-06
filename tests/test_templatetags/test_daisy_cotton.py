@@ -18,6 +18,7 @@ from daisy_cotton.templatetags.daisy_cotton import (
     count_range,
     described_by,
     filter_options,
+    has_class,
     rating_items,
     responsive,
     unique_id,
@@ -297,3 +298,20 @@ class TestDescribedBy:
 
     def test_nothing_to_describe_gives_nothing(self):
         assert described_by(self._fieldset(id="f")) == ""
+
+
+class TestHasClass:
+    @pytest.mark.parametrize(
+        ("classes", "expected"),
+        [
+            ("btn join-item", True),
+            ("join-item", True),
+            ("btn\n  join-item  w-full", True),
+            ("join-items", False),
+            ("my-join-item", False),
+            ("", False),
+            (None, False),
+        ],
+    )
+    def test_matches_whole_class_names_only(self, classes, expected):
+        assert has_class(classes, "join-item") is expected

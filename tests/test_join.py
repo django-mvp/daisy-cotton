@@ -241,3 +241,19 @@ class TestJoinItems:
 
         for tag in ("button", "input", "select"):
             assert "join-item" not in soup.find(tag)["class"]
+
+    @pytest.mark.parametrize(
+        "source",
+        [
+            '<c-join><c-button class="join-items">Go</c-button></c-join>',
+            '<c-join><c-form.input class="my-join-item" /></c-join>',
+            '<c-join><c-form.select class="join-item-wide"><option>a</option>'
+            "</c-form.select></c-join>",
+        ],
+        ids=["button", "input", "select"],
+    )
+    def test_a_class_containing_the_name_does_not_count_as_join_item(
+        self, cotton_render_string_soup, source
+    ):
+        root = cotton_render_string_soup(source).find(["button", "input", "select"])
+        assert root["class"].count("join-item") == 1
