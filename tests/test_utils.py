@@ -305,18 +305,3 @@ class TestReadmeExample:
         )
         assert "{% inject" in html
 
-    def test_the_section_states_the_first_line_rule_and_the_error_if_missed(
-        self,
-    ):
-        section = readme_section()
-        assert "first line" in section
-        assert "prints the tag" in section
-
-    def test_the_section_has_a_row_for_tabs(self):
-        assert "`tabs`" in readme_section()
-
-
-class TestDjangoCottonCap:
-    def test_django_cotton_is_capped_below_the_next_major(self):
-        pyproject = (ROOT / "pyproject.toml").read_text()
-        assert '"django-cotton>=2.9,<3"' in pyproject

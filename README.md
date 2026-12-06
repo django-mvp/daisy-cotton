@@ -201,6 +201,10 @@ A component inside it reads one shared value as the default of one of its own pr
 
 A generated default such as the stepper's id is made once, so the container and every component inside it, including one in the container's own template, get the same value. `{% inject "stepper" "id" %}` is an empty string when no container shares under the name. To read every shared prop, write `{% inject "stepper" as stepper %}`: `stepper` is false when there is no container, `stepper.id` is the value, and a value written as a dynamic attribute (`:items="items"`) keeps its type. A value read in `<c-vars>` reaches the component as text. Asking for a prop the container does not share raises `InjectError`, naming the container, the name it shares under and the props it shares.
 
+A shared prop's default must not read a template variable. When a component inside the container asks for it, the default is worked out where that component sits, and the container then uses that same value, so a variable could resolve differently from the container's own place on the page. A fixed value or `{% unique_id %}` is safe.
+
+A project component that stands in for one of the containers above shares under the same name every prop the table lists for it. A stand-in for `form.fieldset` that shares only `id` stops the controls inside it rendering, with an error that names the props it does share.
+
 `{% load daisy_cotton %}` must be the **first line** of every template that uses `{% inject %}` in `<c-vars>`, before any comment, because django-cotton moves `<c-vars>` above a `{% load %}` that comes later. When it is missed, django-cotton prints the tag as text on the page (`{% inject 'stepper' 'id' %}`) instead of failing.
 
 ### How it works

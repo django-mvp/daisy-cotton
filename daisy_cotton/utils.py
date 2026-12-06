@@ -67,7 +67,14 @@ class ProvideNode(Node):
 
 
 class Provided:
-    """The props one container shares. Falsy when no container shares under the name."""
+    """The props one container shares. Falsy when no container shares under the name.
+
+    Args:
+        stack: The render stack the container was found on.
+        frame: The container's stack entry.
+        node: The container's ``{% provide %}`` declaration.
+        encloses: Whether the container is the nearest enclosing component.
+    """
 
     def __init__(
         self,
@@ -182,7 +189,17 @@ class ComponentStack:
         return cache[paths]
 
     def resolve(self, frame: dict, prop: str) -> Any:
-        """Work out one shared prop of the container on ``frame``."""
+        """Work out one shared prop of the container on ``frame``.
+
+        Args:
+            frame: The container's stack entry.
+            prop: A prop the container shares.
+
+        Returns:
+            The value written on the container's tag, else a named slot it has
+            rendered, else the value it recorded while rendering its own template,
+            else its ``<c-vars>`` default, else ``None``.
+        """
         attrs = frame["attrs"]
         # 1. Written on the container's tag, including an empty string.
         if prop in attrs.dict:
@@ -194,13 +211,9 @@ class ComponentStack:
         recorded = frame.get(VALUES_KEY)
         if recorded is not None and prop in recorded:
             return recorded[prop]
-        # 4. The container is still rendering its slot. Work its <c-vars> default out on
-        #    a copy of its attributes, because class:merge writes the merged class back
-        #    into the attributes it is given and would repeat the base classes on every
-        #    read. Store the value as one of the container's slots: django-cotton lets a
-        #    named slot override a <c-vars> default, so the container uses this same
-        #    value (a generated id is made once), and a named slot the page writes later
-        #    still replaces it.
+        # 4. Still rendering its slot: work the <c-vars> default out on a copy (class:merge
+        #    writes back) and store it as a slot, which the container's own <c-vars> takes
+        #    and a later named slot replaces. See ADR 0003.
         accessible = prop.replace("-", "_")
         for vars_node in self._vars_nodes(frame):
             copy = Attrs(dict(attrs.dict))
