@@ -1,6 +1,7 @@
-"""Tests for sharing a container's props with the components inside it (``daisy_cotton.utils``).
+"""Tests for sharing a container's props with the components inside it.
 
-The containers and readers are the components in ``tests/fixtures/shared_props``, rendered
+The mechanism is ``daisy_cotton.utils``. The containers and readers are the
+components in ``tests/fixtures/shared_props``, rendered
 through the Cotton compiler as a host project's templates would be.
 """
 
@@ -32,7 +33,8 @@ class TestNearestProvider:
 
     def test_the_nearest_container_wins_across_nesting(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
-            f'<c-{C}.container name="outer"><c-{C}.container name="inner"><c-{C}.reader />'
+            f'<c-{C}.container name="outer"><c-{C}.container name="inner">'
+            f"<c-{C}.reader />"
             f"</c-{C}.container><c-{C}.reader /></c-{C}.container>"
         )
         assert [b["data-name"] for b in soup.find_all("b")] == ["inner", "outer"]
@@ -41,7 +43,8 @@ class TestNearestProvider:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            f'<c-{C}.container name="outer"><c-{C}.unrelated name="decoy"><c-{C}.reader /></c-{C}.unrelated></c-{C}.container>'
+            f'<c-{C}.container name="outer"><c-{C}.unrelated name="decoy">'
+            f"<c-{C}.reader /></c-{C}.unrelated></c-{C}.container>"
         )
         assert soup.find("b")["data-name"] == "outer"
 
@@ -57,7 +60,8 @@ class TestTypes:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            f'<c-{C}.other_group :items="items"><c-{C}.typed_reader /></c-{C}.other_group>',
+            f'<c-{C}.other_group :items="items"><c-{C}.typed_reader />'
+            f"</c-{C}.other_group>",
             {"items": [1, 2, 3]},
         )
         assert soup.find("b")["data-type"] == "3"
@@ -88,7 +92,8 @@ class TestGeneratedDefaults:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            f'<c-{C}.container class="page"><c-{C}.reader /><c-{C}.reader /><c-{C}.reader /></c-{C}.container>'
+            f'<c-{C}.container class="page"><c-{C}.reader /><c-{C}.reader />'
+            f"<c-{C}.reader /></c-{C}.container>"
         )
         assert soup.find("div")["class"] == ["box", "page"]
 
@@ -96,7 +101,8 @@ class TestGeneratedDefaults:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            f'<c-{C}.container><c-{C}.reader /><c-slot name="id">late</c-slot></c-{C}.container>'
+            f'<c-{C}.container><c-{C}.reader /><c-slot name="id">late</c-slot>'
+            f"</c-{C}.container>"
         )
         assert soup.find("div")["id"] == "late"
 
@@ -104,7 +110,8 @@ class TestGeneratedDefaults:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            f'<c-{C}.container><c-slot name="id">early</c-slot><c-{C}.reader /></c-{C}.container>'
+            f'<c-{C}.container><c-slot name="id">early</c-slot><c-{C}.reader />'
+            f"</c-{C}.container>"
         )
         assert soup.find("b")["data-id"] == "early"
 
@@ -132,7 +139,8 @@ class TestRenderingModes:
 
     def test_the_cotton_tag_syntax(self, cotton_render_string):
         html = cotton_render_string(
-            f'{{% cotton {C}.container name="tag" %}}{{% cotton {C}.reader / %}}{{% endcotton %}}'
+            f'{{% cotton {C}.container name="tag" %}}'
+            f"{{% cotton {C}.reader / %}}{{% endcotton %}}"
         )
         assert 'data-name="tag"' in html
 
@@ -163,7 +171,8 @@ class TestWholeObject:
             f"<c-{C}.container><c-{C}.whole_reader /></c-{C}.container>"
         ).b
         far = cotton_render_string_soup(
-            f"<c-{C}.container><c-{C}.unrelated><c-{C}.whole_reader /></c-{C}.unrelated></c-{C}.container>"
+            f"<c-{C}.container><c-{C}.unrelated><c-{C}.whole_reader />"
+            f"</c-{C}.unrelated></c-{C}.container>"
         ).b
         assert (near["data-encloses"], far["data-encloses"]) == ("True", "False")
 
@@ -174,7 +183,8 @@ class TestErrors:
     ):
         with pytest.raises(
             InjectError,
-            match=r"<c-shared_props.container> shares 'group' with name, id, class, not 'size'",
+            match=r"<c-shared_props.container> shares 'group' with name, id, class, "
+            r"not 'size'",
         ):
             cotton_render_string(
                 f"<c-{C}.container><c-{C}.bad_reader /></c-{C}.container>"
@@ -195,7 +205,8 @@ class TestTabsWrappers:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            f'<c-{C}.site_tabs name="site"><c-tabs.tab text="A">a</c-tabs.tab></c-{C}.site_tabs>'
+            f'<c-{C}.site_tabs name="site"><c-tabs.tab text="A">a</c-tabs.tab>'
+            f"</c-{C}.site_tabs>"
         )
         assert radio_names(soup) == ["site"]
 
@@ -213,7 +224,8 @@ class TestTabs:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            '<c-tabs name="settings"><c-tabs.tab text="A">a</c-tabs.tab><c-tabs.tab text="B">b</c-tabs.tab></c-tabs>'
+            '<c-tabs name="settings"><c-tabs.tab text="A">a</c-tabs.tab>'
+            '<c-tabs.tab text="B">b</c-tabs.tab></c-tabs>'
         )
         assert radio_names(soup) == ["settings", "settings"]
         assert soup.find(role="tablist").get("name") is None
@@ -253,7 +265,8 @@ class TestReadmeExample:
 
     def test_the_example_renders_as_documented(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
-            '<c-stepper id="signup"><c-stepper.step text="Account" /><c-stepper.step text="Plan" /></c-stepper>'
+            '<c-stepper id="signup"><c-stepper.step text="Account" />'
+            '<c-stepper.step text="Plan" /></c-stepper>'
         )
         assert soup.find("ol")["id"] == "signup"
         assert [li["data-stepper"] for li in soup.find_all("li")] == [
@@ -277,7 +290,7 @@ class TestReadmeExample:
         )
         assert "{% inject" in html
 
-    def test_the_section_states_the_first_line_rule_and_the_error_seen_when_it_is_missed(
+    def test_the_section_states_the_first_line_rule_and_the_error_if_missed(
         self,
     ):
         section = readme_section()

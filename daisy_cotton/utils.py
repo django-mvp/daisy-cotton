@@ -1,4 +1,4 @@
-"""Package utilities: sharing a container component's props with the components inside it.
+"""Package utilities: sharing a container component's props with its components.
 
 A container declares what it shares, under a name, with ``{% provide %}`` at the top
 level of its own template. A component inside it reads one of those props with
@@ -92,7 +92,8 @@ class Provided:
         if prop not in self._node.props:
             shared = ", ".join(self._node.props) or "no props"
             raise InjectError(
-                f"<c-{self._frame['key']}> shares {self._node.name!r} with {shared}, not {prop!r}."
+                f"<c-{self._frame['key']}> shares {self._node.name!r} with {shared}, "
+                f"not {prop!r}."
             )
         return self._stack.resolve(self._frame, prop)
 
@@ -124,7 +125,8 @@ class ComponentStack:
                 except PackageNotFoundError:  # pragma: no cover
                     installed = "unknown"
                 raise ImproperlyConfigured(
-                    f"daisy-cotton cannot read django-cotton {installed}'s render stack: "
+                    f"daisy-cotton cannot read django-cotton {installed}'s render "
+                    "stack: "
                     "an entry has no key, attrs and slots. Install a django-cotton "
                     "release below 3 that daisy-cotton supports."
                 )
@@ -133,6 +135,12 @@ class ComponentStack:
         """Return what the nearest enclosing component sharing under ``name`` shares.
 
         The component asking (the top entry) is skipped.
+
+        Args:
+            name: The name a container shares under.
+
+        Returns:
+            What that container shares, false when no container does.
         """
         for index in range(len(self.entries) - 2, -1, -1):
             frame = self.entries[index]
@@ -144,7 +152,7 @@ class ComponentStack:
         return Provided()
 
     def _provides(self, frame: dict) -> dict[str, ProvideNode]:
-        """Return the names a component shares, read from its template once per container."""
+        """Return the names a component shares, read from its template once."""
         provides = frame.get(PROVIDES_KEY)
         if provides is None:
             template = self._template(frame)
@@ -156,7 +164,7 @@ class ComponentStack:
         return provides
 
     def _template(self, frame: dict):
-        """Return the compiled template of the component on ``frame``, as django-cotton loads it."""
+        """Return the compiled template of the component on ``frame``."""
         paths = CottonComponentNode._candidate_template_paths(
             frame["key"], frame["attrs"].dict.get("is")
         )
@@ -196,6 +204,7 @@ class ComponentStack:
         return None
 
     def _vars_nodes(self, frame: dict) -> list[CottonVarsNode]:
+        """Return the top-level ``<c-vars>`` nodes of the component on ``frame``."""
         return [
             node
             for node in self._template(frame).nodelist

@@ -197,6 +197,10 @@ A generated default such as the stepper's id is made once, so the container and 
 
 `{% load daisy_cotton %}` must be the **first line** of every template that uses `{% inject %}` in `<c-vars>`, before any comment, because django-cotton moves `<c-vars>` above a `{% load %}` that comes later. When it is missed, django-cotton prints the tag as text on the page (`{% inject 'stepper' 'id' %}`) instead of failing.
 
+### How it works
+
+`{% provide %}` compiles to a `ProvideNode`. `{% inject %}` asks a `ComponentStack`, the one class that reads django-cotton's render state, for the nearest enclosing component that shares under the name, and gets a `Provided` back: false when none does, indexable by prop name, with `encloses` true when the container is the component directly around the reader. All three live in `daisy_cotton.utils`. A project reads shared values through the tags and never builds them itself.
+
 ## Scope & philosophy
 
 **What this is.** One Cotton component for each base daisyUI component, and nothing else. Two exceptions: the `cotton_components` management command, which lists every Cotton component a project can render, from any package, and the `{% provide %}` and `{% inject %}` template tags, which let a component share some of its props with the components inside it (see [Sharing a container's props](#sharing-a-containers-props)). A component that daisyUI builds out of other components, or a class that only modifies another component, gets no Cotton component of its own. The validator is one such class: add it to a control through its `class`, or to the OTP's input through `input_class`. Everything here is presentation: templates configured through attributes and themed by whatever daisyUI theme the project runs.

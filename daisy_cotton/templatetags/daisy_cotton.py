@@ -231,15 +231,16 @@ def checked_value(items: list[dict[str, object]]) -> object:
 
 @register.tag
 def provide(parser, token):
-    """Share some of this component's props, under a name, with the components inside it.
+    """Share some of this component's props, under a name, with its inner components.
 
     Written at the top level of the container's template, after its ``<c-vars>``::
 
         {% provide "tabs" name %}
 
     The name is quoted; the props that follow are names of the container's own props.
-    The tag renders nothing. When used, ``{% load daisy_cotton %}`` must be the template's
-    first line, because django-cotton moves ``<c-vars>`` above any later ``{% load %}``.
+    The tag renders nothing. When used, ``{% load daisy_cotton %}`` must be the
+    template's first line, because django-cotton moves ``<c-vars>`` above any
+    later ``{% load %}``.
 
     Raises:
         TemplateSyntaxError: The name is missing or not quoted.
@@ -254,7 +255,8 @@ def provide(parser, token):
         or bits[0][-1] != bits[0][0]
     ):
         raise template.TemplateSyntaxError(
-            'provide takes a quoted name, then the props it shares: {% provide "tabs" name %}'
+            'provide takes a quoted name, then the props it shares: '
+            '{% provide "tabs" name %}'
         )
     return ProvideNode(bits[0][1:-1], tuple(bits[1:]))
 
@@ -266,7 +268,8 @@ def inject(context, name: str, prop: str | None = None):
     ``{% inject "tabs" "name" %}`` gives one value, or an empty string when no
     container shares under the name; in a ``<c-vars>`` default it reaches the component
     as text. ``{% inject "tabs" as tabs %}`` gives all of them: ``tabs`` is false when
-    there is no container, and ``tabs.name`` reads one value, typed as the page wrote it.
+    there is no container, and ``tabs.name`` reads one value, typed as the page
+    wrote it.
     ``{% load daisy_cotton %}`` must be the template's first line when this is used in
     ``<c-vars>``.
 
