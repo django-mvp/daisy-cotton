@@ -16,6 +16,7 @@ from django.template import Template, TemplateSyntaxError
 from daisy_cotton.templatetags.daisy_cotton import (
     checked_value,
     count_range,
+    described_by,
     filter_options,
     rating_items,
     responsive,
@@ -266,3 +267,33 @@ class TestProvide:
     def test_a_quoted_name_with_props_compiles_and_renders_nothing(self):
         template = Template('{% load daisy_cotton %}{% provide "tabs" name size %}')
         assert template.render(__import__("django").template.Context({})) == ""
+
+
+class TestDescribedBy:
+    @staticmethod
+    def _fieldset(**values):
+        """A stand-in for what a fieldset shares."""
+        return values
+
+    def test_description_and_errors_give_both_ids(self):
+        shared = self._fieldset(id="f", description="Help", errors=["Bad"])
+        assert described_by(shared) == "f-description f-errors"
+
+    def test_description_alone_gives_its_id_alone(self):
+        assert described_by(self._fieldset(id="f", description="Help")) == (
+            "f-description"
+        )
+
+    def test_errors_alone_give_their_id_alone(self):
+        assert described_by(self._fieldset(id="f", errors="Bad")) == "f-errors"
+
+    def test_no_id_gives_nothing(self):
+        shared = self._fieldset(id="", description="Help", errors="Bad")
+        assert described_by(shared) == ""
+
+    def test_no_fieldset_gives_nothing(self):
+        assert described_by("") == ""
+        assert described_by(None) == ""
+
+    def test_nothing_to_describe_gives_nothing(self):
+        assert described_by(self._fieldset(id="f")) == ""

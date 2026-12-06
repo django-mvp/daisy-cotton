@@ -173,6 +173,9 @@ A container is a component that shares some of its props, under a name, with the
 | `tabs` | `name` | `tabs` | `tabs.tab` |
 | `drawer` | `id` | `drawer` | `drawer.button` |
 | `megamenu` | `id` | `megamenu` | `megamenu.item` |
+| `form.fieldset` | `id`, `name`, `description`, `errors` | `fieldset` | `form.input`, `form.select`, `form.textarea`, `form.checkbox`, `form.radio`, `form.toggle`, `form.range`, `form.file_input` (`aria-describedby`), and `form.radio` (`name`) |
+
+For your own controls inside a `form.fieldset`, write `{% inject "fieldset" as fieldset %}` and then `aria-describedby="{% described_by fieldset %}"`: the tag gives the ids of the fieldset's description and errors, each only when the fieldset has an id and renders it.
 
 A value written on a component always wins over the one it would take from its container. The nearest enclosing container that shares under the name is the one read, and components in between are ignored, so a project component that wraps a container and shares under the same name stands in for it.
 

@@ -282,3 +282,36 @@ def inject(context, name: str, prop: str | None = None):
     if prop is None:
         return provided
     return provided.get(prop)
+
+
+@register.simple_tag
+def described_by(fieldset: object) -> str:
+    """Return the ``aria-describedby`` value for a control inside a fieldset.
+
+    Pass what ``{% inject "fieldset" as fieldset %}`` gave. The value names the
+    fieldset's description and errors elements, each only when the fieldset has
+    an id and renders that value, so a control never points at an id that is not
+    on the page. Use it on a project's own form controls too.
+
+    Args:
+        fieldset: The shared props of the enclosing ``form.fieldset``, false
+            when there is none.
+
+    Returns:
+        ``"<id>-description <id>-errors"`` with the parts that apply, or ``""``
+        with no fieldset, no id, or nothing to describe.
+
+    Example:
+        ``{% described_by fieldset %}`` -> ``"plan-description plan-errors"``
+    """
+    if not fieldset:
+        return ""
+    fieldset_id = fieldset.get("id")
+    if not fieldset_id:
+        return ""
+    parts = []
+    if fieldset.get("description"):
+        parts.append(f"{fieldset_id}-description")
+    if fieldset.get("errors"):
+        parts.append(f"{fieldset_id}-errors")
+    return " ".join(parts)

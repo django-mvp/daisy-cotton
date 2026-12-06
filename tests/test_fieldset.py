@@ -298,3 +298,22 @@ class TestFieldsetRadioGroup:
 
         for label in soup.find_all("label"):
             assert label.find("input", type="radio") is not None
+
+
+class TestFieldsetName:
+    def test_name_is_rendered_on_the_fieldset_element(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-form.fieldset name="plan">Body</c-form.fieldset>'
+        )
+
+        assert soup.find("fieldset")["name"] == "plan"
+
+    def test_no_name_renders_no_name_attribute(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup("<c-form.fieldset>Body</c-form.fieldset>")
+
+        assert not soup.find("fieldset").has_attr("name")
+
+    def test_name_is_rendered_once(self, cotton_render_string):
+        html = cotton_render_string('<c-form.fieldset name="plan">B</c-form.fieldset>')
+
+        assert html.count('name="plan"') == 1
