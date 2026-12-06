@@ -36,3 +36,22 @@ A component takes `join-item` only when the nearest enclosing component is the j
 ## Fieldset slots written after the controls
 
 django-cotton renders the fieldset's slot in source order before the fieldset's template. A description or errors named slot written after the controls has not rendered when they do, so they cannot reference it. Attributes, and named slots written first, are referenced. The fieldset's annotation documents it.
+
+## D1 Design review outcomes
+
+The design review found one high and three medium faults in how a container's values are read, all fixed in `plan.md` before any code:
+
+- A default worked out for a reader is stored as a slot of the container, not an attribute, because an attribute would override a named slot the page writes later in the container (the fieldset's errors would vanish).
+- The default is worked out on a copy of the container's attributes, because `class:merge` writes back into the attributes it is given.
+- A reader inside the container's own template reads values the container recorded on its stack entry when its sharing declaration rendered, not the template context, which `only` and context isolation replace.
+- Group 4 runs after Group 3, since both edit the input and select templates.
+
+Annotations for every changed component and the test locations that mirror the source tree were added to the tasks. The spec's edge case on dynamic attributes is met through the `as` form: a value read as a `<c-vars>` default is rendered to text by django-cotton, which is a property of `<c-vars>`, not of this feature.
+
+**ADR:** none — corrections to this feature's plan, nothing downstream inherits them.
+
+## D2 The mechanism is public and reads undocumented django-cotton state
+
+Two template tags let any component share props with the components inside it, built on django-cotton's render stack, which django-cotton does not document. The choice of provide/inject over the other shapes is recorded at the top of this file.
+
+**ADR:** pending — graduates at converge if it still meets the bar.

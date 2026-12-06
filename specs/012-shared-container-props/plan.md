@@ -58,13 +58,14 @@ class ComponentStack:
 - **`_resolve(frame, prop)`**, in this order:
   1. The attribute written on the container's tag (`frame["attrs"].dict`), including an empty string.
   2. A named slot the container has already rendered (`frame["slots"]`): the fieldset's description or errors given as a slot written before the controls.
-  3. The container's own template is already rendering (a component inside it, not in its slot): its resolved values are the context layer whose `"attrs"` is this entry's `Attrs` object, matched by identity.
-  4. Otherwise the container is still rendering its slot. Its top-level `CottonVarsNode`s' `extract_vars(context, attrs, slots)` gives the default, which is written onto the container's attributes (`attrs[prop] = value`) so the container uses the same value when its own `<c-vars>` runs. A prop declared in `<c-vars>` is excluded from `{{ attrs }}`, so writing it never adds an attribute to the container's element.
+  3. Values the container recorded while its own template renders. `ProvideNode.render(context)` runs at the top of the container's template, after its `<c-vars>`, and writes the resolved value of each shared prop onto the container's stack entry (the top entry at that moment) under `daisy_cotton_values`. A component inside the container's own template reads that record. It does not search the template context, which `only` and context isolation replace.
+  4. Otherwise the container is still rendering its slot. Its top-level `CottonVarsNode`s' `extract_vars(context, copy, dict(frame["slots"]))` gives the default, run on a copy of the container's `Attrs` because `class:merge` writes the merged class back into the attributes it is given and would repeat the base classes on every read. The value is written into the container's **slots** (`frame["slots"][prop] = value`), not its attributes. django-cotton lets a named slot override a `<c-vars>` default and lets an attribute override a named slot, so a value stored as a slot is used by the container's `<c-vars>` (a generated id is worked out once), and a named slot the page writes later in the container still replaces it.
 - **Render-state guard**: `ComponentStack.__init__` checks that each stack entry is a dict with `key`, `attrs` (with `.dict`) and `slots`, and raises `ImproperlyConfigured` naming django-cotton and the installed version when one is not. A test feeds it an entry of the wrong shape.
 
 ### `daisy_cotton/templatetags/daisy_cotton.py`
 
-- `{% provide "name" prop … %}`: a compile-time tag returning `ProvideNode`. A missing or unquoted name is a `TemplateSyntaxError` at compile time, where django-cotton does not swallow it.
+- `{% provide "name" prop … %}`: a compile-time tag returning `ProvideNode`. A missing or unquoted name is a `TemplateSyntaxError` at compile time, where django-cotton does not swallow it. Tag parsing and output are tested in `tests/test_templatetags/test_daisy_cotton.py`; the mechanism in `tests/test_utils.py`.
+- A single value read in `<c-vars>` reaches the component as text, because django-cotton renders a templated `<c-vars>` default to a string. A typed value (a list, an object) is read with the `as` form.
 - `{% inject "name" "prop" %}` returns one value (empty string when nothing provides the name). `{% inject "name" as var %}` stores the `Provided`. A `simple_tag(takes_context=True)`.
 - Docstrings say the library must be loaded on the template's first line when either tag is used in `<c-vars>`.
 
@@ -84,7 +85,7 @@ class ComponentStack:
 | `join.html` | `{% provide "join" %}` (shares no props: being a join is the information). |
 | `button.html`, `form/input.html`, `form/select.html` | `{% inject "join" as join %}`; add `join-item` to the root element's class when `join.encloses` and the merged class does not already contain it. |
 
-- **`{% described_by fieldset %}`** (in `daisy_cotton/templatetags/daisy_cotton.py`): returns `"<id>-description <id>-errors"`, each part only when the fieldset has an id and that value, else `""`. Eight controls share it, so it is a tag, not eight copies of the condition.
+- **`{% described_by fieldset %}`** (in `daisy_cotton/templatetags/daisy_cotton.py`, tested in `tests/test_templatetags/test_daisy_cotton.py`, which mirrors that module): returns `"<id>-description <id>-errors"`, each part only when the fieldset has an id and that value, else `""`. Eight controls share it, so it is a tag, not eight copies of the condition.
 - **Own `aria-describedby` wins**: the page's value reaches the control through `attrs` as `aria-describedby`. A control renders the fieldset's only when `attrs` carries none. Each control's test covers both.
 
 ### Package
