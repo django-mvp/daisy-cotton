@@ -1,0 +1,4 @@
+{% load daisy_cotton %}
+<c-vars name="" id="{% unique_id 'g' %}" class:merge="box" />
+{% provide "group" name id class %}
+<div id="{{ id }}" class="{{ class }}" data-name="{{ name }}">{{ slot }}<c-shared_props.own_reader /></div>

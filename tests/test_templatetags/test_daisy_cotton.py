@@ -11,6 +11,7 @@ guard. These tests cover the tags' own branches directly.
 import re
 
 import pytest
+from django.template import Template, TemplateSyntaxError
 
 from daisy_cotton.templatetags.daisy_cotton import (
     checked_value,
@@ -252,3 +253,16 @@ class TestCheckedValue:
     @pytest.mark.parametrize("value", ["", "9", "0", 0, "abc"])
     def test_gives_an_empty_string_when_nothing_is_checked(self, value):
         assert checked_value(rating_items(5, False, value)) == ""
+
+
+class TestProvide:
+    @pytest.mark.parametrize(
+        "tag", ["{% provide %}", "{% provide name %}", "{% provide 'x %}"]
+    )
+    def test_a_missing_or_unquoted_name_fails_at_compile_time(self, tag):
+        with pytest.raises(TemplateSyntaxError, match="quoted name"):
+            Template("{% load daisy_cotton %}" + tag)
+
+    def test_a_quoted_name_with_props_compiles_and_renders_nothing(self):
+        template = Template('{% load daisy_cotton %}{% provide "tabs" name size %}')
+        assert template.render(__import__("django").template.Context({})) == ""

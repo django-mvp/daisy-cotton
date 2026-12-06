@@ -1,0 +1,187 @@
+"""Tests for sharing a container's props with the components inside it (``daisy_cotton.utils``).
+
+The containers and readers are the components in ``tests/fixtures/shared_props``, rendered
+through the Cotton compiler as a host project's templates would be.
+"""
+
+import pytest
+from django.core.exceptions import ImproperlyConfigured
+from django.template import Context
+from django.test import override_settings
+
+from daisy_cotton.utils import ComponentStack, InjectError, Provided
+
+C = "shared_props"
+
+
+def radio_names(soup):
+    return [i.get("name") for i in soup.find_all("input", type="radio")]
+
+
+class TestNearestProvider:
+    def test_a_reader_takes_the_value_the_container_was_given(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container name="n1"><c-{C}.reader /></c-{C}.container>'
+        )
+        assert soup.find("b")["data-name"] == "n1"
+
+    def test_the_nearest_container_wins_across_nesting(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container name="outer"><c-{C}.container name="inner"><c-{C}.reader />'
+            f"</c-{C}.container><c-{C}.reader /></c-{C}.container>"
+        )
+        assert [b["data-name"] for b in soup.find_all("b")] == ["inner", "outer"]
+
+    def test_a_component_in_between_is_ignored_even_with_a_same_named_prop(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container name="outer"><c-{C}.unrelated name="decoy"><c-{C}.reader /></c-{C}.unrelated></c-{C}.container>'
+        )
+        assert soup.find("b")["data-name"] == "outer"
+
+    def test_an_empty_string_attribute_stays_empty(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container id=""><c-{C}.reader /></c-{C}.container>'
+        )
+        assert soup.find("b")["data-id"] == ""
+
+
+class TestTypes:
+    def test_a_dynamic_attribute_arrives_typed_through_the_as_form(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.other_group :items="items"><c-{C}.typed_reader /></c-{C}.other_group>',
+            {"items": [1, 2, 3]},
+        )
+        assert soup.find("b")["data-type"] == "3"
+
+    def test_a_dynamic_attribute_arrives_as_text_through_a_vars_default(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container :name="prefix"><c-{C}.reader /></c-{C}.container>',
+            {"prefix": 42},
+        )
+        assert soup.find("b")["data-name"] == "42"
+
+
+class TestGeneratedDefaults:
+    def test_slot_readers_and_the_own_template_reader_get_one_value(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f"<c-{C}.container><c-{C}.reader /><c-{C}.reader /></c-{C}.container>"
+        )
+        container = soup.find("div")["id"]
+        assert container.startswith("g-")
+        assert [b["data-id"] for b in soup.find_all("b")] == [container, container]
+        assert soup.find("i")["data-own-id"] == container
+
+    def test_a_page_class_on_the_container_is_not_repeated_after_many_reads(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container class="page"><c-{C}.reader /><c-{C}.reader /><c-{C}.reader /></c-{C}.container>'
+        )
+        assert soup.find("div")["class"] == ["box", "page"]
+
+    def test_a_named_slot_written_after_a_reader_still_replaces_the_worked_out_value(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container><c-{C}.reader /><c-slot name="id">late</c-slot></c-{C}.container>'
+        )
+        assert soup.find("div")["id"] == "late"
+
+    def test_a_named_slot_already_rendered_counts_as_the_containers_value(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container><c-slot name="id">early</c-slot><c-{C}.reader /></c-{C}.container>'
+        )
+        assert soup.find("b")["data-id"] == "early"
+
+
+class TestRenderingModes:
+    def test_a_reader_marked_only_still_reads(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container name="s"><c-{C}.reader only /></c-{C}.container>'
+        )
+        assert soup.find("b")["data-name"] == "s"
+
+    @override_settings(COTTON_ENABLE_CONTEXT_ISOLATION=True)
+    def test_context_isolation(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.container name="s"><c-{C}.reader /></c-{C}.container>'
+        )
+        assert soup.find("b")["data-name"] == "s"
+        assert soup.find("i")["data-own-name"] == "s"
+
+    def test_a_container_rendered_by_name(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            f'<c-component is="{C}.container" name="dyn"><c-{C}.reader /></c-component>'
+        )
+        assert soup.find("b")["data-name"] == "dyn"
+
+    def test_the_cotton_tag_syntax(self, cotton_render_string):
+        html = cotton_render_string(
+            f'{{% cotton {C}.container name="tag" %}}{{% cotton {C}.reader / %}}{{% endcotton %}}'
+        )
+        assert 'data-name="tag"' in html
+
+
+class TestWholeObject:
+    def test_the_as_form_reads_each_prop_by_name(self, cotton_render_string_soup):
+        b = cotton_render_string_soup(
+            f'<c-{C}.container name="s"><c-{C}.whole_reader /></c-{C}.container>'
+        ).b
+        assert (b["data-found"], b["data-name"]) == ("yes", "s")
+
+    def test_no_provider_gives_an_empty_value_and_a_false_object(
+        self, cotton_render_string_soup
+    ):
+        reader = cotton_render_string_soup(f"<c-{C}.whole_reader />").b
+        single = cotton_render_string_soup(f"<c-{C}.reader />").b
+        assert (reader["data-found"], reader["data-name"], reader["data-encloses"]) == (
+            "no",
+            "",
+            "False",
+        )
+        assert single["data-name"] == ""
+
+    def test_encloses_is_true_only_for_the_nearest_enclosing_component(
+        self, cotton_render_string_soup
+    ):
+        near = cotton_render_string_soup(
+            f"<c-{C}.container><c-{C}.whole_reader /></c-{C}.container>"
+        ).b
+        far = cotton_render_string_soup(
+            f"<c-{C}.container><c-{C}.unrelated><c-{C}.whole_reader /></c-{C}.unrelated></c-{C}.container>"
+        ).b
+        assert (near["data-encloses"], far["data-encloses"]) == ("True", "False")
+
+
+class TestErrors:
+    def test_a_prop_not_shared_raises_naming_container_name_and_props(
+        self, cotton_render_string
+    ):
+        with pytest.raises(
+            InjectError,
+            match=r"<c-shared_props.container> shares 'group' with name, id, class, not 'size'",
+        ):
+            cotton_render_string(
+                f"<c-{C}.container><c-{C}.bad_reader /></c-{C}.container>"
+            )
+
+    def test_a_malformed_stack_entry_raises_improperly_configured(self):
+        context = Context({"cotton_data": {"stack": [{"key": "x"}]}})
+        with pytest.raises(ImproperlyConfigured, match="django-cotton"):
+            ComponentStack(context)
+
+    def test_no_stack_finds_nothing(self):
+        found = ComponentStack(Context({})).find("group")
+        assert isinstance(found, Provided) and not found
