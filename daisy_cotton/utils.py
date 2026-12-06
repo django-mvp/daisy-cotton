@@ -1,4 +1,4 @@
-"""Share a container component's props with the components inside it.
+"""Package utilities. Sharing a container component's props with the components inside it.
 
 A container declares what it shares, under a name, with ``{% provide %}`` in its
 own template. A component inside it reads one of those props with

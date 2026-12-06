@@ -3,7 +3,7 @@
 import pytest
 from django.test import override_settings
 
-from daisy_cotton.provide import InjectError
+from daisy_cotton.utils import InjectError
 
 
 def radio_names(soup):

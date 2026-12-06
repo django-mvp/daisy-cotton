@@ -232,7 +232,7 @@ def checked_value(items: list[dict[str, object]]) -> object:
 @register.tag
 def provide(parser, token):
     """{% provide "tabs" name size %}: share these props under the name "tabs"."""
-    from daisy_cotton.provide import ProvideNode
+    from daisy_cotton.utils import ProvideNode
 
     bits = token.split_contents()[1:]
     if not bits or bits[0][0] not in "\"'":
@@ -243,7 +243,7 @@ def provide(parser, token):
 @register.simple_tag(takes_context=True)
 def inject(context, name: str, key: str | None = None):
     """{% inject "tabs" "name" %} gives one prop; {% inject "tabs" as tabs %} gives them all."""
-    from daisy_cotton.provide import find
+    from daisy_cotton.utils import find
 
     provided = find(context, name)
     if key is None:
