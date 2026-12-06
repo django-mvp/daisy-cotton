@@ -3,7 +3,7 @@
 {# @prop vertical:boolean | description:"Stack the items in a column. Accepts a breakpoint such as lg to apply it from that width up." #}
 {# @prop role:text | description:"ARIA role of the group. Leave empty for group; name the group with an aria-label attribute." #}
 {# @prop class:text | description:"Extra classes added to the group." #}
-{# @slot <button class="btn join-item">One</button><button class="btn join-item">Two</button><button class="btn join-item">Three</button> — The joined items, each carrying join-item. #}
+{# @slot <c-button>One</c-button><c-button>Two</c-button><c-button>Three</c-button> — The joined items. A button, input or select inside the join joins it without being given the join-item class. #}
 {% comment %}
   Children go straight into the group, with no wrapper, because daisyUI
   styles `.join > .join-item`. The role is written once: the caller's, else
