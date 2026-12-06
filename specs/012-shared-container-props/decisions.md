@@ -14,13 +14,19 @@ Five shapes were weighed against the containers in this package and against a re
 | Look up the nearest ancestor that was given a prop of that name (Laravel Blade's `@aware`) | Rejected. Wrappers work, but `<c-drawer id="nav"><c-card id="profile"><c-drawer.button>` would open `profile`. `id` and `name`, the props this feature shares, collide most. |
 | The container declares what it shares under a name; a component reads it by that name (Vue provide/inject, React context, django-components) | Chosen. Passes every case above, and nothing is shared unless the container says so. |
 
+**ADR:** docs/adr/0003-containers-share-props-through-cotton-render-stack.md
+
 ## D2 Defaults are shared, and worked out once
 
 Blade's `@aware` documents that a parent's defaults cannot be read. django-cotton has the same timing, since the slot renders before the container's `<c-vars>`. This feature reads them anyway: when a component asks for a shared prop the page did not set, the container's `<c-vars>` default is worked out and stored as one of the container's named slots, so the container's own `<c-vars>` uses that same value and a named slot the page writes later still replaces it (D7). A generated id is therefore generated once. The prototype's tests prove it for a component in the slot and one in the container's own template.
 
+**ADR:** docs/adr/0003-containers-share-props-through-cotton-render-stack.md
+
 ## D3 Errors are not TemplateSyntaxError
 
 django-cotton catches a `TemplateSyntaxError` raised inside a `<c-vars>` default and renders the tag as text. Asking for a prop a container does not share therefore raises an error django-cotton does not catch, so the mistake cannot pass silently.
+
+**ADR:** none — the reason is recorded in `InjectError`'s docstring beside the code, and nothing else depends on it.
 
 ## D4 Out: accordion, dock.item, multi-element controls, checkboxes
 
@@ -29,13 +35,19 @@ django-cotton catches a `TemplateSyntaxError` raised inside a `<c-vars>` default
 - `form.rating`, `form.filter`, `form.otp` and `form.calendar` render several elements; their description belongs on their own group.
 - Checkboxes in one fieldset are as often separate fields as one, so the fieldset's name goes to radios only.
 
+**ADR:** none — a scoping choice for this feature, recorded in the spec.
+
 ## D5 join-item only for the join's own items
 
 A component takes `join-item` only when the nearest enclosing component is the join. A button inside a dropdown inside a join belongs to the dropdown. The render stack says which component encloses which, so this is decidable without guessing.
 
+**ADR:** none — local to the join components and recorded in their annotations.
+
 ## D6 Fieldset slots written after the controls
 
 django-cotton renders the fieldset's slot in source order before the fieldset's template. A description or errors named slot written after the controls has not rendered when they do, so they cannot reference it. Attributes, and named slots written first, are referenced. The fieldset's annotation documents it.
+
+**ADR:** none — a documented limit of the fieldset, recorded in its annotation.
 
 ## D7 Design review outcomes
 
@@ -54,7 +66,7 @@ Annotations for every changed component and the test locations that mirror the s
 
 Two template tags let any component share props with the components inside it, built on django-cotton's render stack, which django-cotton does not document. The choice of provide/inject over the other shapes is recorded at the top of this file.
 
-**ADR:** pending — graduates at converge if it still meets the bar.
+**ADR:** docs/adr/0003-containers-share-props-through-cotton-render-stack.md
 
 ## D9 Two existing tests rewrapped for line length
 

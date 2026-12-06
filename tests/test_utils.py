@@ -88,6 +88,16 @@ class TestGeneratedDefaults:
         assert [b["data-id"] for b in soup.find_all("b")] == [container, container]
         assert soup.find("i")["data-own-id"] == container
 
+    @pytest.mark.parametrize("isolation", [False, True], ids=["shared", "isolated"])
+    def test_an_own_template_reader_alone_gets_the_containers_value(
+        self, cotton_render_string_soup, isolation
+    ):
+        # Nothing in the slot reads first, so the value can only come from what
+        # the container recorded while its own template rendered.
+        with override_settings(COTTON_ENABLE_CONTEXT_ISOLATION=isolation):
+            soup = cotton_render_string_soup(f"<c-{C}.container />")
+        assert soup.find("i")["data-own-id"] == soup.find("div")["id"]
+
     def test_a_page_class_on_the_container_is_not_repeated_after_many_reads(
         self, cotton_render_string_soup
     ):
