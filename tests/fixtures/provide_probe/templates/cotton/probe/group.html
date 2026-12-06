@@ -1,0 +1,4 @@
+{% load daisy_cotton %}
+<c-vars group="{% unique_id 'g' %}" />
+{% provide "group" group %}
+<div data-group="{{ group }}">{{ slot }}<c-probe.member /></div>

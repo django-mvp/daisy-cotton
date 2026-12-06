@@ -1,0 +1,3 @@
+{% load daisy_cotton %}
+{% inject "tabs" as tabs %}
+<b data-found="{% if tabs %}yes{% else %}no{% endif %}" data-name="{{ tabs.name }}"></b>

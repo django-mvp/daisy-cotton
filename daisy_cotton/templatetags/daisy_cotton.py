@@ -227,3 +227,25 @@ def checked_value(items: list[dict[str, object]]) -> object:
             return item["value"]
 
     return ""
+
+
+@register.tag
+def provide(parser, token):
+    """{% provide "tabs" name size %}: share these props under the name "tabs"."""
+    from daisy_cotton.provide import ProvideNode
+
+    bits = token.split_contents()[1:]
+    if not bits or bits[0][0] not in "\"'":
+        raise template.TemplateSyntaxError('provide takes a quoted name, then the props it shares: {% provide "tabs" name %}')
+    return ProvideNode(bits[0][1:-1], tuple(bits[1:]))
+
+
+@register.simple_tag(takes_context=True)
+def inject(context, name: str, key: str | None = None):
+    """{% inject "tabs" "name" %} gives one prop; {% inject "tabs" as tabs %} gives them all."""
+    from daisy_cotton.provide import find
+
+    provided = find(context, name)
+    if key is None:
+        return provided
+    return provided.get(key)

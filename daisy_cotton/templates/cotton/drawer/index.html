@@ -10,6 +10,7 @@
 {# @trigger <c-drawer.button drawer="demo-drawer">Open sidebar</c-drawer.button> — Opens the drawer whose id is demo-drawer. It sits in the page content, where the focus ring shows. #}
 {% load i18n daisy_cotton %}
 <c-vars id="" open="" placement="" class:merge="drawer" side_class="" side="" />
+{% provide "drawer" id %}
 <div class="{{ class }} {% if open %}{% responsive open 'drawer-open' %}{% endif %} {% variation placement 'drawer' 'end' %}"
      {{ attrs }}>
   <input id="{{ id }}" type="checkbox" class="drawer-toggle" aria-label="{% trans "Toggle sidebar" %}" />
