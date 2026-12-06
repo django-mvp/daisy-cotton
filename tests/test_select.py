@@ -131,7 +131,8 @@ class TestSelectWrapped:
 
     def test_inner_select_carries_no_class(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
-            '<c-form.select class="w-full"><c-slot name="start">$</c-slot></c-form.select>'
+            '<c-form.select class="w-full"><c-slot name="start">$</c-slot>'
+            "</c-form.select>"
         )
 
         assert soup.find("select").get("class") is None
@@ -145,14 +146,16 @@ class TestSelectDescribedByFieldset:
 
     def test_described_by_description_and_errors(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
-            '<c-form.fieldset id="f" description="Help" errors="Bad"><c-form.select><option>a</option></c-form.select></c-form.fieldset>'
+            '<c-form.fieldset id="f" description="Help" errors="Bad"><c-form.select>'
+            "<option>a</option></c-form.select></c-form.fieldset>"
         )
 
         assert self._control(soup)["aria-describedby"] == "f-description f-errors"
 
     def test_description_alone_gives_its_id_alone(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
-            '<c-form.fieldset id="f" description="Help"><c-form.select><option>a</option></c-form.select></c-form.fieldset>'
+            '<c-form.fieldset id="f" description="Help"><c-form.select>'
+            "<option>a</option></c-form.select></c-form.fieldset>"
         )
 
         assert self._control(soup)["aria-describedby"] == "f-description"
@@ -161,14 +164,17 @@ class TestSelectDescribedByFieldset:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            '<c-form.fieldset description="Help"><c-form.select><option>a</option></c-form.select></c-form.fieldset>'
+            '<c-form.fieldset description="Help"><c-form.select><option>a</option>'
+            "</c-form.select></c-form.fieldset>"
         )
 
         assert not self._control(soup).has_attr("aria-describedby")
 
     def test_its_own_aria_describedby_wins(self, cotton_render_string):
         html = cotton_render_string(
-            '<c-form.fieldset id="f" description="Help" errors="Bad"><c-form.select aria-describedby="mine"><option>a</option></c-form.select></c-form.fieldset>'
+            '<c-form.fieldset id="f" description="Help" errors="Bad">'
+            '<c-form.select aria-describedby="mine"><option>a</option>'
+            "</c-form.select></c-form.fieldset>"
         )
 
         assert html.count("aria-describedby=") == 1
@@ -178,14 +184,16 @@ class TestSelectDescribedByFieldset:
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup(
-            '<c-form.fieldset id="f"><c-slot name="description">Help</c-slot><c-form.select><option>a</option></c-form.select></c-form.fieldset>'
+            '<c-form.fieldset id="f"><c-slot name="description">Help</c-slot>'
+            "<c-form.select><option>a</option></c-form.select></c-form.fieldset>"
         )
 
         assert self._control(soup)["aria-describedby"] == "f-description"
 
     def test_errors_as_a_list_are_referenced(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
-            '<c-form.fieldset id="f" :errors="errors"><c-form.select><option>a</option></c-form.select></c-form.fieldset>',
+            '<c-form.fieldset id="f" :errors="errors"><c-form.select>'
+            "<option>a</option></c-form.select></c-form.fieldset>",
             {"errors": ["One", "Two"]},
         )
 
@@ -207,7 +215,8 @@ class TestSelectDescribedByInsideLabel:
     ):
         soup = cotton_render_string_soup(
             '<c-form.fieldset id="f" description="Help"><c-form.select>'
-            '<c-slot name="start">Pre</c-slot><option>a</option></c-form.select></c-form.fieldset>'
+            '<c-slot name="start">Pre</c-slot><option>a</option></c-form.select>'
+            "</c-form.fieldset>"
         )
 
         assert soup.find("label").has_attr("aria-describedby") is False
