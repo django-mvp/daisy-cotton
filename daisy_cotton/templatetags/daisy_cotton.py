@@ -255,7 +255,7 @@ def provide(parser, token):
         or bits[0][-1] != bits[0][0]
     ):
         raise template.TemplateSyntaxError(
-            'provide takes a quoted name, then the props it shares: '
+            "provide takes a quoted name, then the props it shares: "
             '{% provide "tabs" name %}'
         )
     return ProvideNode(bits[0][1:-1], tuple(bits[1:]))
