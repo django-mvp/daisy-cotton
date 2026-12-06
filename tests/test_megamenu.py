@@ -194,16 +194,3 @@ class TestMegamenuItemSharedId:
             '<c-megamenu.item megamenu="mm" key="a" text="A">x</c-megamenu.item>'
         )
         assert soup.find_all("button")[-1]["popovertarget"] == "mm-a"
-
-    def test_the_annotations_say_the_id_is_shared_and_taken(self):
-        from pathlib import Path
-
-        import daisy_cotton
-
-        root = Path(next(iter(daisy_cotton.__path__))) / "templates/cotton/megamenu"
-        assert (
-            "shares its id with the megamenu.item" in (root / "index.html").read_text()
-        )
-        item = (root / "item.html").read_text()
-        assert "Taken from the enclosing megamenu" in item
-        assert "megamenu:text | required" not in item

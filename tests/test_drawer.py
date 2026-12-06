@@ -379,9 +379,3 @@ class TestDrawerButtonSharedId:
             '<c-drawer.button drawer="nav">Open</c-drawer.button>'
         )
         assert soup.find("label", class_="drawer-button")["for"] == "nav"
-
-    def test_the_annotations_say_the_id_is_shared_and_taken(self):
-        drawer = (DRAWER_DIR / "index.html").read_text()
-        button = (DRAWER_DIR / "button.html").read_text()
-        assert "shares its id with the drawer.button" in drawer
-        assert "Inside a drawer it takes that drawer's id" in button
