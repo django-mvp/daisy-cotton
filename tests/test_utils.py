@@ -304,4 +304,3 @@ class TestReadmeExample:
             '<c-stepper id="x"><c-shared_props.no_load_reader /></c-stepper>'
         )
         assert "{% inject" in html
-

@@ -211,9 +211,9 @@ class ComponentStack:
         recorded = frame.get(VALUES_KEY)
         if recorded is not None and prop in recorded:
             return recorded[prop]
-        # 4. Still rendering its slot: work the <c-vars> default out on a copy (class:merge
-        #    writes back) and store it as a slot, which the container's own <c-vars> takes
-        #    and a later named slot replaces. See ADR 0003.
+        # 4. Still rendering its slot: work the <c-vars> default out on a copy
+        #    (class:merge writes back) and store it as a slot, which the container's
+        #    <c-vars> takes and a later named slot replaces. See ADR 0003.
         accessible = prop.replace("-", "_")
         for vars_node in self._vars_nodes(frame):
             copy = Attrs(dict(attrs.dict))
