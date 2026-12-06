@@ -87,7 +87,7 @@ class Provided:
         if prop == "encloses":
             # Django's template engine tries item lookup before attributes.
             return self.encloses
-        if self._frame is None:
+        if self._frame is None or self._node is None or self._stack is None:
             return ""
         if prop not in self._node.props:
             shared = ", ".join(self._node.props) or "no props"
