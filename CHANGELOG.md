@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The `{% provide %}` and `{% inject %}` template tags. A component shares some of its props, under a
+  name, with the components inside it, and they read them: see "Sharing a container's props" in the
+  README.
+- `tabs` takes a `name`. Each `tabs.tab` inside it that sets no name of its own is a radio tab in that
+  group, so the group is named once.
+
+### Changed
+
+- django-cotton is now required as `>=2.9,<3`. The tags read django-cotton's render state, which a
+  new major version may change.
+
 ## [v0.3.1] - 2026-12-04
 
 ### Changed

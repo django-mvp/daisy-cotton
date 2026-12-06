@@ -4,6 +4,9 @@ The containers and readers are the components in ``tests/fixtures/shared_props``
 through the Cotton compiler as a host project's templates would be.
 """
 
+import re
+from pathlib import Path
+
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 from django.template import Context
@@ -224,3 +227,62 @@ class TestTabs:
     def test_tabs_without_a_name_are_button_tabs(self, cotton_render_string_soup):
         soup = cotton_render_string_soup('<c-tabs><c-tabs.tab text="A" /></c-tabs>')
         assert soup.find("button") is not None and not radio_names(soup)
+
+
+ROOT = Path(__file__).resolve().parent.parent
+COMPONENTS = ROOT / "tests/fixtures/shared_props/templates/cotton/stepper"
+SECTION = "## Sharing a container's props"
+
+
+def readme_section() -> str:
+    text = (ROOT / "README.md").read_text()
+    start = text.index(SECTION)
+    end = text.index("\n## ", start + 1)
+    return text[start:end]
+
+
+def code_blocks(section: str) -> list[str]:
+    return re.findall(r"```django\n(.*?)```", section, flags=re.S)
+
+
+class TestReadmeExample:
+    def test_the_documented_container_and_inner_component_are_the_ones_rendered(self):
+        blocks = code_blocks(readme_section())
+        assert (COMPONENTS / "index.html").read_text() in blocks
+        assert (COMPONENTS / "step.html").read_text() in blocks
+
+    def test_the_example_renders_as_documented(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-stepper id="signup"><c-stepper.step text="Account" /><c-stepper.step text="Plan" /></c-stepper>'
+        )
+        assert soup.find("ol")["id"] == "signup"
+        assert [li["data-stepper"] for li in soup.find_all("li")] == [
+            "signup",
+            "signup",
+        ]
+
+    def test_the_example_generates_one_id_when_the_page_gives_none(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-stepper><c-stepper.step text="Account" /></c-stepper>'
+        )
+        assert soup.find("li")["data-stepper"] == soup.find("ol")["id"] != ""
+
+    def test_a_reader_missing_the_first_line_load_prints_the_tag_as_text(
+        self, cotton_render_string
+    ):
+        html = cotton_render_string(
+            '<c-stepper id="x"><c-shared_props.no_load_reader /></c-stepper>'
+        )
+        assert "{% inject" in html
+
+    def test_the_section_states_the_first_line_rule_and_the_error_seen_when_it_is_missed(
+        self,
+    ):
+        section = readme_section()
+        assert "first line" in section
+        assert "prints the tag" in section
+
+    def test_the_section_has_a_row_for_tabs(self):
+        assert "`tabs`" in readme_section()

@@ -1,0 +1,4 @@
+{% load daisy_cotton %}
+<c-vars id="{% unique_id 'stepper' %}" />
+{% provide "stepper" id %}
+<ol id="{{ id }}">{{ slot }}</ol>
