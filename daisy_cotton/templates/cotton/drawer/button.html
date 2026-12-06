@@ -1,7 +1,8 @@
-{# @description The button that opens a drawer. It is a label for the drawer's toggle checkbox, so it needs no script. Any further attributes reach the label element. #}
-{# @prop drawer:text | required | example:"nav" | description:"Id of the drawer this button opens, the same value as the drawer's id." #}
+{% load daisy_cotton %}
+{# @description The button that opens a drawer. It is a label for the drawer's toggle checkbox, so it needs no script. Any further attributes reach the label element. Inside a drawer it takes that drawer's id; give drawer to open a different one. #}
+{# @prop drawer:text | required | example:"nav" | description:"Id of the drawer this button opens, the same value as the drawer's id. Inside a drawer it is taken from that drawer, so it is only needed outside one." #}
 {# @prop class:text | description:"Extra classes added to the button." #}
 {# @slot Open sidebar — The opener's text. The focus ring shows when the opener is inside the drawer's page content. #}
 {# A label, not a button: daisyUI's focus ring targets `label.drawer-button`, and the Tab stop is the drawer's checkbox. #}
-<c-vars drawer="" class:merge="btn drawer-button" />
+<c-vars drawer="{% inject 'drawer' 'id' %}" class:merge="btn drawer-button" />
 <label for="{{ drawer }}" class="{{ class }}" {{ attrs }}>{{ slot }}</label>

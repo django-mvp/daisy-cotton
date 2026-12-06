@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `drawer.button` takes the id of the `drawer` it sits in, so it needs no `drawer` attribute inside one. Outside a
+  drawer it still needs `drawer`.
+- `megamenu.item` takes the id of the `megamenu` it sits in, so it needs no `megamenu` attribute inside one. The
+  attribute is no longer marked required, and an item outside a megamenu still needs it.
 - django-cotton is now required as `>=2.9,<3`. The tags read django-cotton's render state, which a
   new major version may change.
 

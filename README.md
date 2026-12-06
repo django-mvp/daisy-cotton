@@ -166,11 +166,13 @@ For a range the same `value` is the two dates joined with a slash, such as `2026
 
 ## Sharing a container's props
 
-A container is a component that shares some of its props, under a name, with the components inside it, so a page writes a group name or an id once, on the container. Inside a container, `tabs.tab` takes its `name` from the `tabs` row, so `<c-tabs name="settings">` names every radio tab in it.
+A container is a component that shares some of its props, under a name, with the components inside it, so a page writes a group name or an id once, on the container. Inside a container, `tabs.tab` takes its `name` from the `tabs` row, so `<c-tabs name="settings">` names every radio tab in it. In the same way a `drawer.button` inside a `<c-drawer id="nav">` opens `nav`, and a `megamenu.item` inside a `<c-megamenu id="site">` builds its button and panel ids from `site`.
 
 | Container | Shares | Name it shares under | Read by |
 |---|---|---|---|
 | `tabs` | `name` | `tabs` | `tabs.tab` |
+| `drawer` | `id` | `drawer` | `drawer.button` |
+| `megamenu` | `id` | `megamenu` | `megamenu.item` |
 
 A value written on a component always wins over the one it would take from its container. The nearest enclosing container that shares under the name is the one read, and components in between are ignored, so a project component that wraps a container and shares under the same name stands in for it.
 
