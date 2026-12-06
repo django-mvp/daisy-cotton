@@ -55,3 +55,9 @@ Annotations for every changed component and the test locations that mirror the s
 Two template tags let any component share props with the components inside it, built on django-cotton's render stack, which django-cotton does not document. The choice of provide/inject over the other shapes is recorded at the top of this file.
 
 **ADR:** pending — graduates at converge if it still meets the bar.
+
+## D9 Two existing tests rewrapped for line length
+
+`tests/test_input.py::TestInputWrapped::test_inner_input_carries_no_class` and `tests/test_select.py::TestSelectWrapped::test_inner_select_carries_no_class` had their template string split over two lines so the files pass the line-length lint after this feature's additions. The concatenated string is identical and no assertion changed.
+
+**ADR:** none — a formatting change to two tests, nothing downstream inherits it.
