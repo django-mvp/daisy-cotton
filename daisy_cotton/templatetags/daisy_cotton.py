@@ -2,6 +2,7 @@
 
 import uuid
 from collections.abc import Sequence
+from typing import Any
 
 from django import template
 
@@ -285,7 +286,7 @@ def inject(context, name: str, prop: str | None = None):
 
 
 @register.simple_tag
-def described_by(fieldset: object) -> str:
+def described_by(fieldset: Any) -> str:
     """Return the ``aria-describedby`` value for a control inside a fieldset.
 
     Pass what ``{% inject "fieldset" as fieldset %}`` gave. The value names the
