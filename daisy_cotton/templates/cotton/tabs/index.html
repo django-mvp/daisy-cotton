@@ -4,10 +4,12 @@
 {# @prop border:boolean | description:"Draw a border under the tabs." #}
 {# @prop lift:boolean | description:"Lift the active tab above the row." #}
 {# @prop placement:select['top','bottom'] | description:"Whether the tabs sit above or below their content." #}
+{# @prop name:text | description:"Name shared by the radio tabs inside. Each tabs.tab that sets no name of its own takes this one, so a set of radio tabs is named once here." #}
 {# @prop links:boolean | description:"Set when every tab is a link, so the row is plain navigation and not a tablist." #}
 {# @prop class:text | description:"Extra classes added to the tabs." #}
 {# @slot <c-tabs.tab text="Overview" active /><c-tabs.tab text="Usage" /><c-tabs.tab text="Archived" disabled /> — The tabs, as tabs.tab components. #}
 {% load daisy_cotton %}
-<c-vars size box border lift placement links="" class:merge="tabs" />
+<c-vars size box border lift placement links="" name="" class:merge="tabs" />
+{% provide "tabs" name %}
 <div {% if not links %}role="tablist" {% endif %}class="{{ class }}{% if box %} tabs-box{% endif %}{% if border %} tabs-border{% endif %}{% if lift %} tabs-lift{% endif %} {% variation size "tabs" "xs,sm,md,lg,xl" %} {% variation placement "tabs" "top,bottom" %}"
      {{ attrs }}>{{ slot }}</div>

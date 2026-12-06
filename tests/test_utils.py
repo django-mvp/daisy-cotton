@@ -185,3 +185,42 @@ class TestErrors:
     def test_no_stack_finds_nothing(self):
         found = ComponentStack(Context({})).find("group")
         assert isinstance(found, Provided) and not found
+
+
+class TestTabsWrappers:
+    def test_a_wrapper_that_shares_tabs_name_gives_its_tabs_that_name(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.site_tabs name="site"><c-tabs.tab text="A">a</c-tabs.tab></c-{C}.site_tabs>'
+        )
+        assert radio_names(soup) == ["site"]
+
+    def test_a_wrapper_that_shares_nothing_leaves_button_tabs(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            f'<c-{C}.plain_tabs name="site"><c-tabs.tab text="A" /></c-{C}.plain_tabs>'
+        )
+        assert not radio_names(soup) and soup.find("button") is not None
+
+
+class TestTabs:
+    def test_every_tab_is_a_radio_named_by_the_tabs_and_the_tabs_element_has_no_name(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-tabs name="settings"><c-tabs.tab text="A">a</c-tabs.tab><c-tabs.tab text="B">b</c-tabs.tab></c-tabs>'
+        )
+        assert radio_names(soup) == ["settings", "settings"]
+        assert soup.find(role="tablist").get("name") is None
+
+    def test_a_tab_keeps_its_own_name(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-tabs name="s"><c-tabs.tab name="o" text="A">a</c-tabs.tab></c-tabs>'
+        )
+        assert radio_names(soup) == ["o"]
+
+    def test_tabs_without_a_name_are_button_tabs(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup('<c-tabs><c-tabs.tab text="A" /></c-tabs>')
+        assert soup.find("button") is not None and not radio_names(soup)
