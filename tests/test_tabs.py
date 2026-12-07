@@ -222,3 +222,55 @@ class TestTabsPageContext:
         soup = cotton_render_string_soup('<c-tabs.tab text="A" />', {"href": "/leak"})
         assert soup.a is None
         assert soup.button is not None
+
+
+def _radio_names(soup):
+    return [i.get("name") for i in soup.find_all("input", type="radio")]
+
+
+class TestTabsSharedName:
+    def test_the_name_reaches_every_tab_and_not_the_tabs_element(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-tabs name="settings"><c-tabs.tab text="A">a</c-tabs.tab>'
+            '<c-tabs.tab text="B">b</c-tabs.tab></c-tabs>'
+        )
+        assert _radio_names(soup) == ["settings", "settings"]
+        assert soup.find(role="tablist").get("name") is None
+
+    def test_a_tabs_own_name_wins(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-tabs name="s"><c-tabs.tab text="A">a</c-tabs.tab>'
+            '<c-tabs.tab name="own" text="B">b</c-tabs.tab></c-tabs>'
+        )
+        assert _radio_names(soup) == ["s", "own"]
+
+    def test_unnamed_tabs_render_as_buttons_as_today(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-tabs><c-tabs.tab text="A" /><c-tabs.tab text="B" /></c-tabs>'
+        )
+        assert len(soup.find_all("button")) == 2
+        assert _radio_names(soup) == []
+
+    def test_a_tooltip_between_tabs_and_tab_does_not_matter(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-tabs name="s"><c-tooltip tip="Hint">'
+            '<c-tabs.tab text="A">a</c-tabs.tab></c-tooltip></c-tabs>'
+        )
+        assert _radio_names(soup) == ["s"]
+
+    def test_nested_tabs_take_the_nearest_name(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-tabs name="outer"><c-tabs.tab text="A">'
+            '<c-tabs name="inner"><c-tabs.tab text="B">b</c-tabs.tab></c-tabs>'
+            '</c-tabs.tab><c-tabs.tab text="C">c</c-tabs.tab></c-tabs>'
+        )
+        assert _radio_names(soup) == ["outer", "inner", "outer"]
+
+    def test_a_tab_outside_tabs_renders_as_today(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup('<c-tabs.tab text="A" />')
+        assert soup.find("button") is not None
+        assert _radio_names(soup) == []

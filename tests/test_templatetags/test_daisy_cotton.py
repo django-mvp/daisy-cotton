@@ -11,11 +11,14 @@ guard. These tests cover the tags' own branches directly.
 import re
 
 import pytest
+from django.template import Template, TemplateSyntaxError
 
 from daisy_cotton.templatetags.daisy_cotton import (
     checked_value,
     count_range,
+    described_by,
     filter_options,
+    has_class,
     rating_items,
     responsive,
     unique_id,
@@ -252,3 +255,63 @@ class TestCheckedValue:
     @pytest.mark.parametrize("value", ["", "9", "0", 0, "abc"])
     def test_gives_an_empty_string_when_nothing_is_checked(self, value):
         assert checked_value(rating_items(5, False, value)) == ""
+
+
+class TestProvide:
+    @pytest.mark.parametrize(
+        "tag", ["{% provide %}", "{% provide name %}", "{% provide 'x %}"]
+    )
+    def test_a_missing_or_unquoted_name_fails_at_compile_time(self, tag):
+        with pytest.raises(TemplateSyntaxError, match="quoted name"):
+            Template("{% load daisy_cotton %}" + tag)
+
+    def test_a_quoted_name_with_props_compiles_and_renders_nothing(self):
+        template = Template('{% load daisy_cotton %}{% provide "tabs" name size %}')
+        assert template.render(__import__("django").template.Context({})) == ""
+
+
+class TestDescribedBy:
+    @staticmethod
+    def _fieldset(**values):
+        """A stand-in for what a fieldset shares."""
+        return values
+
+    def test_description_and_errors_give_both_ids(self):
+        shared = self._fieldset(id="f", description="Help", errors=["Bad"])
+        assert described_by(shared) == "f-description f-errors"
+
+    def test_description_alone_gives_its_id_alone(self):
+        assert described_by(self._fieldset(id="f", description="Help")) == (
+            "f-description"
+        )
+
+    def test_errors_alone_give_their_id_alone(self):
+        assert described_by(self._fieldset(id="f", errors="Bad")) == "f-errors"
+
+    def test_no_id_gives_nothing(self):
+        shared = self._fieldset(id="", description="Help", errors="Bad")
+        assert described_by(shared) == ""
+
+    def test_no_fieldset_gives_nothing(self):
+        assert described_by("") == ""
+        assert described_by(None) == ""
+
+    def test_nothing_to_describe_gives_nothing(self):
+        assert described_by(self._fieldset(id="f")) == ""
+
+
+class TestHasClass:
+    @pytest.mark.parametrize(
+        ("classes", "expected"),
+        [
+            ("btn join-item", True),
+            ("join-item", True),
+            ("btn\n  join-item  w-full", True),
+            ("join-items", False),
+            ("my-join-item", False),
+            ("", False),
+            (None, False),
+        ],
+    )
+    def test_matches_whole_class_names_only(self, classes, expected):
+        assert has_class(classes, "join-item") is expected

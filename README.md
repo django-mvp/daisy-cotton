@@ -164,9 +164,56 @@ Cally does not write to a form itself. Its `change` event carries the chosen dat
 
 For a range the same `value` is the two dates joined with a slash, such as `2026-09-01/2026-09-07`.
 
+## Sharing a container's props
+
+A container is a component that shares some of its props, under a name, with the components inside it, so a page writes a group name or an id once, on the container. Inside a container, `tabs.tab` takes its `name` from the `tabs` row, so `<c-tabs name="settings">` names every radio tab in it. In the same way a `drawer.button` inside a `<c-drawer id="nav">` opens `nav`, and a `megamenu.item` inside a `<c-megamenu id="site">` builds its button and panel ids from `site`.
+
+| Container | Shares | Name it shares under | Read by |
+|---|---|---|---|
+| `tabs` | `name` | `tabs` | `tabs.tab` |
+| `drawer` | `id` | `drawer` | `drawer.button` |
+| `megamenu` | `id` | `megamenu` | `megamenu.item` |
+| `form.fieldset` | `id`, `name`, `description`, `errors` | `fieldset` | `form.input`, `form.select`, `form.textarea`, `form.checkbox`, `form.radio`, `form.toggle`, `form.range`, `form.file_input` (`aria-describedby`), and `form.radio` (`name`) |
+| `join` | none | `join` | `button`, `form.input` and `form.select` (`join-item` on their root element, when the join is their nearest enclosing component) |
+
+For your own controls inside a `form.fieldset`, write `{% inject "fieldset" as fieldset %}` and then `aria-describedby="{% described_by fieldset %}"`: the tag gives the ids of the fieldset's description and errors, each only when the fieldset has an id and renders it.
+
+A value written on a component always wins over the one it would take from its container. The nearest enclosing container that shares under the name is the one read, and components in between are ignored, so a project component that wraps a container and shares under the same name stands in for it.
+
+### Building your own
+
+A container writes `{% provide %}` at the top level of its template, after its `<c-vars>`, with the name it shares under (quoted) and the names of its own props:
+
+```django
+{% load daisy_cotton %}
+<c-vars id="{% unique_id 'stepper' %}" />
+{% provide "stepper" id %}
+<ol id="{{ id }}">{{ slot }}</ol>
+```
+
+A component inside it reads one shared value as the default of one of its own props with `{% inject %}`:
+
+```django
+{% load daisy_cotton %}
+<c-vars stepper="{% inject 'stepper' 'id' %}" text />
+<li data-stepper="{{ stepper }}">{{ text }}</li>
+```
+
+A generated default such as the stepper's id is made once, so the container and every component inside it, including one in the container's own template, get the same value. `{% inject "stepper" "id" %}` is an empty string when no container shares under the name. To read every shared prop, write `{% inject "stepper" as stepper %}`: `stepper` is false when there is no container, `stepper.id` is the value, and a value written as a dynamic attribute (`:items="items"`) keeps its type. A value read in `<c-vars>` reaches the component as text. Asking for a prop the container does not share raises `InjectError`, naming the container, the name it shares under and the props it shares.
+
+A shared prop's default must not read a template variable. When a component inside the container asks for it, the default is worked out where that component sits, and the container then uses that same value, so a variable could resolve differently from the container's own place on the page. A fixed value or `{% unique_id %}` is safe.
+
+A project component that stands in for one of the containers above shares under the same name every prop the table lists for it. A stand-in for `form.fieldset` that shares only `id` stops the controls inside it rendering, with an error that names the props it does share.
+
+`{% load daisy_cotton %}` must be the **first line** of every template that uses `{% inject %}` in `<c-vars>`, before any comment, because django-cotton moves `<c-vars>` above a `{% load %}` that comes later. When it is missed, django-cotton prints the tag as text on the page (`{% inject 'stepper' 'id' %}`) instead of failing.
+
+### How it works
+
+`{% provide %}` compiles to a `ProvideNode`. `{% inject %}` asks a `ComponentStack`, the one class that reads django-cotton's render state, for the nearest enclosing component that shares under the name, and gets a `Provided` back: false when none does, indexable by prop name, with `encloses` true when the container is the component directly around the reader. All three live in `daisy_cotton.utils`. A project reads shared values through the tags and never builds them itself.
+
 ## Scope & philosophy
 
-**What this is.** One Cotton component for each base daisyUI component, and nothing else. One exception: the `cotton_components` management command, which lists every Cotton component a project can render, from any package. A component that daisyUI builds out of other components, or a class that only modifies another component, gets no Cotton component of its own. The validator is one such class: add it to a control through its `class`, or to the OTP's input through `input_class`. Everything here is presentation: templates configured through attributes and themed by whatever daisyUI theme the project runs.
+**What this is.** One Cotton component for each base daisyUI component, and nothing else. Two exceptions: the `cotton_components` management command, which lists every Cotton component a project can render, from any package, and the `{% provide %}` and `{% inject %}` template tags, which let a component share some of its props with the components inside it (see [Sharing a container's props](#sharing-a-containers-props)). A component that daisyUI builds out of other components, or a class that only modifies another component, gets no Cotton component of its own. The validator is one such class: add it to a control through its `class`, or to the OTP's input through `input_class`. Everything here is presentation: templates configured through attributes and themed by whatever daisyUI theme the project runs.
 
 **What this deliberately is not.**
 

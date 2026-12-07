@@ -345,3 +345,37 @@ class TestDrawerAnnotations:
 
     def test_button_documents_class_and_the_focus_ring_condition(self, button):
         assert "class" in {p.clean_name for p in button.props}
+
+
+class TestDrawerButtonSharedId:
+    def test_a_button_in_a_drawer_opens_it_by_the_drawers_id(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-drawer id="nav"><c-drawer.button>Open</c-drawer.button></c-drawer>'
+        )
+        assert soup.find("label", class_="drawer-button")["for"] == "nav"
+
+    def test_a_component_between_drawer_and_button_does_not_matter(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-drawer id="nav"><c-card id="profile">'
+            "<c-drawer.button>Open</c-drawer.button></c-card></c-drawer>"
+        )
+        assert soup.find("label", class_="drawer-button")["for"] == "nav"
+
+    def test_a_buttons_own_drawer_wins(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-drawer id="nav"><c-drawer.button drawer="other">Open'
+            "</c-drawer.button></c-drawer>"
+        )
+        assert soup.find("label", class_="drawer-button")["for"] == "other"
+
+    def test_a_button_outside_a_drawer_renders_as_today(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-drawer.button drawer="nav">Open</c-drawer.button>'
+        )
+        assert soup.find("label", class_="drawer-button")["for"] == "nav"

@@ -2,6 +2,7 @@
 
 import uuid
 from collections.abc import Sequence
+from typing import Any
 
 from django import template
 
@@ -227,3 +228,110 @@ def checked_value(items: list[dict[str, object]]) -> object:
             return item["value"]
 
     return ""
+
+
+@register.tag
+def provide(parser, token):
+    """Share some of this component's props, under a name, with its inner components.
+
+    Written at the top level of the container's template, after its ``<c-vars>``::
+
+        {% provide "tabs" name %}
+
+    The name is quoted; the props that follow are names of the container's own props.
+    The tag renders nothing. When used, ``{% load daisy_cotton %}`` must be the
+    template's first line, because django-cotton moves ``<c-vars>`` above any
+    later ``{% load %}``.
+
+    Raises:
+        TemplateSyntaxError: The name is missing or not quoted.
+    """
+    from daisy_cotton.utils import ProvideNode
+
+    bits = token.split_contents()[1:]
+    if (
+        not bits
+        or len(bits[0]) < 3
+        or bits[0][0] not in "\"'"
+        or bits[0][-1] != bits[0][0]
+    ):
+        raise template.TemplateSyntaxError(
+            "provide takes a quoted name, then the props it shares: "
+            '{% provide "tabs" name %}'
+        )
+    return ProvideNode(bits[0][1:-1], tuple(bits[1:]))
+
+
+@register.simple_tag(takes_context=True)
+def inject(context, name: str, prop: str | None = None):
+    """Read a prop shared by the nearest enclosing container sharing under ``name``.
+
+    ``{% inject "tabs" "name" %}`` gives one value, or an empty string when no
+    container shares under the name; in a ``<c-vars>`` default it reaches the component
+    as text. ``{% inject "tabs" as tabs %}`` gives all of them: ``tabs`` is false when
+    there is no container, and ``tabs.name`` reads one value, typed as the page
+    wrote it.
+    ``{% load daisy_cotton %}`` must be the template's first line when this is used in
+    ``<c-vars>``.
+
+    Raises:
+        InjectError: The container does not share ``prop``.
+    """
+    from daisy_cotton.utils import ComponentStack
+
+    provided = ComponentStack(context).find(name)
+    if prop is None:
+        return provided
+    return provided.get(prop)
+
+
+@register.simple_tag
+def described_by(fieldset: Any) -> str:
+    """Return the ``aria-describedby`` value for a control inside a fieldset.
+
+    Pass what ``{% inject "fieldset" as fieldset %}`` gave. The value names the
+    fieldset's description and errors elements, each only when the fieldset has
+    an id and renders that value, so a control never points at an id that is not
+    on the page. Use it on a project's own form controls too.
+
+    Args:
+        fieldset: The shared props of the enclosing ``form.fieldset``, false
+            when there is none.
+
+    Returns:
+        ``"<id>-description <id>-errors"`` with the parts that apply, or ``""``
+        with no fieldset, no id, or nothing to describe.
+
+    Example:
+        ``{% described_by fieldset %}`` -> ``"plan-description plan-errors"``
+    """
+    if not fieldset:
+        return ""
+    fieldset_id = fieldset.get("id")
+    if not fieldset_id:
+        return ""
+    parts = []
+    if fieldset.get("description"):
+        parts.append(f"{fieldset_id}-description")
+    if fieldset.get("errors"):
+        parts.append(f"{fieldset_id}-errors")
+    return " ".join(parts)
+
+
+@register.filter
+def has_class(classes: object, name: str) -> bool:
+    """Return whether ``classes``, a class attribute's value, holds the class ``name``.
+
+    Classes are compared whole, so ``join-items`` does not hold ``join-item``.
+
+    Args:
+        classes: A space-separated class string, or nothing.
+        name: One class name.
+
+    Returns:
+        True when ``name`` is one of the classes.
+
+    Example:
+        ``"btn join-item"|has_class:"join-item"`` -> ``True``
+    """
+    return name in str(classes or "").split()

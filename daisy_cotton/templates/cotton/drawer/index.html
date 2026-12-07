@@ -1,5 +1,5 @@
-{# @description A sidebar drawer around the page. The default slot is the page, the side slot is the sidebar, and a checkbox toggles it. In the gallery, set id to demo-drawer so the opener in the trigger opens this drawer. #}
-{# @prop id:text | required | example:"nav" | description:"Id of the drawer's toggle checkbox. A drawer.button opens the drawer through this id, so it must be unique on the page." #}
+{# @description A sidebar drawer around the page. It shares its id with the drawer.button components inside it, so they open it without being given the id. The default slot is the page, the side slot is the sidebar, and a checkbox toggles it. In the gallery, set id to demo-drawer so the opener in the trigger opens this drawer. #}
+{# @prop id:text | required | example:"nav" | description:"Id of the drawer's toggle checkbox. A drawer.button opens the drawer through this id, and a drawer.button inside the drawer takes it from here, so it must be unique on the page." #}
 {# @prop open:boolean | description:"Keep the sidebar open beside the page. Accepts a breakpoint such as lg to keep it open from that width up." #}
 {# @prop placement:select['end'] | description:"Put the sidebar on the end side. Leave empty for the start side." #}
 {# @prop class:text | description:"Extra classes added to the drawer." #}
@@ -10,6 +10,7 @@
 {# @trigger <c-drawer.button drawer="demo-drawer">Open sidebar</c-drawer.button> — Opens the drawer whose id is demo-drawer. It sits in the page content, where the focus ring shows. #}
 {% load i18n daisy_cotton %}
 <c-vars id="" open="" placement="" class:merge="drawer" side_class="" side="" />
+{% provide "drawer" id %}
 <div class="{{ class }} {% if open %}{% responsive open 'drawer-open' %}{% endif %} {% variation placement 'drawer' 'end' %}"
      {{ attrs }}>
   <input id="{{ id }}" type="checkbox" class="drawer-toggle" aria-label="{% trans "Toggle sidebar" %}" />

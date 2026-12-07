@@ -174,3 +174,86 @@ class TestJoinAnnotations:
 
     def test_the_default_slot_holds_three_join_item_buttons(self, parsed):
         assert len(parsed.slots) == 1
+
+
+class TestJoinItems:
+    @pytest.fixture
+    def joined(self, cotton_render_string_soup):
+        return cotton_render_string_soup(
+            "<c-join>"
+            "<c-button>Go</c-button>"
+            "<c-form.input />"
+            "<c-form.select><option>a</option></c-form.select>"
+            "</c-join>"
+        )
+
+    def test_each_item_root_has_join_item_once(self, joined):
+        for tag in ("button", "input", "select"):
+            element = joined.find(tag)
+            assert element["class"].count("join-item") == 1
+
+    def test_a_given_join_item_class_is_not_doubled(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-join><c-button class="join-item">Go</c-button>'
+            '<c-form.input class="join-item" />'
+            '<c-form.select class="join-item"><option>a</option></c-form.select>'
+            "</c-join>"
+        )
+
+        for tag in ("button", "input", "select"):
+            assert soup.find(tag)["class"].count("join-item") == 1
+
+    def test_wrapped_input_and_select_carry_it_on_the_label(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            "<c-join>"
+            '<c-form.input><c-slot name="start">@</c-slot></c-form.input>'
+            '<c-form.select><c-slot name="end">!</c-slot>'
+            "<option>a</option></c-form.select></c-join>"
+        )
+
+        labels = soup.find_all("label")
+        assert len(labels) == 2
+        for label in labels:
+            assert label["class"].count("join-item") == 1
+        assert "join-item" not in soup.find("input").get("class", [])
+        assert "join-item" not in soup.find("select").get("class", [])
+
+    def test_a_button_inside_a_dropdown_inside_a_join_has_no_join_item(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            "<c-join><c-dropdown><c-button>Inner</c-button></c-dropdown></c-join>"
+        )
+
+        assert all(
+            "join-item" not in b.get("class", []) for b in soup.find_all("button")
+        )
+
+    def test_the_three_outside_a_join_have_no_join_item(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            "<c-button>Go</c-button><c-form.input />"
+            "<c-form.select><option>a</option></c-form.select>"
+        )
+
+        for tag in ("button", "input", "select"):
+            assert "join-item" not in soup.find(tag)["class"]
+
+    @pytest.mark.parametrize(
+        "source",
+        [
+            '<c-join><c-button class="join-items">Go</c-button></c-join>',
+            '<c-join><c-form.input class="my-join-item" /></c-join>',
+            '<c-join><c-form.select class="join-item-wide"><option>a</option>'
+            "</c-form.select></c-join>",
+        ],
+        ids=["button", "input", "select"],
+    )
+    def test_a_class_containing_the_name_does_not_count_as_join_item(
+        self, cotton_render_string_soup, source
+    ):
+        root = cotton_render_string_soup(source).find(["button", "input", "select"])
+        assert root["class"].count("join-item") == 1

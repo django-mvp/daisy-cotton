@@ -1,0 +1,3 @@
+{% load daisy_cotton %}
+<c-vars stepper="{% inject 'stepper' 'id' %}" text />
+<li data-stepper="{{ stepper }}">{{ text }}</li>
