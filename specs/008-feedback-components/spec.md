@@ -66,6 +66,7 @@ A developer shows the result of an action, such as "Saved" or "Payment failed", 
 5. **Given** `icon="..."`, **When** it renders, **Then** `<c-icon>` draws the icon before the content and the icon is hidden from assistive technology. **Given** no `icon`, whatever the `variant`, **Then** no icon is drawn.
 6. **Given** `dismissible`, **When** it renders, **Then** a `<c-button>` dismiss control follows the content with the translatable accessible name "Dismiss", and in a browser with Alpine.js loaded, activating it by pointer or keyboard removes the alert.
 7. **Given** `class="mt-4" data-test="x"`, **When** it renders, **Then** `mt-4` is in the root's own class list and `data-test="x"` is on the root.
+   **Given** `title="Trial ending"`, **When** it renders, **Then** the title is a `<p class="font-semibold">` above the message, both inside one `<div>` after any icon, and the root carries `items-start`. **Given** no `title`, **Then** the markup is unchanged. The title is a paragraph, not a heading, because the component cannot know the page's heading level.
 8. **Given** the alert's gallery entry, **When** a developer opens it, **Then** every colour, every style (plain, soft, outline, dash), both directions, a responsive direction, an alert with an icon and a dismissible alert are shown.
 
 ---

@@ -68,7 +68,7 @@ Shared rules, applied everywhere below:
 
 ### Navbar (US2)
 
-`navbar.html` — a single file, no parts. `<nav class="navbar {class}" aria-label=… {{ attrs }}>`, then `<div class="navbar-start">{{ start }}</div>` only when `start` is given, likewise `center` and `end`, then `{{ slot }}`. `<c-vars class aria-label start="" center="" end="" />`: the empty defaults stop a page-context variable of the same name from emitting a section, and a real named slot still wins (D7). Named slots `start`, `center`, `end`.
+`navbar.html` — a single file, no parts. `<nav class="navbar {class}" aria-label=… {{ attrs }}>`, then `<div class="navbar-start {start_class}">{{ start }}</div>` only when `start` is given, likewise `center` and `end`. The root element comes from `tag` through the `one_of` template tag, so only `nav`, `header` and `div` are written, and the default name is written only on a `nav`. There is no default slot. `<c-vars class aria-label tag="nav" start="" center="" end="" start_class="" center_class="" end_class="" />`: the empty defaults stop a page-context variable of the same name from emitting a section, and a real named slot still wins (D7). Named slots `start`, `center`, `end`.
 
 ### Link and breadcrumbs (US3)
 

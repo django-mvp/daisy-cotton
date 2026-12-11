@@ -16,6 +16,7 @@ from daisy_cotton.templatetags.daisy_cotton import (
     checked_value,
     count_range,
     filter_options,
+    one_of,
     rating_items,
     responsive,
     unique_id,
@@ -252,3 +253,18 @@ class TestCheckedValue:
     @pytest.mark.parametrize("value", ["", "9", "0", 0, "abc"])
     def test_gives_an_empty_string_when_nothing_is_checked(self, value):
         assert checked_value(rating_items(5, False, value)) == ""
+
+
+class TestOneOf:
+    def test_a_listed_value_is_returned(self):
+        assert one_of("header", "nav,header,div", "nav") == "header"
+
+    def test_a_value_not_listed_gives_the_default(self):
+        assert one_of("section", "nav,header,div", "nav") == "nav"
+
+    def test_an_empty_or_missing_value_gives_the_default(self):
+        assert one_of("", "nav,header,div", "nav") == "nav"
+        assert one_of(None, "nav,header,div", "nav") == "nav"
+
+    def test_the_allowed_values_may_be_a_sequence(self):
+        assert one_of("div", ["nav", "div"], "nav") == "div"

@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `<c-alert>` takes a `title`: a short semibold title above the message, with the icon aligned to
+  the top. Without it the alert is unchanged.
+- `<c-hero>` takes an `overlay_class`: classes added to the overlay, such as `bg-neutral/40` to
+  change how strongly it dims. Giving it draws the overlay, so `overlay` is not needed with it.
+- `<c-navbar>` takes `start_class`, `center_class` and `end_class`, classes added to the matching
+  section, such as `w-auto grow min-w-0` on the start section.
+- `<c-navbar>` takes a `tag`: `nav` (the default), `header` or `div`. Any other value renders a
+  `nav`. The default accessible name "Main" is written only on a `nav`, and an `aria-label` you
+  give is written on every element. Use `header` or `div` for a bar that holds no navigation.
+
+### Removed
+
+- **Breaking:** `<c-navbar>` no longer has a default slot. Content there sat outside the start,
+  center and end sections and broke the bar's alignment. A bar that put content in the default
+  slot now renders without it: move that content into the `start`, `center` or `end` slot.
+
 ## [v0.3.1] - 2026-12-04
 
 ### Changed

@@ -63,6 +63,28 @@ def variation(var: object, klass: str, allowed: str | Sequence[str]) -> str:
 
 
 @register.simple_tag
+def one_of(value: object, allowed: str | Sequence[str], default: str) -> str:
+    """Return ``value`` when it is one of ``allowed``, otherwise ``default``.
+
+    Args:
+        value: The value to test, such as an element name a caller gave.
+        allowed: The accepted values, as a list or a comma-separated string.
+        default: The value to return when ``value`` is not accepted.
+
+    Returns:
+        ``value`` if it is in ``allowed``, otherwise ``default``.
+
+    Example:
+        ``one_of("header", "nav,header,div", "nav")`` -> ``"header"``
+        ``one_of("section", "nav,header,div", "nav")`` -> ``"nav"``
+    """
+    if isinstance(allowed, str):
+        allowed = allowed.split(",")
+
+    return value if value in allowed else default  # type: ignore[return-value]
+
+
+@register.simple_tag
 def unique_id(prefix: str) -> str:
     """Return a random id string prefixed with ``prefix``.
 
