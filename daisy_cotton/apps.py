@@ -10,3 +10,4 @@ class DaisyCottonConfig(AppConfig):
     name = "daisy_cotton"
     label = "daisy_cotton"
     verbose_name = _("Daisy Cotton components")
+    tailwind_css = "tailwind/index.css"
