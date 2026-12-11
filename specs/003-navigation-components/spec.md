@@ -59,9 +59,11 @@ A developer puts a bar across the top of a page with `<c-navbar>`: a brand at th
 
 1. **Given** content in the start, center and end slots, **When** the navbar renders, **Then** each lands inside the matching `navbar-start`, `navbar-center` or `navbar-end` element.
 2. **Given** a slot left empty, **When** it renders, **Then** that section's element is not emitted.
-3. **Given** content in the default slot only, **When** it renders, **Then** it lands directly inside the `navbar` root.
+3. **Given** content in the default slot only, **When** it renders, **Then** it is not rendered: the navbar has no default slot, and content belongs in a section.
 4. **Given** a navbar, **When** it renders, **Then** it is a navigation landmark with an accessible name the caller can override.
 5. **Given** `class="bg-base-200"`, **When** it renders, **Then** that class is merged into the root's class list.
+6. **Given** `start_class="w-auto grow min-w-0"`, **When** it renders with content in the start slot, **Then** those classes are on the `navbar-start` element and on no other. `center_class` and `end_class` do the same for their sections, and none of the three draws a section that has no content.
+7. **Given** `tag="header"` or `tag="div"`, **When** it renders, **Then** the root is that element and carries no accessible name unless the caller gives `aria-label`. **Given** any other `tag`, **Then** the root is a `<nav>`.
 
 ---
 
@@ -180,7 +182,7 @@ A developer puts a large horizontal menu at the top of a marketing or documentat
 - **FR-003**: A component that renders another component's output (an icon, a button, a menu item) MUST call it as that Cotton component.
 - **FR-004**: The package MUST ship no JavaScript for this group. Submenus, radio tabs and megamenu panels MUST work through native HTML (`<details>`, radio inputs, the `popover` attribute) and daisyUI's CSS.
 - **FR-005**: Every interactive element MUST be reachable and operable with the keyboard, MUST keep daisyUI's visible focus style, and MUST expose its role, name and state (current, active, disabled, expanded, selected) to assistive technology.
-- **FR-006**: Every component that is a navigation region (breadcrumbs, dock, megamenu, navbar) MUST render as a navigation landmark with a translatable default accessible name the caller can override.
+- **FR-006**: Every component that is a navigation region (breadcrumbs, dock, megamenu, navbar) MUST render as a navigation landmark with a translatable default accessible name the caller can override. The navbar may be rendered as a `<header>` or a `<div>` with `tag` for a bar that holds no navigation, and is then a landmark with a name only when the caller gives `aria-label`.
 - **FR-007**: Every component template MUST carry the gallery annotations the constitution requires, and the gallery linter MUST pass with warnings treated as errors.
 - **FR-008**: Every component MUST have a gallery entry that renders each of its variants, sizes, style modifiers and states (active, disabled, current, open), so a developer can pick attributes without opening the template.
 - **FR-009**: The README MUST list the new components, and MUST record that pagination has no component of its own and why.
@@ -194,7 +196,7 @@ A developer puts a large horizontal menu at the top of a marketing or documentat
 
 **Navbar**
 
-- **FR-014**: The navbar MUST provide `start`, `center` and `end` slots, each rendering its `navbar-*` section only when given content, plus a default slot rendered directly inside the root.
+- **FR-014**: The navbar MUST provide `start`, `center` and `end` slots, each rendering its `navbar-*` section only when given content, and `start_class`, `center_class` and `end_class` attributes adding classes to the matching section. It MUST have no default slot, because content outside the sections breaks the bar's alignment, and a `tag` attribute choosing `nav` (the default), `header` or `div` for the root.
 
 **Link and breadcrumbs**
 

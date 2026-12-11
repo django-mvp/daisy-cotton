@@ -87,6 +87,43 @@ class TestHeroOverlay:
         assert soup.find(class_="hero-overlay") is None
 
 
+class TestHeroOverlayClass:
+    def test_overlay_class_lands_on_the_overlay_with_the_overlay_class(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-hero overlay overlay_class="bg-neutral/40">Hi</c-hero>'
+        )
+
+        overlay = soup.find(class_="hero-overlay")
+        assert overlay["class"] == ["hero-overlay", "bg-neutral/40"]
+        assert overlay["aria-hidden"] == "true"
+
+    def test_overlay_class_alone_draws_the_overlay(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-hero overlay_class="bg-neutral/40">Hi</c-hero>'
+        )
+
+        children = root(soup).find_all(recursive=False)
+        assert [c["class"][0] for c in children] == ["hero-overlay", "hero-content"]
+
+    def test_overlay_class_stays_off_the_hero(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-hero overlay_class="bg-neutral/40">Hi</c-hero>'
+        )
+
+        assert "bg-neutral/40" not in root(soup)["class"]
+
+    def test_a_page_variable_named_overlay_class_adds_nothing(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            "<c-hero>Hi</c-hero>", {"overlay_class": "leak"}
+        )
+
+        assert soup.find(class_="hero-overlay") is None
+
+
 class TestHeroBackground:
     def test_a_style_attribute_reaches_the_root_unchanged(
         self, cotton_render_string_soup
@@ -117,6 +154,9 @@ class TestHeroAnnotations:
 
     def test_class_is_documented(self, parsed):
         assert "class" in {p.clean_name for p in parsed.props}
+
+    def test_overlay_class_is_documented(self, parsed):
+        assert "overlay_class" in {p.clean_name for p in parsed.props}
 
     def test_the_default_slot_holds_a_heading_copy_and_a_button(self, parsed):
         assert len(parsed.slots) == 1

@@ -152,6 +152,7 @@ check the markup.
 1. **Given** a hero with content, **When** it renders, **Then** the root carries `hero` and the caller's classes and attributes, and the content sits inside `hero-content`.
 2. **Given** `overlay`, **When** it renders, **Then** a `hero-overlay` layer sits between the background and the content and is hidden from assistive technology.
 3. **Given** a background image passed in the root's `style` attribute, **When** it renders, **Then** the style reaches the root unchanged.
+4. **Given** `overlay_class="bg-neutral/40"`, **When** it renders, **Then** the `hero-overlay` layer is drawn, with or without `overlay`, and carries those classes. The hero itself does not.
 
 ---
 
@@ -261,7 +262,7 @@ check the markup, colours and accessibility.
 
 **Hero**
 
-- **FR-020**: `hero` MUST render its default slot inside `hero-content`, and with `overlay` MUST add a `hero-overlay` layer hidden from assistive technology. (US6)
+- **FR-020**: `hero` MUST render its default slot inside `hero-content`, and with `overlay` or `overlay_class` MUST add a `hero-overlay` layer hidden from assistive technology, carrying the classes in `overlay_class`. (US6)
 
 **Mask and stack**
 

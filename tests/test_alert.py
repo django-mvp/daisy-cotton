@@ -309,3 +309,52 @@ class TestAlertIconClass:
 
         assert "mt-4" in soup.div["class"]
         assert "mt-4" not in soup.div.find("i")["class"]
+
+
+class TestAlertTitle:
+    def test_a_title_is_a_paragraph_above_the_message(self, cotton_render_string_soup):
+        div = cotton_render_string_soup(
+            '<c-alert title="Trial ending">Renew soon.</c-alert>'
+        ).div
+
+        body = div.find("div", recursive=False)
+        title, message = body.find_all(recursive=False)
+        assert title.name == "p"
+        assert "font-semibold" in title["class"]
+        assert title.get_text() == "Trial ending"
+        assert message.get_text() == "Renew soon."
+
+    def test_a_title_aligns_the_icon_to_the_top(self, cotton_render_string_soup):
+        div = cotton_render_string_soup('<c-alert title="T">x</c-alert>').div
+
+        assert "items-start" in div["class"]
+
+    def test_a_title_comes_after_the_icon(self, cotton_render_string_soup):
+        div = cotton_render_string_soup(
+            '<c-alert title="T" icon="bi bi-info">x</c-alert>'
+        ).div
+
+        children = div.find_all(recursive=False)
+        assert children[0].name == "i"
+        assert children[1].find("p") is not None
+
+    def test_a_title_is_escaped(self, cotton_render_string):
+        html = cotton_render_string('<c-alert title="&lt;b&gt;">x</c-alert>')
+
+        assert "<b>" not in html
+
+    def test_without_a_title_the_markup_is_unchanged(self, cotton_render_string_soup):
+        div = cotton_render_string_soup("<c-alert>Saved.</c-alert>").div
+
+        assert "items-start" not in div["class"]
+        assert div.find("p") is None
+        assert div.find("div") is None
+
+    def test_a_page_variable_named_title_gives_no_title(
+        self, cotton_render_string_soup
+    ):
+        div = cotton_render_string_soup(
+            "<c-alert>x</c-alert>", context={"title": "leak"}
+        ).div
+
+        assert div.find("p") is None

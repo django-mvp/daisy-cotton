@@ -31,7 +31,7 @@ Tests render through the Cotton compiler as a caller's template would (`tests/te
 
 ## Phase 4: US2 — Navbar (P1)
 
-- [ ] T011 [US2] `navbar.html`: `<nav class="navbar …">` with `start`, `center`, `end` named slots each emitted only when given, default slot directly inside the root, merged `class`, `aria-label` overridable with the translated default `Main`. Tests for scenarios 1–5 in a new `tests/test_navbar.py`, and a `start` in the page context emitting no section (FR-006, FR-014).
+- [ ] T011 [US2] `navbar.html`: `<nav class="navbar …">` with `start`, `center`, `end` named slots each emitted only when given, no default slot, merged `class`, `aria-label` overridable with the translated default `Main`. Tests for scenarios 1–5 in a new `tests/test_navbar.py`, and a `start` in the page context emitting no section (FR-006, FR-014).
 - [ ] T012 [US2] Gallery annotations including `@slot:start`, `@slot:center`, `@slot:end` with example content, README and CHANGELOG `Added` (FR-007, FR-008, FR-009).
 
 **Checkpoint**: batch 2 green.
