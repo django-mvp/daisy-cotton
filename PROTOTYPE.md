@@ -9,6 +9,7 @@ Reference branch only. It is never merged; the changes are rebuilt on `main` tes
 | https://github.com/django-mvp/daisy-cotton/issues/181 | `alert` | `title` prop: semibold title over the message, icon aligned to the top (`items-start`). No title, no change. |
 | https://github.com/django-mvp/daisy-cotton/issues/141 | `hero` | `overlay_class`: classes on the overlay, such as `bg-neutral/30`. Giving it draws the overlay. |
 | https://github.com/django-mvp/daisy-cotton/issues/139 | `navbar` | `start_class`, `center_class`, `end_class`: classes on the three sections. |
+| (Sam, 2026-12-11) | `navbar` | Default slot removed: content goes in `start`, `center` or `end`. The rebuild updates FR-014 and its scenario in `specs/003-navigation-components/spec.md`. No caller in django-mvp's repositories uses the default slot. |
 | https://github.com/django-mvp/daisy-cotton/issues/140 | `navbar` | `tag`: `nav` (default), `header` or `div`. The default "Main" name is written only on `nav`; an explicit `aria-label` is always written. |
 | https://github.com/django-mvp/daisy-cotton/issues/137 | `dropdown` | `match_width`: panel `width` and `min-width` set to `anchor-size(width)`. Browsers without anchor positioning keep `min-w-52`. |
 | https://github.com/django-mvp/daisy-cotton/issues/138 | `dropdown` | Panel style gains `position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline`. |
@@ -16,6 +17,8 @@ Reference branch only. It is never merged; the changes are rebuilt on `main` tes
 All six are resolve work: each adds one prop to a component an existing spec already describes. They make one pull request.
 
 ## Decisions
+
+- 2026-12-11, Sam: remove the navbar's default slot. Anything in it sat outside the three sections and broke the bar's alignment.
 
 - Alert title is a `<p class="font-semibold">`, not a heading. The component cannot know the page's heading level, and a heading inside every titled alert would clutter the outline.
 - `overlay_class` implies `overlay`. A caller who styles the overlay wants it drawn.
