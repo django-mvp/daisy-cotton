@@ -2,15 +2,17 @@
 {# @prop id:text | description:"Panel id, and the base of the trigger's anchor name. A custom trigger (the button slot) needs this to target the panel itself." #}
 {# @prop placement:select['top','bottom','left','right','start','center','end','top start','top center','top end','bottom start','bottom center','bottom end','left start','left center','left end','right start','right center','right end'] | description:"One side and one alignment, e.g. \"top end\". Leave empty for the browser's default placement." #}
 {# @prop content_class:text | description:"Extra classes added to the panel." #}
+{# @prop match_width:boolean | description:"Make the panel exactly as wide as its trigger. Browsers without CSS anchor positioning keep the default minimum width." #}
 {# @prop button:text | description:"A custom trigger. When given, extra attributes fall through to the dropdown wrapper instead of a button, and the caller owns the trigger's popovertarget, type=\"button\" and anchor style." #}
 {# @prop class:text | description:"Extra classes added to the dropdown wrapper." #}
 {# @slot <ul class="menu"><li><a href="#">Profile</a></li><li><a href="#">Settings</a></li></ul> — The panel content. #}
 {# @slot:button — A custom trigger. Must carry popovertarget set to the dropdown's id and type="button", plus style="anchor-name: --<id>" for placement, so a dropdown with a custom trigger needs an id. #}
-{# Without CSS anchor positioning the panel still opens but may not sit beside its trigger: a limit of the popover method. #}
+{# Without CSS anchor positioning the panel still opens but may not sit beside its trigger: a limit of the popover method. With it, a panel with no room on the side asked for opens on the opposite side, and one with no room in a corner flips both ways. #}
 {% load daisy_cotton %}
 <c-vars id=""
         placement=""
         content_class=""
+        match_width=""
         button=""
         class:merge="inline-block" />
 {% unique_id "dropdown" as generated_id %}{% firstof id generated_id as panel_id %}
@@ -23,5 +25,5 @@
   <div id="{{ panel_id }}"
        popover
        class="dropdown {% for word in placement.split %}{% variation word "dropdown" "top,bottom,left,right,start,center,end" %} {% endfor %}bg-base-100 rounded-box min-w-52 shadow-sm {{ content_class }}"
-       style="position-anchor: --{{ panel_id }}">{{ slot }}</div>
+       style="position-anchor: --{{ panel_id }}; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;{% if match_width %} width: anchor-size(width); min-width: anchor-size(width);{% endif %}">{{ slot }}</div>
 </div>
