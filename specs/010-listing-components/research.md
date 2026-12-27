@@ -1,6 +1,16 @@
-# Research: List the Cotton components a project can use
+# FS-010 research
 
-## Assumptions checked
+Built from:
+
+- https://github.com/django-mvp/daisy-cotton/blob/ce5176971985fd2c325bf23b49a669d7caf34225/specs/011-component-listing/research.md (all of it: assumptions checked, planning notes answered, architecture, what already exists)
+
+Each section below keeps its own numbers. A D-, FR-, SC- or US-number, a clarification ("Clarification Q1") and a code such as DR-001, COR-001 or TST-001 belong to old specification 011 (listing the Cotton components a project can use, written for issue #171), now FS-010: a DR-, COR- or TST-code names a finding of the review the decision records. "US1 scenario 8" is 011's user story 1, scenario 8. A file the text names on its own (`spec.md`, `plan.md`) belonged to 011's folder, and "the plan" is 011's `plan.md`. An "Article" is an article of `CONSTITUTION.md`. Issue numbers are this repository's. "Main" means the main branch as it stood when the text was written, and versions are the ones installed then: django-cotton 2.10.0 and django-cotton-gallery 1.1.0 are locked now. The planning notes this file answers are in [planning-notes.md](planning-notes.md). What the code does now, where it differs, is in [decisions.md](decisions.md), "Where the code differs".
+
+## What the command rests on
+
+From 011.
+
+### Assumptions checked
 
 Checked 2026-11-26 in this repository's demo project (django-cotton as locked in `uv.lock`, django-cotton-gallery 1.0.0).
 
@@ -11,9 +21,13 @@ Checked 2026-11-26 in this repository's demo project (django-cotton as locked in
 - **django-mvp's components carry the same annotations.** 101 of its 105 component files have `@description`. 85 of them sit under the `mvp/` folder, which is why the list is by component rather than by folder.
 - **The package has no management command today.** `daisy_cotton/` has no `management/` folder, so the command name is free.
 
-## Planning notes answered
+## The planning notes, answered
 
-### Look at django-cotton-gallery first
+From 011.
+
+### Planning notes answered
+
+#### Look at django-cotton-gallery first
 
 **Adopted.** The gallery (MIT, 1.0.1) provides three things this feature needs:
 
@@ -23,11 +37,15 @@ Checked 2026-11-26 in this repository's demo project (django-cotton as locked in
 
 The gallery cannot be imported at runtime (Article XI), and django-mvp and the projects built on it do not install the gallery, so requiring it would leave the command unusable exactly where it is wanted. The parser and its three types are copied into the package with the gallery's MIT notice. The test suite runs the copy and the gallery's own parser over every component in the package and requires the same result, so drift shows up as a failing test. The scanner itself is not copied: it reads one folder, and this feature reads every folder in loader order.
 
-### Keep the output small
+#### Keep the output small
 
 **Adopted.** The list prints one line per component and a count, and the full documentation only through `--show`. The template body is never printed. Neither shape prints a header block or explanatory text beyond one line.
 
-## Architecture
+## How the catalog works
+
+From 011.
+
+### Architecture
 
 - **Folders, in loader order.** For each Django template engine, walk its loaders in order, unwrapping the cached loader's `loaders`, and take each loader's `get_dirs()`. Django's filesystem and app-directories loaders and django-cotton's loader all provide it, and django-cotton's adds `BASE_DIR/templates` (or `COTTON_BASE_DIR/templates`). Duplicates keep their first position.
 - **Which copy wins.** django-cotton asks the loaders for `<COTTON_DIR>/<name>.html` and only when no folder has it for `<COTTON_DIR>/<name>/index.html` (`_component.py`). So a `<name>.html` in any folder beats a `<name>/index.html` in an earlier one. The winner is the first folder holding `<name>.html`, else the first holding `<name>/index.html`. Every other copy is an override.
@@ -36,7 +54,7 @@ The gallery cannot be imported at runtime (Article XI), and django-mvp and the p
 - **First sentence.** Up to the first `.`, `!` or `?` followed by whitespace and a capital letter, else the whole description.
 - **Closest names.** `difflib.get_close_matches(term, names, n=5)`.
 
-## What already exists
+### What already exists
 
 - Annotation parsing: **an installed package** (django-cotton-gallery's `AnnotationParser`), copied because it cannot be a runtime dependency.
 - Template folders in loader order: **Django** (`Engine.template_loaders`, each loader's `get_dirs()`).
