@@ -6,7 +6,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 
 ## User stories
 
-### US-1 — A developer builds a page with a sidebar drawer
+### US-1 — A developer builds a page with a sidebar drawer — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -18,7 +20,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 6. **Given** two drawers on one page with ids `a` and `b`, each with its own opener, **When** they render, **Then** each opener and each overlay points at its own drawer's checkbox, and no id appears twice.
 7. **Given** the drawer's gallery entry, **When** a developer opens it, **Then** `id` is shown as required, the trigger is a `<c-drawer.button>` for `demo-drawer` placed in the page content, and the page example shows a divider, a join and a footer switching direction at the `sm` breakpoint.
 
-### US-2 — A user opens and closes the sidebar from its opener or the overlay
+### US-2 — A user opens and closes the sidebar from its opener or the overlay — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -26,7 +30,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 2. **Given** an open sidebar over the page, **When** the user activates the overlay beside it, **Then** the sidebar closes.
 3. **Given** two drawers on one page, **When** the user opens one, **Then** the other stays as it was.
 
-### US-3 — A keyboard user opens and closes the sidebar, and hears its toggle and overlay named
+### US-3 — A keyboard user opens and closes the sidebar, and hears its toggle and overlay named — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -34,7 +40,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 2. **Given** a drawer, **When** a screen reader reaches its toggle, **Then** the toggle is announced as a checkbox named "Toggle sidebar", and the overlay's text reads "Close sidebar", each in the site's active language.
 3. **Given** a page with an opener, **When** a keyboard user tabs through it, **Then** the opener is not a Tab stop of its own: the toggle is the one Tab stop for the drawer.
 
-### US-4 — A developer ends a page with a footer
+### US-4 — A developer ends a page with a footer — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -45,14 +53,18 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 5. **Given** free-form content such as a logo and a copyright line, beside `footer.nav` groups or with none, **When** the footer renders, **Then** that content passes through unchanged.
 6. **Given** the footer's gallery entry, **When** a developer opens it, **Then** it shows a copyright line and two link groups.
 
-### US-5 — A screen-reader user tells the footer's link groups apart by name
+### US-5 — A screen-reader user tells the footer's link groups apart by name — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a footer with groups titled "Company" and "Legal", **When** a screen reader lists the page's landmarks, **Then** it finds two navigation landmarks named "Company" and "Legal".
 2. **Given** the same footer, **When** the page's headings are listed, **Then** the group titles add none.
 
-### US-6 — A developer separates content with a divider
+### US-6 — A developer separates content with a divider — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -63,7 +75,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 5. **Given** a label as `text="OR"`, in the default slot, or both, **When** it renders, **Then** the label is inside the divider, `text` before the slot.
 6. **Given** `role="none"`, **When** it renders, labelled or not, **Then** the divider carries that one `role` attribute and no other.
 
-### US-7 — A screen-reader user hears an unlabelled divider as a separator, and reads a labelled one's label
+### US-7 — A screen-reader user hears an unlabelled divider as a separator, and reads a labelled one's label — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -71,7 +85,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 2. **Given** an unlabelled divider with the bare `horizontal`, **When** it renders, **Then** the separator also has a vertical orientation; **Given** `horizontal="md"`, **Then** it has none, because ARIA cannot change at a breakpoint.
 3. **Given** a divider labelled "OR", **When** a screen reader reaches it, **Then** it reads "OR", since the divider carries no role that would hide its label.
 
-### US-8 — A developer joins buttons and inputs into one group
+### US-8 — A developer joins buttons and inputs into one group — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -80,13 +96,17 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 3. **Given** `vertical horizontal="lg"`, **When** it renders, **Then** it carries `join-vertical` and `lg:join-horizontal`, stacking the items on small screens and lining them up from the large breakpoint; **Given** a value that is not a breakpoint, it carries no direction class.
 4. **Given** `role="toolbar"`, **When** it renders, **Then** that role replaces `group`, written once.
 
-### US-9 — A screen-reader user hears joined items as one named group
+### US-9 — A screen-reader user hears joined items as one named group — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** `<c-join aria-label="Text alignment">`, **When** a screen reader reaches it, **Then** the items are announced as one group named "Text alignment".
 
-### US-10 — A developer pins an item to a corner of their content with an indicator
+### US-10 — A developer pins an item to a corner of their content with an indicator — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -96,13 +116,17 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 4. **Given** an item with `class="badge badge-primary"`, **When** it renders, **Then** those classes are on the item beside `indicator-item`.
 5. **Given** an indicator with no items, **When** it renders, **Then** its content renders unchanged inside the `indicator` root.
 
-### US-11 — A screen-reader user hears a pinned count in words
+### US-11 — A screen-reader user hears a pinned count in words — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** the indicator's gallery example of an unread count on a button, **When** a screen reader reads it, **Then** it hears "12 unread messages", not a bare "12": the visible number is hidden from it and a visually hidden phrase sits beside it.
 
-### US-12 — A developer builds a hero banner
+### US-12 — A developer builds a hero banner — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -112,7 +136,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 4. **Given** `overlay_class="bg-neutral/40"`, **When** it renders, **Then** the overlay is drawn, with or without `overlay`, and carries those classes; the hero does not.
 5. **Given** the hero's gallery entry, **When** a developer opens it, **Then** it shows a launch banner with a heading, copy and a call to action.
 
-### US-13 — A developer crops an image or other content to a shape with a mask
+### US-13 — A developer crops an image or other content to a shape with a mask — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -122,7 +148,9 @@ A developer gets daisyUI's layout components as Cotton components: `<c-drawer>` 
 4. **Given** no `src` and slotted content, **When** it renders, **Then** it is a `<div>` carrying the mask classes around that content, with no `src` or `alt`, and the caller's classes and attributes reach it.
 5. **Given** no `shape`, **When** it renders, **Then** it carries only `mask` and crops nothing; **Given** a `shape` or `half` daisyUI does not define, it adds no class for it.
 
-### US-14 — A developer piles content with a stack
+### US-14 — A developer piles content with a stack — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

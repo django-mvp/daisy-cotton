@@ -6,7 +6,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 
 ## User stories
 
-### US-1 — A developer builds a menu
+### US-1 — A developer builds a menu — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -22,14 +24,18 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 10. **Given** `<c-menu.submenu text="More">` holding items and another submenu, **When** it renders, **Then** it is an `<li>` holding a `<details>` whose `<summary>` shows the icon and text and whose nested `<ul>` holds the entries; it is closed unless `open` is given, and a `text` slot puts markup, such as a badge beside the label, in the summary in place of `text`.
 11. **Given** `class` or another attribute on a `menu.title`, `menu.divider` or `menu.submenu`, **When** it renders, **Then** it lands on the `<li>`.
 
-### US-2 — A keyboard user moves through a menu and opens a submenu without a pointer
+### US-2 — A keyboard user moves through a menu and opens a submenu without a pointer — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a menu with enabled and disabled entries, **When** a keyboard user presses Tab, **Then** focus reaches each enabled link and button, with daisyUI's visible focus style, and skips each disabled one.
 2. **Given** a submenu, **When** the keyboard user focuses its summary and presses Enter or Space, **Then** it opens, and pressing either again closes it.
 
-### US-3 — A screen-reader user hears which menu entry is current and which is unavailable
+### US-3 — A screen-reader user hears which menu entry is current and which is unavailable — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -38,7 +44,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 3. **Given** an entry showing only an icon, with `aria-label="Settings"`, **When** a screen reader reaches it, **Then** it is announced as "Settings", because the name is written on the link or button.
 4. **Given** a divider, **When** a screen reader moves through the menu, **Then** it announces no blank entry: the divider is hidden from assistive technology.
 
-### US-4 — A developer builds a navbar
+### US-4 — A developer builds a navbar — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -49,7 +57,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 5. **Given** `class="bg-base-200"` and another attribute, **When** it renders, **Then** the class is merged into the root's class list and the attribute reaches the root.
 6. **Given** `tag="header"` or `tag="div"`, **When** it renders, **Then** the root is that element. **Given** any other `tag`, **Then** the root is a `<nav>`.
 
-### US-5 — A screen-reader user finds the navbar as a named navigation landmark
+### US-5 — A screen-reader user finds the navbar as a named navigation landmark — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -57,7 +67,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 2. **Given** `aria-label="Account"`, **When** it renders, **Then** "Account" is the landmark's name, written once.
 3. **Given** `tag="header"` or `tag="div"` with no `aria-label`, **When** it renders, **Then** the bar is not a navigation landmark and carries no name; with an `aria-label`, that name is written.
 
-### US-6 — A developer writes a link
+### US-6 — A developer writes a link — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -68,7 +80,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 5. **Given** `text`, slot content, `class="font-bold"`, `target` and `rel`, **When** it renders, **Then** the text comes before the slot, the class is merged with `link`, and `target` and `rel` reach the `<a>`.
 6. **Given** `See <c-link href="/" text="the guide" />.`, **When** it renders, **Then** the link sits directly against the full stop, with no whitespace added around it.
 
-### US-7 — A developer builds a breadcrumb trail
+### US-7 — A developer builds a breadcrumb trail — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -77,7 +91,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 3. **Given** `items`, a list of dictionaries each holding an item's `text`, `href` and `class`, **When** the trail renders, **Then** it matches the same trail written as slotted items, and the default slot is not shown.
 4. **Given** `class` or another attribute on an item, **When** it renders, **Then** it lands on the `<li>` and the `href` stays on the link; a class on the trail never reaches its items.
 
-### US-8 — A screen-reader user hears the breadcrumb trail and which step of it is the current page
+### US-8 — A screen-reader user hears the breadcrumb trail and which step of it is the current page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -85,7 +101,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 2. **Given** a trail whose last item has no `href`, **When** a screen reader reaches that item, **Then** it is announced as the current page (`aria-current="page"`), and no item with an `href` is.
 3. **Given** a trail of a single item with no `href`, **When** it renders, **Then** that item is the current page.
 
-### US-9 — A developer builds a row of tabs
+### US-9 — A developer builds a row of tabs — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -97,14 +115,18 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 6. **Given** `class` or another attribute on a tab, **When** it renders, **Then** it reaches the link, button or radio input.
 7. **Given** a page variable named `name`, `href`, `active` or `disabled`, **When** a button tab renders, **Then** it stays an enabled, inactive button tab.
 
-### US-10 — A keyboard user switches radio tabs with the arrow keys
+### US-10 — A keyboard user switches radio tabs with the arrow keys — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** radio tabs, **When** a keyboard user tabs into them and presses an arrow key, **Then** the next tab is selected and its panel shows, with no script.
 2. **Given** a disabled tab of any shape, **When** the keyboard user presses Tab, **Then** focus skips it.
 
-### US-11 — A screen-reader user hears which tab is current or selected
+### US-11 — A screen-reader user hears which tab is current or selected — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -113,7 +135,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 3. **Given** a radio tab, **When** a screen reader reaches it, **Then** it is announced by its text and whether it is checked.
 4. **Given** a disabled link tab, **When** a screen reader reaches it, **Then** it is announced as a disabled link (`role="link"`, `aria-disabled="true"`).
 
-### US-12 — A developer builds a dock
+### US-12 — A developer builds a dock — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -124,7 +148,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 5. **Given** `active` on an item of any shape, **When** it renders, **Then** it carries `dock-active`.
 6. **Given** `class` or another attribute on an item, **When** it renders, **Then** the class is added to the item's own class list and never reaches its icon, and the attribute reaches the item.
 
-### US-13 — A screen-reader user hears each dock item's name and which one is current
+### US-13 — A screen-reader user hears each dock item's name and which one is current — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -132,7 +158,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 2. **Given** an item with a `label`, **When** a screen reader reaches it, **Then** it is announced by that label; a drawer toggle carries the label as its `aria-label`. **Given** an item showing only an icon, with `aria-label="Home"`, **Then** it is announced as "Home".
 3. **Given** an active link item, **When** a screen reader reaches it, **Then** it is announced as the current page (`aria-current="page"`); an active button item as the current item of its set (`aria-current="true"`); an active drawer toggle announces nothing extra.
 
-### US-14 — A developer shows progress through a process with steps
+### US-14 — A developer shows progress through a process with steps — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -142,14 +170,18 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 4. **Given** `icon="bi bi-gift"`, **When** the step renders, **Then** the icon, drawn by `<c-icon>` and hidden from assistive technology, sits in a `step-icon` span before the text, and the step's class never reaches it.
 5. **Given** text, slot content and other attributes on a step, **When** it renders, **Then** the text comes before the slot and the attributes reach the `<li>`.
 
-### US-15 — A screen-reader user hears the steps as an ordered list and which step is in progress
+### US-15 — A screen-reader user hears the steps as an ordered list and which step is in progress — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** steps, **When** a screen reader reaches them, **Then** they are announced as an ordered list.
 2. **Given** a step marked `current`, **When** a screen reader reaches it, **Then** it is announced as the current step (`aria-current="step"`), and a page variable named `current` marks no step.
 
-### US-16 — A developer builds a megamenu
+### US-16 — A developer builds a megamenu — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -160,7 +192,9 @@ A developer gets daisyUI's navigation components as Cotton components: `<c-menu>
 5. **Given** three items, or two megamenus with different ids, **When** the page renders, **Then** every button targets its own panel and no id repeats.
 6. **Given** `class` or another attribute on an item, **When** it renders, **Then** it lands on the item's panel; on the megamenu, it lands on the `<nav>`.
 
-### US-17 — A keyboard user opens a megamenu panel and hears whether it is open
+### US-17 — A keyboard user opens a megamenu panel and hears whether it is open — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

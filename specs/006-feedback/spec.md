@@ -6,7 +6,9 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 
 ## User stories
 
-### US-1 — A developer shows a message in an alert
+### US-1 — A developer shows a message in an alert — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -21,7 +23,9 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 9. **Given** the README, **When** a developer looks up the alert, **Then** it says `dismissible` and `delay` need Alpine.js on the page, that the package does not ship or load it, and that without it the alert renders and reads but cannot be dismissed.
 10. **Given** the alert's gallery entry, **When** a developer opens it, **Then** every colour and style and each breakpoint for both directions can be chosen and is shown rendered, and the description says `dismissible` and `delay` need Alpine.js, warns against `delay` on anything the reader must act on, and names the toast's entry, where an alert with an icon and a dismissible alert are shown.
 
-### US-2 — A user dismisses an alert with the pointer or the keyboard
+### US-2 — A user dismisses an alert with the pointer or the keyboard — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -30,7 +34,9 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 3. **Given** a toast holding several alerts, one of them dismissible, **When** the user dismisses that one, **Then** the others stay where they were.
 4. **Given** a dismissible alert on a page without Alpine.js, **When** the user activates the dismiss button, **Then** nothing happens and the message stays readable.
 
-### US-3 — A screen-reader user hears an alert at the urgency it was given, and its dismiss button by name
+### US-3 — A screen-reader user hears an alert at the urgency it was given, and its dismiss button by name — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -38,7 +44,9 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 2. **Given** an alert with an icon, **When** a screen reader reads it, **Then** the icon is not announced.
 3. **Given** a dismissible alert, **When** a screen reader reaches its dismiss button, **Then** the button is announced as "Dismiss" and the ✕ glyph is not read.
 
-### US-4 — A developer shows that something is loading
+### US-4 — A developer shows that something is loading — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -50,14 +58,18 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 6. **Given** a loading indicator in a `<c-button>`'s slot, **When** it renders, **Then** it sits inside the button.
 7. **Given** the loading indicator's gallery entry, **When** a developer opens it, **Then** every animation and size can be chosen and is shown, and the `mockup.browser` entry shows one inside a button.
 
-### US-5 — A screen-reader user hears that something is loading
+### US-5 — A screen-reader user hears that something is loading — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a loading indicator with no `label`, **When** a screen reader reaches it, **Then** it hears a status named "Loading", in the page's language.
 2. **Given** `label="Saving"`, **When** a screen reader reaches it, **Then** it hears "Saving" instead.
 
-### US-6 — A developer adds a tooltip to a component
+### US-6 — A developer adds a tooltip to a component — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -69,21 +81,27 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 6. **Given** `id="copy-hint"`, **When** it renders, **Then** the `tooltip-content` element carries that id and the wrapper carries none, so a trigger written with `aria-describedby="copy-hint"` is described by the hint.
 7. **Given** the tooltip's gallery entry, **When** a developer opens it, **Then** every side, alignment and colour and the open state can be chosen, rich content is shown, the trigger is an icon-only button with its own name, and the `mockup.browser` entry shows a trigger described by its tooltip through `aria-describedby`.
 
-### US-7 — A keyboard user sees a tooltip's hint when its trigger takes focus
+### US-7 — A keyboard user sees a tooltip's hint when its trigger takes focus — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a tooltip around a focusable trigger, **When** a keyboard user tabs to the trigger, or a pointer rests on it, **Then** the hint appears.
 2. **Given** a tooltip around text that cannot take focus, **When** a keyboard user moves through the page, **Then** the hint does not appear; it shows on hover only.
 
-### US-8 — A screen-reader user hears a tooltip's hint as the description of its trigger
+### US-8 — A screen-reader user hears a tooltip's hint as the description of its trigger — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a rendered tooltip, **When** a screen reader reads the page, **Then** the hint's text is in the page as an element with `role="tooltip"`, after its trigger, whether or not it is shown.
 2. **Given** an icon-only button with `aria-label="Share"` and `aria-describedby` pointing at its tooltip's `id`, **When** a screen reader reaches it, **Then** the button is named "Share" and described by the hint.
 
-### US-9 — A developer shows how far a task has got with a progress bar or a radial progress ring
+### US-9 — A developer shows how far a task has got with a progress bar or a radial progress ring — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -97,7 +115,9 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 8. **Given** a radial progress with no `value`, **When** it renders, **Then** it writes no `aria-valuenow` and no visible text.
 9. **Given** the progress bar's gallery entry, **When** a developer opens it, **Then** every colour can be chosen and is shown, and the `mockup.phone` entry shows bars at several values and colours, one indeterminate, and rings at several values, one sized with `--size` and `--thickness`, one coloured and one with custom centre content.
 
-### US-10 — A screen-reader user hears a progress bar's or a ring's name and value
+### US-10 — A screen-reader user hears a progress bar's or a ring's name and value — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -105,7 +125,9 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 2. **Given** a progress bar with no `value`, **When** a screen reader reaches it, **Then** it hears that the progress is under way, with no value.
 3. **Given** a radial progress with a `label` and a `value`, **When** a screen reader reaches it, **Then** it hears a progress bar with that name and value, from 0 to 100.
 
-### US-11 — A developer pins alerts to an edge of the screen with a toast, such as the project's messages
+### US-11 — A developer pins alerts to an edge of the screen with a toast, such as the project's messages — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -117,13 +139,17 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 6. **Given** a `debug` message, or one whose level tag a project added through `MESSAGE_TAGS`, **When** the same loop renders it, **Then** it is a plain alert with no colour class, and nothing raises.
 7. **Given** the toast's gallery entry, **When** a developer opens it, **Then** every placement can be chosen, stacked alerts are shown (one with an icon, one with `role="status"`, one dismissible), and the description points to the README's messages example.
 
-### US-12 — A screen-reader user hears each message in a toast once
+### US-12 — A screen-reader user hears each message in a toast once — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a toast holding an alert with `role="alert"` and one with `role="status"`, **When** the alerts appear, **Then** each is announced by its own role, and the toast adds no live region that would announce them a second time.
 
-### US-13 — A developer holds the place of content still arriving with a skeleton
+### US-13 — A developer holds the place of content still arriving with a skeleton — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -133,7 +159,9 @@ A developer gets daisyUI's seven feedback components as Cotton components: `<c-a
 4. **Given** a skeleton with no `text` and slot content, **When** it renders, **Then** the slot is its content and it stays hidden from assistive technology.
 5. **Given** the skeleton's gallery entry, **When** a developer opens it, **Then** the description says how to size it and when it is read, and the `mockup.phone` entry shows a composed card placeholder: an image, an avatar and two lines of text.
 
-### US-14 — A screen-reader user hears a text skeleton and nothing of a shape skeleton
+### US-14 — A screen-reader user hears a text skeleton and nothing of a shape skeleton — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

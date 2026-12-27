@@ -6,7 +6,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 
 ## User stories
 
-### US-1 — A contributor starts the demo and lands in the component gallery
+### US-1 — A contributor starts the demo and lands in the component gallery — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -15,7 +17,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 3. **Given** the test settings, **When** the suite runs, **Then** the gallery is installed and reached through the demo's URLs, and no other package is needed.
 4. **Given** the demo running with `DEBUG` off, **When** a gallery URL is requested, **Then** it is not routed, because the gallery serves component source.
 
-### US-2 — A contributor picks the theme every preview renders in
+### US-2 — A contributor picks the theme every preview renders in — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -25,7 +29,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 4. **Given** no theme picked yet, or the browser's storage disabled, **When** a preview loads, **Then** it uses light.
 5. **Given** a preview frame or a raw page, **When** it loads, **Then** no theme picker is drawn inside it.
 
-### US-3 — A contributor opens every component from the gallery sidebar
+### US-3 — A contributor opens every component from the gallery sidebar — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -34,7 +40,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 3. **Given** a component added later, a single file or a folder, **When** the suite runs, **Then** its link is checked with no change to the test.
 4. **Given** a sidebar that rendered no component links, **When** the suite runs, **Then** the check fails rather than passing with no cases.
 
-### US-4 — A contributor tries a component's behaviour in its preview
+### US-4 — A contributor tries a component's behaviour in its preview — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -44,7 +52,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 4. **Given** an icon attribute in a preview's controls, **When** the contributor types a class such as `bi bi-house`, **Then** a glyph renders.
 5. **Given** the demo's settings, **When** they are read, **Then** neither of the gallery's settings for extra CSS and JavaScript URLs is set.
 
-### US-5 — A developer learns a component from its gallery page without opening its template
+### US-5 — A developer learns a component from its gallery page without opening its template — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -55,7 +65,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 5. **Given** a component another element opens (`modal`, `drawer`), **When** its page is read, **Then** a trigger annotation shows the markup that opens it.
 6. **Given** any component, **When** it renders, **Then** no annotation text appears in the page.
 
-### US-6 — A contributor's change fails the suite when a component breaks the gallery's linter
+### US-6 — A contributor's change fails the suite when a component breaks the gallery's linter — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -67,7 +79,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 6. **Given** the gallery reporting a `class:merge` declaration as an undocumented prop named `merge`, **When** the suite runs, **Then** that one finding is ignored and every other finding still fails.
 7. **Given** a pull request, **When** CI runs the test jobs on every supported Python and Django pair, **Then** the lint check runs in each.
 
-### US-7 — A contributor's change fails the suite when a component misses documentation the linter does not check
+### US-7 — A contributor's change fails the suite when a component misses documentation the linter does not check — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -77,7 +91,9 @@ Every component documents itself for django-cotton-gallery, and the repository's
 4. **Given** a `variant`, `align`, `position` or `placement` prop typed `text`, or a `select` that lists no values, **When** the suite runs, **Then** it fails and names the prop.
 5. **Given** a component that renders no default slot, or names `{{ slot }}` only inside a comment, **When** the suite runs, **Then** no default `@slot` is required.
 
-### US-8 — A contributor learns from the contributing guide how to run the gallery and the checks
+### US-8 — A contributor learns from the contributing guide how to run the gallery and the checks — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

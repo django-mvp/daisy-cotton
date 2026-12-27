@@ -6,7 +6,9 @@ A developer frames content in one of daisyUI's mockups, usually on a documentati
 
 ## User stories
 
-### US-1 — A developer frames content in a browser, window or phone mockup
+### US-1 — A developer frames content in a browser, window or phone mockup — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -17,7 +19,9 @@ A developer frames content in one of daisyUI's mockups, usually on a documentati
 5. **Given** a page whose context holds a variable named `url`, **When** a `mockup.browser` with no `url` renders, **Then** the address bar stays empty.
 6. **Given** each mockup's gallery entry, **When** a developer opens it, **Then** it shows the frame holding an example of this package's components.
 
-### US-2 — A developer shows a terminal session in a code mockup
+### US-2 — A developer shows a terminal session in a code mockup — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -26,14 +30,18 @@ A developer frames content in one of daisyUI's mockups, usually on a documentati
 3. **Given** `mockup.code` or `mockup.code.line` with `class` and another attribute, **When** it renders, **Then** the class is merged into its root's class list and the attribute reaches the root.
 4. **Given** a page whose context holds a variable named `prefix`, **When** a line with no `prefix` renders, **Then** it carries no prefix.
 
-### US-3 — A keyboard user scrolls a code mockup wider than the page
+### US-3 — A keyboard user scrolls a code mockup wider than the page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a `mockup.code` whose lines are wider than the box, **When** a keyboard user tabs to it, **Then** it takes focus with a visible focus indicator and scrolls with the arrow keys.
 2. **Given** `tabindex="-1"` on `mockup.code`, **When** it renders, **Then** the block carries that one `tabindex` and no second one.
 
-### US-4 — A screen-reader user reads a mockup's content and address, and not its decoration
+### US-4 — A screen-reader user reads a mockup's content and address, and not its decoration — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

@@ -6,7 +6,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 
 ## User stories
 
-### US-1 — A developer groups content in a card
+### US-1 — A developer groups content in a card — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -20,7 +22,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 8. **Given** a card with no title, figure or actions, **When** it renders, **Then** it emits only the root and the body, with no empty heading, figure or actions row.
 9. **Given** the card's gallery entry, **When** a developer opens it, **Then** every size, both border styles, the side and image-full layouts, a figure and an actions row can be chosen and are shown.
 
-### US-2 — A developer shows tabular data in a table
+### US-2 — A developer shows tabular data in a table — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -33,7 +37,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 7. **Given** `class="mt-4"` and `content_class="w-full"`, **When** it renders, **Then** `mt-4` joins the wrapper's class list and `w-full` the table's.
 8. **Given** the table's gallery entry, **When** a developer opens it, **Then** every size, zebra rows, pinned rows and pinned columns can be chosen, and the example's header cells carry `scope`.
 
-### US-3 — A keyboard user reaches a wide table and scrolls it
+### US-3 — A keyboard user reaches a wide table and scrolls it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -41,7 +47,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 2. **Given** focus on the region, **When** the user presses the arrow keys, **Then** the table scrolls sideways.
 3. **Given** a table named by its caption, **When** a screen-reader user reaches the region, **Then** it is announced with the caption as its name.
 
-### US-4 — A developer marks an item with a badge
+### US-4 — A developer marks an item with a badge — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -52,7 +60,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 5. **Given** `class="ms-2"` and `data-test="x"`, **When** it renders, **Then** `ms-2` is in the badge's one class list and `data-test="x"` is on the badge.
 6. **Given** the badge's gallery entry, **When** a developer opens it, **Then** every colour, size and style can be chosen, and an empty badge and a badge inside a button are shown.
 
-### US-5 — A developer hides detail behind a collapse, or groups collapses into an accordion
+### US-5 — A developer hides detail behind a collapse, or groups collapses into an accordion — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -64,7 +74,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 6. **Given** three accordion items named `faq` and two named `returns`, **When** they render, **Then** each `<details>` carries its own group's name.
 7. **Given** the gallery entries, **When** a developer opens them, **Then** the collapse's plain, arrow and plus styles and an item open by default can be chosen, and the card's entry shows two working accordion groups, one plain and one bordered.
 
-### US-6 — A keyboard user expands and collapses a collapse and hears whether it is open
+### US-6 — A keyboard user expands and collapses a collapse and hears whether it is open — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -73,7 +85,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 3. **Given** a collapse rendered with `open`, **When** the page loads, **Then** it is expanded, and the user can still collapse it.
 4. **Given** a collapsed item, **When** a screen-reader user moves through the page, **Then** the hidden content is not read until the item is expanded.
 
-### US-7 — A user opens one accordion item and the open one closes
+### US-7 — A user opens one accordion item and the open one closes — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -81,7 +95,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 2. **Given** two accordion groups with different names on one page, **When** the user opens an item in one, **Then** the other group is unaffected.
 3. **Given** a browser that does not group `<details>` by name, **When** the user opens two items, **Then** both open and close normally, and both can be open at once.
 
-### US-8 — A developer shows a person with an avatar, or several in a group
+### US-8 — A developer shows a person with an avatar, or several in a group — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -94,7 +110,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 7. **Given** `<c-avatar.group class="-space-x-6">` holding three avatars, **When** it renders, **Then** the root carries `avatar-group` and `-space-x-6` in one class list, with the avatars inside, and other attributes land on it.
 8. **Given** the gallery entries, **When** a developer opens them, **Then** photo, placeholder and silhouette avatars, both indicators, several widths and shapes, and an overlapping group are shown.
 
-### US-9 — A screen-reader user hears an avatar only when it is the one thing naming the person
+### US-9 — A screen-reader user hears an avatar only when it is the one thing naming the person — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -102,7 +120,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 2. **Given** an avatar with a photo and no `alt`, **When** a screen reader reaches it, **Then** the image's empty `alt` marks it as decorative and it is skipped.
 3. **Given** an avatar with neither photo nor placeholder, **When** a screen reader reaches it, **Then** the silhouette is hidden from it.
 
-### US-10 — A developer shows key figures in a row of stats
+### US-10 — A developer shows key figures in a row of stats — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -115,7 +135,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 7. **Given** `vertical` or `horizontal`, **When** the group renders, **Then** it carries `stats-vertical` or `stats-horizontal`; **Given** `vertical horizontal="lg"`, **Then** it carries `stats-vertical` and `lg:stats-horizontal`.
 8. **Given** the gallery entries, **When** a developer opens them, **Then** stats with a figure, with actions and with descriptions are shown, and the group's vertical and horizontal layouts can be chosen.
 
-### US-11 — A developer shows rows of people, files or songs in a list
+### US-11 — A developer shows rows of people, files or songs in a list — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -124,7 +146,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 3. **Given** the list's documentation, **When** a developer wants a column other than the second to fill the row, or a column to wrap onto its own line, **Then** it shows `list-col-grow` and `list-col-wrap` on the row's children.
 4. **Given** the gallery entries, **When** a developer opens them, **Then** a list with images, text and icon-only actions, each with an accessible name, is shown, along with the grow and wrap examples.
 
-### US-12 — A developer shows events in order on a timeline
+### US-12 — A developer shows events in order on a timeline — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -136,14 +160,18 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 6. **Given** `class` and other attributes on the timeline or an item, **When** it renders, **Then** the classes join that element's class list and the attributes land on it.
 7. **Given** the gallery entries, **When** a developer opens them, **Then** boxed events with an icon on the line are shown, and the vertical, horizontal, compact and snap-icon layouts can be chosen.
 
-### US-13 — A user follows one line from a timeline's first event to its last
+### US-13 — A user follows one line from a timeline's first event to its last — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** three items, **When** they render, **Then** a connector line joins consecutive events and does not extend past the first or the last.
 2. **Given** the same timeline, **When** a screen-reader user reads it, **Then** no separator is announced between the events.
 
-### US-14 — A developer shows a keyboard shortcut in key caps
+### US-14 — A developer shows a keyboard shortcut in key caps — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -152,7 +180,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 3. **Given** `class` and other attributes, **When** it renders, **Then** the classes join the `<kbd>`'s class list and the attributes land on it.
 4. **Given** the gallery entries, **When** a developer opens them, **Then** every size can be chosen, and the table's entry shows a key combination.
 
-### US-15 — A developer marks something online, busy or failing with a status dot
+### US-15 — A developer marks something online, busy or failing with a status dot — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -160,14 +190,18 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 2. **Given** `class` and other attributes, **When** it renders, **Then** the classes join the dot's class list and the attributes land on it.
 3. **Given** the gallery entries, **When** a developer opens them, **Then** every colour and size can be chosen, and the table's entry shows a dot beside visible text.
 
-### US-16 — A screen-reader user hears what a status dot means
+### US-16 — A screen-reader user hears what a status dot means — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** `<c-status variant="success" label="Online">`, **When** a screen reader reaches it, **Then** it is an image named "Online".
 2. **Given** a status dot with no `label` beside the word "Online", **When** a screen reader reads the line, **Then** the dot is hidden from it and "Online" is read once.
 
-### US-17 — A developer shows images or cards in a carousel
+### US-17 — A developer shows images or cards in a carousel — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -178,7 +212,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 5. **Given** a carousel with one slide, **When** it renders, **Then** it is still a focusable, named region; **Given** no `aria-label`, **Then** it writes none.
 6. **Given** the gallery entries, **When** a developer opens them, **Then** each snap alignment and direction can be chosen, the carousel's own entry shows full-width slides with daisyUI's previous and next links built with `<c-button href>`, the `mockup.browser` entry shows a named carousel with its row of indicator links, and every image carries alt text.
 
-### US-18 — A keyboard user moves through a carousel that has no previous or next buttons
+### US-18 — A keyboard user moves through a carousel that has no previous or next buttons — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -186,7 +222,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 2. **Given** focus on the carousel, **When** the user presses the arrow keys, **Then** it scrolls through the slides.
 3. **Given** a carousel named "Photos", **When** a screen-reader user reaches it, **Then** it is announced as a carousel named "Photos", and each slide as a slide.
 
-### US-19 — A developer shows a conversation in chat bubbles
+### US-19 — A developer shows a conversation in chat bubbles — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -198,7 +236,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 6. **Given** `class="mt-2" data-id="7"`, **When** it renders, **Then** both land on the root.
 7. **Given** the gallery entries, **When** a developer opens them, **Then** both placements and every colour can be chosen, and the `mockup.window` entry shows a two-sided conversation with avatars, the speakers' names, times and a delivery status.
 
-### US-20 — A developer shows a number that animates when it changes
+### US-20 — A developer shows a number that animates when it changes — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -211,14 +251,18 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 7. **Given** the countdown's description, **When** a developer wants a live timer, **Then** it says a screen reader reads the number as rendered and names what a script updates together: the `--value` variable, the visible text and the hidden copy.
 8. **Given** the gallery entries, **When** a developer opens them, **Then** a single value is shown, and the hero's entry shows a days, hours, minutes and seconds clock of four labelled countdowns.
 
-### US-21 — A screen-reader user hears a countdown's number, not its animation
+### US-21 — A screen-reader user hears a countdown's number, not its animation — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** `<c-countdown value="42">`, **When** a screen reader reads it, **Then** it reads 42, and not daisyUI's lists of digits.
 2. **Given** a countdown a project's script animates, **When** the number changes, **Then** nothing is announced; the screen reader reads the number present when it reaches it.
 
-### US-22 — A developer compares two images or two pieces of content with a diff
+### US-22 — A developer compares two images or two pieces of content with a diff — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -228,14 +272,18 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 4. **Given** the diff's description, **When** a developer reads it, **Then** it says dragging the resizer needs a pointer, and how a keyboard user sees each item.
 5. **Given** the gallery entries, **When** a developer opens them, **Then** an image comparison with alt text on both images is shown, and the `mockup.browser` entry shows a text comparison.
 
-### US-23 — A keyboard user reveals each side of a comparison without dragging
+### US-23 — A keyboard user reveals each side of a comparison without dragging — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a rendered diff, **When** a keyboard user tabs to it, **Then** the first item shows almost in full.
 2. **Given** focus on the diff, **When** the user presses Tab again, **Then** focus moves to the first item and the second item shows almost in full.
 
-### US-24 — A developer shows a picture that pages through its images under the pointer
+### US-24 — A developer shows a picture that pages through its images under the pointer — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -244,7 +292,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 3. **Given** the hover gallery's description, **When** a developer reads it, **Then** it gives daisyUI's rules: at most ten images, all the same size, and a maximum width on the gallery.
 4. **Given** the gallery entries, **When** a developer opens them, **Then** a stand-alone hover gallery is shown, and the card's entry shows one in its figure, with alt text on every image.
 
-### US-25 — A developer makes a card or image tilt toward the pointer
+### US-25 — A developer makes a card or image tilt toward the pointer — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -254,7 +304,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 4. **Given** the hover 3D card's description, **When** a developer reads it, **Then** it gives daisyUI's rule that the content is one element with no buttons, links or inputs, and says a linked card takes its name from the content's text or image alt, or from `aria-label`.
 5. **Given** the gallery entries, **When** a developer opens them, **Then** an image is shown, and the `mockup.browser` entry shows a linked card wrapping a `<c-card>`.
 
-### US-26 — A developer cycles one word of a headline through alternatives
+### US-26 — A developer cycles one word of a headline through alternatives — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -264,7 +316,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 4. **Given** the text rotate's description, **When** a developer reads it, **Then** it gives daisyUI's limit of six lines, how to change the ten-second loop with a `duration-*` class, and that the rotation pauses only under a pointer, so rotating text should never be the only place information appears.
 5. **Given** the gallery entries, **When** a developer opens them, **Then** lines coloured from the semantic palette are shown, and the hero's entry shows a large centred rotating heading and a rotating word inside a sentence.
 
-### US-27 — A user sees the hover, tilt and rotation effects as the pointer moves
+### US-27 — A user sees the hover, tilt and rotation effects as the pointer moves — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -273,7 +327,9 @@ A developer gets daisyUI's data display components as Cotton components: `<c-car
 3. **Given** a text rotate on screen, **When** the user watches it, **Then** the lines show one at a time in a loop, and the loop pauses while the pointer is over it.
 4. **Given** a diff, **When** the user drags its resizer, **Then** more of one item and less of the other shows.
 
-### US-28 — A screen-reader user reads every image, line and item behind a pointer effect
+### US-28 — A screen-reader user reads every image, line and item behind a pointer effect — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

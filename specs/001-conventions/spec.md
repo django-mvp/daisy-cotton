@@ -6,21 +6,27 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 
 ## User stories
 
-### US-1 — A developer installs daisy-cotton and writes its components in a template
+### US-1 — A developer installs daisy-cotton and writes its components in a template — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a Django project with django-cotton installed, **When** the developer installs `daisy-cotton` and adds `daisy_cotton` to `INSTALLED_APPS`, **Then** the app is installed and its templates sit in `templates/cotton/`, where Cotton looks for components, so every `<c-name>` tag the package ships is ready to use with no setting, URL, model or migration of its own.
 2. **Given** the installed package, **When** any of its component templates renders with an empty context (`<c-icon>` given only its `name`), **Then** it renders without error.
 
-### US-2 — A developer adds daisy-cotton without bringing in anything but Django and Cotton
+### US-2 — A developer adds daisy-cotton without bringing in anything but Django and Cotton — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** the package, **When** its runtime dependencies are listed, **Then** they are Django 5.2 or later and django-cotton 2.9 or later, and nothing else.
 2. **Given** the README, `CONTEXT.md`, `AGENTS.md`, `CONTRIBUTING.md`, the docs, the CHANGELOG, the demo, the tests and `pyproject.toml`, **When** a developer reads them, **Then** they learn what the package provides and needs (Django, Cotton, and daisyUI loaded by the project) without being told that another project hosts it, depends on it or supplied its components; the shared CI and toolchain repository `django-mvp/shared` and its `mvp-shared` bundle are named only as the source of the CI workflows and development tools.
 
-### US-3 — A developer configures any component with daisyUI's own modifier names
+### US-3 — A developer configures any component with daisyUI's own modifier names — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -33,7 +39,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 7. **Given** a component daisyUI gives placement modifiers, **When** the developer writes `placement` with daisyUI's own suffixes (`placement="end"`, or one side and one alignment such as `placement="top end"`), **Then** the component carries the matching placement classes.
 8. **Given** a component whose state is shown only visually (loading, progress, radial progress, swap, status), **When** the developer writes `label`, **Then** it becomes the component's accessible name.
 
-### US-4 — A developer turns a modifier on from a breakpoint
+### US-4 — A developer turns a modifier on from a breakpoint — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -42,7 +50,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 3. **Given** both directions on one component (`vertical horizontal="lg"`), **When** it renders, **Then** both classes are emitted, daisyUI's own responsive pattern.
 4. **Given** a value that is not one of the five breakpoint names (`horizontal="true"`, `open="left"`), **When** it renders, **Then** no class is emitted for it and nothing raises.
 
-### US-5 — A developer adds classes and attributes to any component
+### US-5 — A developer adds classes and attributes to any component — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -52,7 +62,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 4. **Given** a component with one inner surface a caller styles (the card's body, the table, the modal's box, the dropdown's panel, the avatar's frame, the text rotate's lines), **When** the developer writes `content_class`, **Then** the classes land on that inner element; a component with several named inner parts takes `<part>_class` for each (`side_class`, `start_class`, `overlay_class`, `input_class`).
 5. **Given** a component that writes a default `role` or accessible name, **When** the developer gives `role` or `aria-label`, **Then** the developer's value replaces the default and the element carries exactly one such attribute.
 
-### US-6 — A developer's page variables never change a component's markup
+### US-6 — A developer's page variables never change a component's markup — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 `<c-icon>` written directly on a page is left open: whether its `class` gets a default is undecided (Behaviour, "Defaults and the page's context").
 
@@ -61,19 +73,25 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 1. **Given** a page whose template context holds a variable with the same name as an attribute the developer left out (`title`, `href`, `icon`, `text`, `class`), **When** a component renders on it, **Then** the component uses its own default and the page variable has no effect.
 2. **Given** a component that draws another inside its own template (an icon in a button, a trigger in a dropdown), **When** the outer component is given `class` or another attribute, **Then** the inner component does not take it unless the outer one passes it on.
 
-### US-7 — A developer sees every attribute a component declares take effect
+### US-7 — A developer sees every attribute a component declares take effect — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** any component template, **When** its `<c-vars>` declarations are read, **Then** the template reads every declared name as a template expression, so no declared attribute is silently dropped.
 
-### US-8 — A developer's components take the colours of whichever daisyUI theme the project runs
+### US-8 — A developer's components take the colours of whichever daisyUI theme the project runs — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** any component template, gallery examples included, **When** its source is read, **Then** it names no literal Tailwind colour shade, `white`, `black` or hex value, and every colour comes from daisyUI's semantic palette, so the active theme colours it.
 
-### US-9 — A developer replaces a component everywhere with a template at the same path
+### US-9 — A developer replaces a component everywhere with a template at the same path — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -81,7 +99,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 2. **Given** a component that needs another component's output, **When** it renders, **Then** it calls that component as a Cotton component (`<c-icon>`, `<c-button>`, `<c-collapse>`, `<c-breadcrumbs.item>`), never a copy of its markup.
 3. **Given** a component whose template is `name/index.html` (`modal/index.html`), **When** the project provides `cotton/modal/index.html` or `cotton/modal.html`, **Then** the project's template replaces the package's.
 
-### US-10 — A developer draws an icon with `<c-icon>`
+### US-10 — A developer draws an icon with `<c-icon>` — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -89,7 +109,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 2. **Given** `class="size-6"` as well, **When** it renders, **Then** the classes are added after the name's.
 3. **Given** any other attribute, **When** it renders, **Then** the attribute reaches the `<i>`.
 
-### US-11 — A developer uses the components on a page that loads no script
+### US-11 — A developer uses the components on a page that loads no script — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -97,13 +119,17 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 2. **Given** behaviour daisyUI's CSS does not give (opening a submenu, a dropdown, a collapse, a drawer, a tab panel), **When** a user operates the component, **Then** native HTML carries it (`<details>`, the `popover` attribute, radio inputs and checkboxes, `<dialog>`), with no script.
 3. **Given** the alert's `dismissible` or `delay`, or the calendar, **When** the developer uses them, **Then** the README says the project loads Alpine.js (FS-006) or Cally (FS-007) itself, and the package never loads either.
 
-### US-12 — A developer writes a component inside a sentence
+### US-12 — A developer writes a component inside a sentence — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** `(<c-badge text="new" />)`, or the same with `link`, `kbd`, `status`, `icon` or `button`, **When** it renders, **Then** the component's element sits directly against the characters around it, and any space between them is one the developer typed.
 
-### US-13 — A contributor builds a component with the shared template tags and checks
+### US-13 — A contributor builds a component with the shared template tags and checks — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -113,7 +139,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 4. **Given** `{% unique_id "dropdown" %}`, **When** it is called twice, **Then** each call returns `dropdown-` and eight lowercase hex characters, different each time.
 5. **Given** a new template in `daisy_cotton/templates/cotton/`, **When** the test suite runs, **Then** the render check, the declared-names check and the literal-colour check cover it with no list to edit.
 
-### US-14 — A screen-reader user hears each component's role, name and state
+### US-14 — A screen-reader user hears each component's role, name and state — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -122,7 +150,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 3. **Given** a component that names itself by default (the breadcrumbs, the dock, the navbar, the loading indicator), **When** the developer gives `aria-label` or `label`, **Then** the developer's name replaces the default.
 4. **Given** an icon-only button or a landmark that needs a name only the developer knows, **When** the developer gives none, **Then** the component invents none, and its documentation and every gallery example give one.
 
-### US-15 — A keyboard user reaches and operates every interactive component
+### US-15 — A keyboard user reaches and operates every interactive component — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -130,7 +160,9 @@ A developer installs daisy-cotton, adds it to `INSTALLED_APPS`, and writes its c
 2. **Given** a focused component, **When** the user presses Enter, Space or the arrow keys, **Then** it operates as its native element does.
 3. **Given** a focused component, **When** the user looks for focus, **Then** daisyUI's visible focus style shows it, or the component's own `focus-visible` outline where daisyUI draws none (the collapse's summary).
 
-### US-16 — A user of a site in another language hears the components' own words in that language
+### US-16 — A user of a site in another language hears the components' own words in that language — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

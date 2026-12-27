@@ -6,7 +6,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 
 ## User stories
 
-### US-1 — A developer builds a text input
+### US-1 — A developer builds a text input — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -18,7 +20,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 6. **Given** `<c-form.input variant="error" aria-invalid="true">`, **When** it renders, **Then** it carries `input-error` and `aria-invalid="true"`.
 7. **Given** bare `required` and `disabled`, **When** it renders, **Then** both reach the `<input>` as bare attributes.
 
-### US-2 — A developer names a control with a label above it, around it, or floating over it
+### US-2 — A developer names a control with a label above it, around it, or floating over it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -27,7 +31,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 3. **Given** `<c-form.label text="Email" floating>` wrapping a `<c-form.input placeholder="Email">`, **When** it renders, **Then** it is daisyUI's floating label: a `<label>` carrying `floating-label` and not `label`, holding the input and then a `<span>` with the text.
 4. **Given** `class` and another attribute on the label, **When** it renders, **Then** the class joins the label's own and the attribute lands on the `<label>`.
 
-### US-3 — A developer groups controls in a fieldset with a legend, help text and errors
+### US-3 — A developer groups controls in a fieldset with a legend, help text and errors — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -42,7 +48,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 9. **Given** three `<c-form.radio>` sharing a name, each in its own `<c-form.label>`, inside `<c-form.fieldset legend="Shipping method">`, **When** it renders, **Then** the radios sit under the legend, each inside its own label.
 10. **Given** the fieldset's gallery entry, **When** a developer opens it, **Then** its example is a form section showing every control labelled, invalid and disabled: an invalid, required email field in its own fieldset naming both derived ids in `aria-describedby`, a floating label, start and end content, a labelled radio group in a nested fieldset, and a nested fieldset each for the filters, the calendars, the code fields and the ratings, with no id used twice.
 
-### US-4 — A screen-reader user hears each control's name and the help text and errors linked to it
+### US-4 — A screen-reader user hears each control's name and the help text and errors linked to it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -51,7 +59,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 3. **Given** a control whose `aria-describedby` names the fieldset's derived ids, **When** a screen reader reaches it, **Then** the help text and the error messages are announced as its description.
 4. **Given** a control the developer gave `aria-invalid="true"`, **When** a screen reader reaches it, **Then** it is announced as invalid.
 
-### US-5 — A developer builds a textarea
+### US-5 — A developer builds a textarea — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -59,7 +69,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 2. **Given** `ghost`, **When** it renders, **Then** it carries `textarea-ghost`.
 3. **Given** `variant="error" aria-invalid="true"`, **When** it renders, **Then** it carries `textarea-error` and `aria-invalid="true"`.
 
-### US-6 — A developer builds a select
+### US-6 — A developer builds a select — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -67,7 +79,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 2. **Given** a select with a `start` or an `end` slot, **When** it renders, **Then** a `<label>` carries `select` and the modifier classes and holds the start content, the `<select>` and the end content in that order; `class` is on the wrapper, and `name` and the other attributes are on the `<select>`, which carries no class.
 3. **Given** `variant="error" aria-invalid="true"`, **When** it renders, **Then** it carries `select-error` and `aria-invalid="true"`.
 
-### US-7 — A developer builds a checkbox
+### US-7 — A developer builds a checkbox — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -75,7 +89,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 2. **Given** `disabled`, **When** it renders, **Then** the input carries the native `disabled` attribute.
 3. **Given** `class`, **When** it renders, **Then** it joins the checkbox's own classes.
 
-### US-8 — A developer builds a group of radio buttons
+### US-8 — A developer builds a group of radio buttons — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -83,13 +99,17 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 2. **Given** `disabled`, **When** it renders, **Then** the input carries the native `disabled` attribute.
 3. **Given** `class`, **When** it renders, **Then** it joins the radio's own classes.
 
-### US-9 — A keyboard user moves through a radio group with the arrow keys and hears the group's legend
+### US-9 — A keyboard user moves through a radio group with the arrow keys and hears the group's legend — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** three radio buttons sharing a name inside `<c-form.fieldset legend="Shipping">`, each in a `<c-form.label>`, **When** a keyboard user tabs into the group, **Then** the group is announced as "Shipping", the arrow keys move between the options, and each option is announced by its label.
 
-### US-10 — A developer builds a toggle
+### US-10 — A developer builds a toggle — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -97,20 +117,26 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 2. **Given** `disabled`, **When** it renders, **Then** the input carries the native `disabled` attribute.
 3. **Given** `class`, **When** it renders, **Then** it joins the toggle's own classes.
 
-### US-11 — A screen-reader user hears a toggle as a switch that is on or off
+### US-11 — A screen-reader user hears a toggle as a switch that is on or off — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a labelled toggle, **When** a screen reader reaches it, **Then** it is announced as a switch with its label and its on or off state.
 
-### US-12 — A developer builds a file input
+### US-12 — A developer builds a file input — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** `<c-form.file-input name="avatar" accept="image/*" variant="info" ghost>`, **When** it renders, **Then** it is an `<input type="file">` carrying `file-input`, `file-input-info` and `file-input-ghost`, with `name` and `accept`.
 2. **Given** `disabled`, **When** it renders, **Then** the input carries the native `disabled` attribute.
 
-### US-13 — A developer builds a range slider
+### US-13 — A developer builds a range slider — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -118,7 +144,9 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 2. **Given** `<c-form.range min="10" max="20" step="2">`, **When** it renders, **Then** those values replace the defaults, each written once; a `min` of 0 given as a number still renders.
 3. **Given** `vertical`, **When** it renders, **Then** it carries `range-vertical`.
 
-### US-14 — A developer builds a filter
+### US-14 — A developer builds a filter — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -132,21 +160,27 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 8. **Given** an empty options list, no options, or options given as a plain string, **When** it renders, **Then** only the reset renders.
 9. **Given** the fieldset's gallery entry, **When** a developer opens it, **Then** a fieldset with a legend holds a row of filters: one with nothing chosen, one with (value, label) options and one chosen, and a coloured and sized pair, each with its own name and an accessible name.
 
-### US-15 — A keyboard user chooses and clears a filter, and the form sends the choice
+### US-15 — A keyboard user chooses and clears a filter, and the form sends the choice — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a rendered filter, **When** a keyboard user tabs to it and uses the arrow keys, **Then** they move between the options and the reset, each with a visible focus indicator, and choosing an option hides the others and shows the reset.
 2. **Given** a filter inside a form with the option "Closed" chosen, **When** the form submits, **Then** it sends `status=Closed`; after the reset is chosen it sends `status` with an empty value.
 
-### US-16 — A screen-reader user hears a filter's group and its reset by name
+### US-16 — A screen-reader user hears a filter's group and its reset by name — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a filter with a `label`, or inside a fieldset whose legend names it, **When** a screen reader reaches it, **Then** it is announced as a radio group with that name, and each option by its label.
 2. **Given** the reset, **When** a screen reader reaches it, **Then** it is announced as the translatable "Clear filter", or as `reset_label` when given, while it shows "×".
 
-### US-17 — A developer builds a calendar drawn by Cally
+### US-17 — A developer builds a calendar drawn by Cally — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -158,20 +192,26 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 6. **Given** `class`, **When** it renders, **Then** it joins `cally` on the root, once, and reaches neither icon nor any month.
 7. **Given** the fieldset's gallery entry, **When** a developer opens it, **Then** a fieldset with a legend holds a single-date calendar with a chosen date, a minimum and a maximum, and a two-month range calendar, both drawing their paging icons from the demo's icon font.
 
-### US-18 — A keyboard user pages through a calendar and picks a date
+### US-18 — A keyboard user pages through a calendar and picks a date — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a page that loads Cally, **When** a keyboard user tabs into the calendar, **Then** they can change month, move between days and choose one, with a visible focus indicator throughout.
 2. **Given** a two-month calendar, **When** the user pages forward, **Then** it moves by two months.
 
-### US-19 — A screen-reader user hears the calendar's paging buttons as Previous and Next
+### US-19 — A screen-reader user hears the calendar's paging buttons as Previous and Next — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a calendar on a page that loads Cally, **When** a screen reader reaches its paging buttons, **Then** they are announced as the translatable "Previous" and "Next", whatever icon they show.
 
-### US-20 — A developer builds a one-time code field
+### US-20 — A developer builds a one-time code field — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -182,20 +222,26 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 5. **Given** `pattern` and `inputmode`, **When** it renders, **Then** they replace the defaults, each written once.
 6. **Given** the fieldset's gallery entry, **When** a developer opens it, **Then** a fieldset with a legend holds a labelled six-digit field, a joined four-digit field and a disabled field, each with its own name and an accessible name.
 
-### US-21 — A user types, pastes or autofills a one-time code
+### US-21 — A user types, pastes or autofills a one-time code — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a rendered code field on a phone, **When** the user focuses it, **Then** the number keypad opens and a code from a text message is offered.
 2. **Given** a rendered code field, **When** a user types or pastes a six-digit code, **Then** each digit shows in its own box, the field shows a visible focus indicator, and the form submits the code under the input's name.
 
-### US-22 — A screen-reader user hears what a one-time code field asks for
+### US-22 — A screen-reader user hears what a one-time code field asks for — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a code field with no `label`, **When** a screen reader reaches the input, **Then** it is announced as the translatable "Verification code"; **Given** `label="Code from your authenticator app"`, **Then** it is announced as that.
 
-### US-23 — A developer builds a rating
+### US-23 — A developer builds a rating — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -208,14 +254,18 @@ A developer gets daisyUI's data-input components as Cotton components under the 
 7. **Given** two ratings with no `name`, **When** they render, **Then** each gets its own generated name; `required`, `disabled` and `form` land on every radio, once each, and `id`, `class` and any other attribute on the wrapper.
 8. **Given** the fieldset's gallery entry, **When** a developer opens it, **Then** a fieldset with a legend holds a clearable rating, a half-star rating with a value, a disabled rating with a value and a read-only rating with a value, each interactive one with its own name and every one with an accessible name.
 
-### US-24 — A keyboard user sets a rating with the arrow keys
+### US-24 — A keyboard user sets a rating with the arrow keys — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a rendered interactive rating, **When** a keyboard user tabs to it and uses the arrow keys, **Then** the value changes and the focused item shows a visible focus indicator, even through daisyUI's mask.
 2. **Given** a clearable rating inside a form, **When** the user clears it and the form submits, **Then** the field is sent with an empty value.
 
-### US-25 — A screen-reader user hears each rating value and a read-only score
+### US-25 — A screen-reader user hears each rating value and a read-only score — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

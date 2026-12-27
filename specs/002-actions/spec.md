@@ -6,7 +6,9 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 
 ## User stories
 
-### US-1 — A developer builds a button, or a link styled as one
+### US-1 — A developer builds a button, or a link styled as one — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -19,14 +21,18 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 7. **Given** a `variant` or `size` daisyUI does not define, or the old `full`, **When** it renders, **Then** no class is emitted for it and nothing raises.
 8. **Given** the button's gallery entry, **When** a developer opens it, **Then** every colour, size, style, behaviour and modifier can be chosen and is shown rendered.
 
-### US-2 — A screen-reader user hears an icon-only button by its name, and a disabled link button as disabled
+### US-2 — A screen-reader user hears an icon-only button by its name, and a disabled link button as disabled — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** `<c-button icon="…" circle aria-label="Add">`, **When** a screen reader reaches it, **Then** the icon is hidden from it and the button is announced as "Add".
 2. **Given** `<c-button href="/next" disabled>`, **When** it renders, **Then** the link carries `btn-disabled`, `aria-disabled="true"`, `role="button"` and `tabindex="-1"`, so it is announced as a disabled button and Tab skips it.
 
-### US-3 — A developer builds a modal dialog
+### US-3 — A developer builds a modal dialog — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -39,7 +45,9 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 7. **Given** no `id`, **When** it renders, **Then** the dialog carries no `id` attribute, and a `title` with no `id` writes no `aria-labelledby`.
 8. **Given** the modal's gallery entry, **When** a developer opens it, **Then** it shows how a trigger opens the dialog with `showModal()`, and with `id` set and `open` on, each placement, the close button and the actions row rendered.
 
-### US-4 — A user closes a modal with Escape, its close button or its backdrop
+### US-4 — A user closes a modal with Escape, its close button or its backdrop — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -47,7 +55,9 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 2. **Given** an open modal, **When** the user clicks the backdrop or the close button, **Then** it closes.
 3. **Given** a modal inside a form, **When** the user activates the close button or the backdrop, **Then** the dialog closes and the form is not submitted.
 
-### US-5 — A developer builds a dropdown
+### US-5 — A developer builds a dropdown — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -59,7 +69,9 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 6. **Given** a `button` slot, **When** it renders, **Then** the slot content replaces the default trigger, the dropdown's extra attributes land on the wrapper instead, and the documentation states that the custom trigger must carry `popovertarget` set to the dropdown's `id`, `type="button"` and `style="anchor-name: --<id>"`.
 7. **Given** the dropdown's gallery entry, **When** a developer opens it, **Then** every placement can be chosen and a menu panel is shown.
 
-### US-6 — A user opens and closes a dropdown from the keyboard or the pointer, and hears whether it is open
+### US-6 — A user opens and closes a dropdown from the keyboard or the pointer, and hears whether it is open — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -68,7 +80,9 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 3. **Given** an open dropdown, **When** the user clicks outside it, **Then** it closes.
 4. **Given** a dropdown inside an open modal, **When** it opens, **Then** its panel shows above the modal's content.
 
-### US-7 — A developer builds a swap
+### US-7 — A developer builds a swap — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -79,14 +93,18 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 5. **Given** `input_class="theme-controller" value="dark"`, **When** it renders, **Then** the checkbox carries `theme-controller` and is daisyUI's theme toggle.
 6. **Given** the swap's gallery entry, **When** a developer opens it, **Then** the plain, rotate and flip styles and the checked and active states can be chosen and are shown.
 
-### US-8 — A keyboard user toggles a swap and hears its name and state
+### US-8 — A keyboard user toggles a swap and hears its name and state — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
 1. **Given** a swap with a `label`, **When** a keyboard user tabs to it, **Then** the checkbox takes focus with a visible focus indicator and is announced as a checkbox with that name and its checked state.
 2. **Given** focus on the swap, **When** the keyboard user presses Space, **Then** the checkbox toggles and the content flips.
 
-### US-9 — A developer builds a floating action button
+### US-9 — A developer builds a floating action button — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -99,7 +117,9 @@ A developer gets daisyUI's five action components as Cotton components: `<c-butt
 7. **Given** `class`, **When** it renders, **Then** it lands on the wrapper and never on the default trigger.
 8. **Given** the FAB's gallery entry, **When** a developer opens it, **Then** the column and flower arrangements are shown, with an accessible name on every icon-only action and one labelled action.
 
-### US-10 — A keyboard user opens a FAB and reaches each of its actions
+### US-10 — A keyboard user opens a FAB and reaches each of its actions — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 

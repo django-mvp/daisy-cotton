@@ -6,7 +6,9 @@ A project that installs daisy-cotton gains a `cotton_components` management comm
 
 ## User stories
 
-### US-1 — A developer finds the components that fit a need
+### US-1 — A developer finds the components that fit a need — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -25,7 +27,9 @@ A project that installs daisy-cotton gains a `cotton_components` management comm
 13. **Given** a term that matches nothing, **When** the command runs, **Then** it says no component matches and exits successfully.
 14. **Given** `--json`, **When** the command runs, **Then** it prints a JSON array with one object per listed component carrying its `name`, `tag`, `package`, `path`, `summary` and `overrides`.
 
-### US-2 — A developer reads one component's documentation
+### US-2 — A developer reads one component's documentation — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -41,7 +45,9 @@ A project that installs daisy-cotton gains a `cotton_components` management comm
 10. **Given** `--show card --json`, **When** the command runs, **Then** it prints one JSON object with the same information, including the number of templates that use the component and their paths.
 11. **Given** a component with no annotations at all, **When** the documentation prints, **Then** it shows the tag, file and package, an em dash for the description, and that the component declares no props and no slots.
 
-### US-3 — A developer finds and reads components from Python
+### US-3 — A developer finds and reads components from Python — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
@@ -51,7 +57,9 @@ A project that installs daisy-cotton gains a `cotton_components` management comm
 4. **Given** `ComponentCatalog().uses(component)`, **When** it runs, **Then** it returns the sorted paths of the page templates that use the component, each once.
 5. **Given** a `Component`, **When** its `documentation` is read, **Then** it holds the description, props and slots parsed from its file.
 
-### US-4 — A contributor sees the suite fail when the package's copy of the annotation parser reads a component differently from the gallery
+### US-4 — A contributor sees the suite fail when the package's copy of the annotation parser reads a component differently from the gallery — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
 **Acceptance scenarios**
 
