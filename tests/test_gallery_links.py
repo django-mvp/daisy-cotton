@@ -6,7 +6,7 @@ folder component (``<name>/index.html`` exists, ``<name>.html`` does not) is
 skipped while the installed gallery still 404s it: the gallery's catalog
 scanner lists it under its folder name but its detail view looks only for
 ``<name>.html`` and never falls back to ``<name>/index.html`` the way Cotton
-does (specs/001-gallery-demo/decisions.md). The skip reason names this
+does (specs/009-component-gallery/decisions.md). The skip reason names this
 repository's tracking issue rather than asserting the failure, so a case that
 starts passing once a fixed gallery release lands is not skipped.
 """
@@ -29,7 +29,7 @@ def is_folder_component(component_path: str) -> bool:
     """True when Cotton would resolve ``component_path`` to ``<path>/index.html``.
 
     Mirrors Cotton's own resolution order: a flat ``<path>.html`` wins when
-    both exist (Edge Cases, spec.md) — no such component exists today, so
+    both exist (FS-009, The sidebar links) — no such component exists today, so
     the two are mutually exclusive in practice.
     """
     return (
