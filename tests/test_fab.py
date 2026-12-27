@@ -1,4 +1,4 @@
-"""Tests for the <c-fab> component's rendered markup (FR-025-FR-027).
+"""Tests for the <c-fab> component's rendered markup (FS-002 US-9).
 
 A floating action button: a wrapper carrying `fab`, a large circular
 trigger drawn by `<c-button>`, and further actions as its default slot's

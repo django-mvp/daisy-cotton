@@ -1,4 +1,4 @@
-"""Confirms <c-form.field> is gone with no alias or stub (FR-022)."""
+"""Confirms <c-form.field> is gone with no alias or stub (FS-007, Building a field)."""
 
 import pytest
 from django import template

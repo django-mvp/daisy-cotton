@@ -3,7 +3,7 @@ list of rows, such as people, files or songs, each row holding an image, the
 main text and actions.
 
 A row's children reach list-col-grow and list-col-wrap through their own
-class attribute; the row itself declares nothing for either (FR-028).
+class attribute; the row itself declares nothing for either (FS-005 US-11).
 """
 
 from html.parser import HTMLParser

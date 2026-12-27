@@ -1,4 +1,4 @@
-"""No content display component ships a script (SC-003).
+"""No content display component ships a script (FS-001 US-11).
 
 Each component is rendered from a caller's template string, with every slot and
 modifier the component offers filled in, and the output is checked for a
