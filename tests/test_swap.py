@@ -1,4 +1,4 @@
-"""Tests for the <c-swap> component's rendered markup (FR-021-FR-023).
+"""Tests for the <c-swap> component's rendered markup (FS-002 US-7).
 
 A checkbox-driven swap: a wrapper carrying `swap`, a checkbox that carries
 the control's state, form attributes and accessible name, and `on`/`off`/

@@ -1,6 +1,6 @@
 """Tests for the <c-dropdown> component's rendered markup.
 
-Rewritten under decisions.md D2 for daisyUI's popover method (FR-017-FR-020):
+Rewritten for daisyUI's popover method (FS-002 US-5 and US-6):
 a `<c-button>` trigger targets a popover panel through `popovertarget` and
 CSS anchor positioning, `placement` replaces `valign`/`halign`, and `full`
 and `hover` are removed (the popover method offers neither).

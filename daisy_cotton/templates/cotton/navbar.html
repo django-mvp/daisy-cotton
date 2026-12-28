@@ -1,20 +1,23 @@
-{# @description A top bar rendered as a navigation landmark, with start, center and end sections. Each section is written only when its slot is given; the default slot sits directly inside the bar. #}
+{# @description A top bar, rendered as a navigation landmark unless tag says otherwise, with start, center and end sections. Each section is written only when its slot is given. Content goes in a section: the bar has no default slot. #}
 {# @prop class:text | description:"Extra classes added to the bar." #}
-{# @prop aria-label:text | description:"Accessible name of the bar. Defaults to a translated Main." #}
+{# @prop tag:select['nav','header','div'] | default:"nav" | description:"The bar's element. Use div or header for a bar that holds no navigation, such as a page header with actions; only nav gets the default accessible name." #}
+{# @prop start_class:text | description:"Extra classes added to the start section, such as w-auto grow min-w-0." #}
+{# @prop center_class:text | description:"Extra classes added to the center section." #}
+{# @prop end_class:text | description:"Extra classes added to the end section, such as w-auto shrink-0." #}
+{# @prop aria-label:text | description:"Accessible name of the bar. Defaults to a translated Main when the bar is a nav element." #}
 {# @prop start:text | description:"Content of the start section. Give it as the start slot; this declaration keeps a page variable of the same name out of the bar." #}
 {# @prop center:text | description:"Content of the center section. Give it as the center slot; this declaration keeps a page variable of the same name out of the bar." #}
 {# @prop end:text | description:"Content of the end section. Give it as the end slot; this declaration keeps a page variable of the same name out of the bar." #}
-{# @slot <c-button text="Menu" /> — Content sitting directly inside the bar, after any sections. #}
 {# @slot:start <a class="btn btn-ghost text-xl" href="#">Site</a> — The section at the start of the bar: a brand, a drawer toggle. #}
 {# @slot:center <c-menu horizontal><c-menu.item href="#" text="Docs" active /><c-menu.item href="#" text="Blog" /></c-menu> — The centred section: the main links. #}
 {# @slot:end <c-button text="Sign in" /> — The section at the end of the bar: actions, a user menu. #}
-{% load i18n %}
-<c-vars class:merge="navbar" aria-label start="" center="" end="" />
-<nav class="{{ class }}"
-     aria-label="{% if aria_label %}{{ aria_label }}{% else %}{% trans "Main" %}{% endif %}"
+{% load i18n daisy_cotton %}
+<c-vars class:merge="navbar" tag="nav" aria-label start="" center="" end="" start_class="" center_class="" end_class="" />
+{% one_of tag "nav,header,div" "nav" as element %}
+<{{ element }} class="{{ class }}"
+     {% if aria_label %}aria-label="{{ aria_label }}"{% elif element == "nav" %}aria-label="{% trans "Main" %}"{% endif %}
      {{ attrs }}>
-  {% if start %}<div class="navbar-start">{{ start }}</div>{% endif %}
-  {% if center %}<div class="navbar-center">{{ center }}</div>{% endif %}
-  {% if end %}<div class="navbar-end">{{ end }}</div>{% endif %}
-  {{ slot }}
-</nav>
+  {% if start %}<div class="navbar-start{% if start_class %} {{ start_class }}{% endif %}">{{ start }}</div>{% endif %}
+  {% if center %}<div class="navbar-center{% if center_class %} {{ center_class }}{% endif %}">{{ center }}</div>{% endif %}
+  {% if end %}<div class="navbar-end{% if end_class %} {{ end_class }}{% endif %}">{{ end }}</div>{% endif %}
+</{{ element }}>

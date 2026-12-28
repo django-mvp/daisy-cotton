@@ -1,7 +1,7 @@
 """Tests for the <c-modal> component's structure.
 
-Rewritten under decisions.md D2 for daisyUI's own modal shape (FR-012,
-FR-014, FR-016): a dialog holding a plain modal-box (no inner card), an
+Rewritten for daisyUI's own modal shape (FS-002
+US-3): a dialog holding a plain modal-box (no inner card), an
 `actions` slot in daisyUI's actions row, `placement` replacing `position`,
 and `content_class` for the box. `size`, `position`, `icon`, `footer` and
 `footer_end` are removed.

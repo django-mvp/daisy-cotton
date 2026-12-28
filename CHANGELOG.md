@@ -7,29 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.4.0] - 2026-12-14
+
 ### Added
 
-- The `{% provide %}` and `{% inject %}` template tags. A component shares some of its props, under a
-  name, with the components inside it, and they read them: see "Sharing a container's props" in the
-  README.
-- `tabs` takes a `name`. Each `tabs.tab` inside it that sets no name of its own is a radio tab in that
-  group, so the group is named once.
-- `button`, `form.input` and `form.select` placed directly inside a `join` take daisyUI's `join-item` class on their
-  root element (the wrapping label when `start` or `end` is filled), once even when the page already gave it. A button
-  inside a dropdown inside a join does not take it.
-- `form.fieldset`'s `name` is rendered on the fieldset element.
-- Controls inside a `form.fieldset` with an id point `aria-describedby` at its description and errors, and the new
-  `described_by` tag gives those ids for your own controls.
-- `form.radio` inside a `form.fieldset` with a name takes the fieldset's name.
+- `<c-alert>` takes a `title`: a short semibold title above the message, with the icon aligned to
+  the top. Without it the alert is unchanged.
+- `<c-hero>` takes an `overlay_class`: classes added to the overlay, such as `bg-neutral/40` to
+  change how strongly it dims. Giving it draws the overlay, so `overlay` is not needed with it.
+- `<c-navbar>` takes `start_class`, `center_class` and `end_class`, classes added to the matching
+  section, such as `w-auto grow min-w-0` on the start section.
+- `<c-navbar>` takes a `tag`: `nav` (the default), `header` or `div`. Any other value renders a
+  `nav`. The default accessible name "Main" is written only on a `nav`, and an `aria-label` you
+  give is written on every element. Use `header` or `div` for a bar that holds no navigation.
 
-### Changed
+### Removed
 
-- `drawer.button` takes the id of the `drawer` it sits in, so it needs no `drawer` attribute inside one. Outside a
-  drawer it still needs `drawer`.
-- `megamenu.item` takes the id of the `megamenu` it sits in, so it needs no `megamenu` attribute inside one. The
-  attribute is no longer marked required, and an item outside a megamenu still needs it.
-- django-cotton is now required as `>=2.9,<3`. The tags read django-cotton's render state, which a
-  new major version may change.
+- **Breaking:** `<c-navbar>` no longer has a default slot. Content there sat outside the start,
+  center and end sections and broke the bar's alignment. A bar that put content in the default
+  slot now renders without it: move that content into the `start`, `center` or `end` slot.
 
 ## [v0.3.1] - 2026-12-04
 

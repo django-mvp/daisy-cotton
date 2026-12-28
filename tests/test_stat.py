@@ -4,7 +4,7 @@ as an icon and optional actions, laid out in a row that stacks on small
 screens.
 
 A stat's value is falsy when given as the number ``0``, so the template
-guards it with ``value == 0`` as well as truthiness (D5, SPEC-003): a
+guards it with ``value == 0`` as well as truthiness (FS-005 US-10): a
 dynamic ``:value="0"`` must still render.
 """
 

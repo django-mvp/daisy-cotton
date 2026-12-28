@@ -1,11 +1,11 @@
-"""Shared rules across every form control (plan "Shared rules, tested once").
+"""Shared rules across every form control (FS-007, Conventions), tested once.
 
 Parametrised once per rule rather than duplicated per component: no <script>
-or on*= handler in the rendered output (FR-005, SC-003; model: FS-008's
+or on*= handler in the rendered output (FS-001 US-11; model:
 tests/test_feedback_no_script.py), no aria-invalid or *-error class on a
-control the caller gave neither to (FR-006, controls only), and a page
+control the caller gave neither to (FS-007 US-3, controls only), and a page
 context carrying the component's own declared names leaves its declared
-defaults in place (research R4). Each story extends this module with its own
+defaults in place (FS-001 US-6). Each story extends this module with its own
 components' rows rather than repeating the rule.
 """
 

@@ -2,7 +2,7 @@
 photo, initials, or a silhouette when neither is given, with an optional
 online/offline indicator, and a group that overlaps several avatars.
 
-The silhouette is a placeholder too (D4): with no ``src`` the root always
+The silhouette is a placeholder too (FS-005 US-8): with no ``src`` the root always
 carries ``avatar-placeholder`` and the frame takes the neutral placeholder
 colours, whether the frame shows initials or the silhouette.
 """

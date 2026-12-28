@@ -19,6 +19,7 @@ from daisy_cotton.templatetags.daisy_cotton import (
     described_by,
     filter_options,
     has_class,
+    one_of,
     rating_items,
     responsive,
     unique_id,
@@ -315,3 +316,18 @@ class TestHasClass:
     )
     def test_matches_whole_class_names_only(self, classes, expected):
         assert has_class(classes, "join-item") is expected
+
+
+class TestOneOf:
+    def test_a_listed_value_is_returned(self):
+        assert one_of("header", "nav,header,div", "nav") == "header"
+
+    def test_a_value_not_listed_gives_the_default(self):
+        assert one_of("section", "nav,header,div", "nav") == "nav"
+
+    def test_an_empty_or_missing_value_gives_the_default(self):
+        assert one_of("", "nav,header,div", "nav") == "nav"
+        assert one_of(None, "nav,header,div", "nav") == "nav"
+
+    def test_the_allowed_values_may_be_a_sequence(self):
+        assert one_of("div", ["nav", "div"], "nav") == "div"

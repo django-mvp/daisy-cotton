@@ -1,7 +1,7 @@
 """Tests for the <c-button> component's classes.
 
-Rewritten under decisions.md D2 for the new attribute vocabulary (FR-008,
-FR-011): every daisyUI colour and size, one class per style/behaviour/
+Rewritten for the attribute vocabulary (FS-002
+US-1): every daisyUI colour and size, one class per style/behaviour/
 modifier boolean, and the removed `align`, `reverse`, `condition` and `full`
 attributes (`block` replaces `full`).
 """

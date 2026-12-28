@@ -62,7 +62,7 @@ A component is not done until it carries its annotations and the suite passes. I
 1. A `@description`, one `@prop` for each name in `<c-vars>`, and a `@slot` and `@slot:name` for each slot it renders, at the top of the template.
 2. `uv run python manage.py cotton_lint --warnings-as-errors` reporting no errors or warnings, apart from the `merge` warning described under "A component's own classes".
 3. `uv run pytest` and `uv run pre-commit run --all-files` passing.
-4. A line in the `[Unreleased]` section of the [CHANGELOG](CHANGELOG.md).
+4. A file in `changelog.d/` describing the change (see "Recording a change").
 
 A new template is picked up by the linter and both checks automatically. There is no list to add it to.
 
@@ -99,3 +99,7 @@ The gallery's linter does not know `class:merge` yet. It reads it as a second pr
 - The file ends on the closing tag, with no final newline. The end-of-file hook in `.pre-commit-config.yaml` skips these six files by name.
 
 `tests/test_inline_whitespace.py` renders each of them between two characters and fails if anything separates them. A new component meant for running text gets the same layout, a line in that test's list and its name in the hook's `exclude`.
+
+## Recording a change
+
+Record each change as a file in `changelog.d/` instead of editing `CHANGELOG.md`. Run `scriv create` (it needs the `[tool.scriv]` settings from `templates/scriv.toml` in the shared CI repository, django-mvp/shared, pasted into `pyproject.toml`), or add the file by hand: a Markdown file with a `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed` or `### Security` heading and one bullet for the change. The release collects the files into `CHANGELOG.md`.
