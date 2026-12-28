@@ -273,24 +273,24 @@ class TestProvide:
 
 class TestDescribedBy:
     @staticmethod
-    def _fieldset(**values):
+    def fieldset(**values):
         """A stand-in for what a fieldset shares."""
         return values
 
     def test_description_and_errors_give_both_ids(self):
-        shared = self._fieldset(id="f", description="Help", errors=["Bad"])
+        shared = self.fieldset(id="f", description="Help", errors=["Bad"])
         assert described_by(shared) == "f-description f-errors"
 
     def test_description_alone_gives_its_id_alone(self):
-        assert described_by(self._fieldset(id="f", description="Help")) == (
+        assert described_by(self.fieldset(id="f", description="Help")) == (
             "f-description"
         )
 
     def test_errors_alone_give_their_id_alone(self):
-        assert described_by(self._fieldset(id="f", errors="Bad")) == "f-errors"
+        assert described_by(self.fieldset(id="f", errors="Bad")) == "f-errors"
 
     def test_no_id_gives_nothing(self):
-        shared = self._fieldset(id="", description="Help", errors="Bad")
+        shared = self.fieldset(id="", description="Help", errors="Bad")
         assert described_by(shared) == ""
 
     def test_no_fieldset_gives_nothing(self):
@@ -298,7 +298,7 @@ class TestDescribedBy:
         assert described_by(None) == ""
 
     def test_nothing_to_describe_gives_nothing(self):
-        assert described_by(self._fieldset(id="f")) == ""
+        assert described_by(self.fieldset(id="f")) == ""
 
 
 class TestHasClass:

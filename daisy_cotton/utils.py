@@ -83,15 +83,15 @@ class Provided:
         node: ProvideNode | None = None,
         encloses: bool = False,
     ):
-        self._stack = stack
-        self._frame = frame
-        self._node = node
+        self.stack = stack
+        self.frame = frame
+        self.node = node
         self.encloses = encloses
         """True when the container is the nearest enclosing component."""
 
     def __bool__(self) -> bool:
         """Return whether a container sharing under the name was found."""
-        return self._frame is not None
+        return self.frame is not None
 
     def __getitem__(self, prop: str) -> Any:
         """Return one shared prop's value, or ``""`` when no container was found.
@@ -102,15 +102,15 @@ class Provided:
         if prop == "encloses":
             # Django's template engine tries item lookup before attributes.
             return self.encloses
-        if self._frame is None or self._node is None or self._stack is None:
+        if self.frame is None or self.node is None or self.stack is None:
             return ""
-        if prop not in self._node.props:
-            shared = ", ".join(self._node.props) or "no props"
+        if prop not in self.node.props:
+            shared = ", ".join(self.node.props) or "no props"
             raise InjectError(
-                f"<c-{self._frame['key']}> shares {self._node.name!r} with {shared}, "
+                f"<c-{self.frame['key']}> shares {self.node.name!r} with {shared}, "
                 f"not {prop!r}."
             )
-        return self._stack.resolve(self._frame, prop)
+        return self.stack.resolve(self.frame, prop)
 
     def get(self, prop: str, default: Any = "") -> Any:
         """Return one shared prop's value, or ``default`` when it has none."""
@@ -159,18 +159,18 @@ class ComponentStack:
         """
         for index in range(len(self.entries) - 2, -1, -1):
             frame = self.entries[index]
-            node = self._provides(frame).get(name)
+            node = self.provides(frame).get(name)
             if node is not None:
                 return Provided(
                     self, frame, node, encloses=index == len(self.entries) - 2
                 )
         return Provided()
 
-    def _provides(self, frame: dict) -> dict[str, ProvideNode]:
+    def provides(self, frame: dict) -> dict[str, ProvideNode]:
         """Return the names a component shares, read from its template once."""
         provides = frame.get(PROVIDES_KEY)
         if provides is None:
-            template = self._template(frame)
+            template = self.template(frame)
             provides = frame[PROVIDES_KEY] = {
                 node.name: node
                 for node in template.nodelist
@@ -178,7 +178,7 @@ class ComponentStack:
             }
         return provides
 
-    def _template(self, frame: dict):
+    def template(self, frame: dict):
         """Return the compiled template of the component on ``frame``."""
         paths = CottonComponentNode._candidate_template_paths(
             frame["key"], frame["attrs"].dict.get("is")
@@ -215,7 +215,7 @@ class ComponentStack:
         #    (class:merge writes back) and store it as a slot, which the container's
         #    <c-vars> takes and a later named slot replaces. See ADR 0003.
         accessible = prop.replace("-", "_")
-        for vars_node in self._vars_nodes(frame):
+        for vars_node in self.vars_nodes(frame):
             copy = Attrs(dict(attrs.dict))
             copy._unprocessable = list(attrs._unprocessable)
             values = vars_node.extract_vars(self.context, copy, dict(frame["slots"]))
@@ -224,10 +224,10 @@ class ComponentStack:
                 return values[accessible]
         return None
 
-    def _vars_nodes(self, frame: dict) -> list[CottonVarsNode]:
+    def vars_nodes(self, frame: dict) -> list[CottonVarsNode]:
         """Return the top-level ``<c-vars>`` nodes of the component on ``frame``."""
         return [
             node
-            for node in self._template(frame).nodelist
+            for node in self.template(frame).nodelist
             if isinstance(node, CottonVarsNode)
         ]

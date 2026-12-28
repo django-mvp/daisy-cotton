@@ -50,7 +50,7 @@ class TestFileInput:
 class TestFileInputDescribedByFieldset:
     """The control points at the enclosing fieldset's description and errors."""
 
-    def _control(self, soup):
+    def control(self, soup):
         return soup.find("input")
 
     def test_described_by_description_and_errors(self, cotton_render_string_soup):
@@ -59,7 +59,7 @@ class TestFileInputDescribedByFieldset:
             "<c-form.file_input /></c-form.fieldset>"
         )
 
-        assert self._control(soup)["aria-describedby"] == "f-description f-errors"
+        assert self.control(soup)["aria-describedby"] == "f-description f-errors"
 
     def test_description_alone_gives_its_id_alone(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
@@ -67,7 +67,7 @@ class TestFileInputDescribedByFieldset:
             "</c-form.fieldset>"
         )
 
-        assert self._control(soup)["aria-describedby"] == "f-description"
+        assert self.control(soup)["aria-describedby"] == "f-description"
 
     def test_fieldset_without_an_id_gives_no_aria_describedby(
         self, cotton_render_string_soup
@@ -77,7 +77,7 @@ class TestFileInputDescribedByFieldset:
             "</c-form.fieldset>"
         )
 
-        assert not self._control(soup).has_attr("aria-describedby")
+        assert not self.control(soup).has_attr("aria-describedby")
 
     def test_its_own_aria_describedby_wins(self, cotton_render_string):
         html = cotton_render_string(
@@ -96,7 +96,7 @@ class TestFileInputDescribedByFieldset:
             "<c-form.file_input /></c-form.fieldset>"
         )
 
-        assert self._control(soup)["aria-describedby"] == "f-description"
+        assert self.control(soup)["aria-describedby"] == "f-description"
 
     def test_errors_as_a_list_are_referenced(self, cotton_render_string_soup):
         soup = cotton_render_string_soup(
@@ -105,11 +105,11 @@ class TestFileInputDescribedByFieldset:
             {"errors": ["One", "Two"]},
         )
 
-        assert self._control(soup)["aria-describedby"] == "f-errors"
+        assert self.control(soup)["aria-describedby"] == "f-errors"
 
     def test_without_a_fieldset_it_renders_no_aria_describedby(
         self, cotton_render_string_soup
     ):
         soup = cotton_render_string_soup("<c-form.file_input />")
 
-        assert not self._control(soup).has_attr("aria-describedby")
+        assert not self.control(soup).has_attr("aria-describedby")
