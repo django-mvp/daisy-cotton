@@ -1,4 +1,4 @@
-"""Tests for the <c-link> component (issue #122).
+"""Tests for the <c-link> component (FS-003 US-6, `specs/003-navigation/spec.md`).
 
 Mirrors ``test_button.py`` / ``test_class_attribute_merge.py`` conventions:
 compile through the Cotton compiler and render as a real component

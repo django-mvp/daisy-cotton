@@ -17,14 +17,14 @@ library such as django-easy-icons — installs its own `templates/cotton/icon.ht
 `daisy_cotton` in `INSTALLED_APPS`, which Cotton resolves as a straight template-path shadow: the
 project's own component replaces this one everywhere, with no further wiring.
 
-Every other component in this package that renders an icon (`button`, `alert`, `card`, `dock.item`)
+Every other component in this package that renders an icon (`button`, `alert`, `dock.item`, `menu.item`, `menu.submenu`, `steps.step`, `form.calendar`)
 calls `<c-icon name="..." />` exactly as it would call a richer, resolving version. A project's
 override is a drop-in replacement, not a fork of every caller.
 
 ## Why
 
 The alternative was taking on an icon-resolution package such as django-easy-icons as a runtime
-dependency. Rejected: it would make every consumer of `daisy_cotton` pull in an icon-resolution
+dependency. Rejected: it would make every project that installs `daisy_cotton` pull in an icon-resolution
 package whether or not it wants one, and it would tie this package's release cadence to that
 dependency's for a concern this package does not actually need to solve. The components that use
 `icon=` do not care how a name becomes markup — they only need something to render into that slot.

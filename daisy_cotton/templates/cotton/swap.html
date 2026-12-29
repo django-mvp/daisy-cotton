@@ -1,4 +1,4 @@
-{# @description A checkbox-driven swap: content flips between the on and off slots when its checkbox is toggled. Give label so it has an accessible name. #}
+{# @description A checkbox-driven swap: content flips between the on and off slots when its checkbox is toggled. Give label so it has an accessible name. A theme toggle is a swap with input_class="theme-controller" and a value naming the theme; daisyUI's theme controller is a class on a checkbox, so it has no component of its own. #}
 {# @prop label:text | description:"Accessible name for the checkbox." #}
 {# @prop rotate:boolean | description:"Flip the content with a rotation instead of a swap." #}
 {# @prop flip:boolean | description:"Flip the content with a horizontal flip instead of a swap." #}
@@ -15,7 +15,6 @@
 {# @slot:on ON — Content shown when the checkbox is checked. #}
 {# @slot:off OFF — Content shown when the checkbox is unchecked. #}
 {# @slot:indeterminate — Only a project's own script sets the checkbox's indeterminate state; give label so the control still has a name. #}
-{# No theme-controller component: it is exactly a swap with input_class="theme-controller" and a value. #}
 <c-vars label=""
         rotate=""
         flip=""
