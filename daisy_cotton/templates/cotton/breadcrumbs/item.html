@@ -3,7 +3,7 @@
 {# @prop class:text | description:"Extra classes added to the list item." #}
 {# @prop href:text | description:"Link address. Without it the step is the current page and not a link." #}
 {# @slot — Extra content shown after the label. #}
-<c-vars text class href />
+<c-vars text="" class="" href="" />
 <li class="{{ class }}" {{ attrs }}>
   {% if href %}
     <a href="{{ href }}">{{ text }}{{ slot }}</a>

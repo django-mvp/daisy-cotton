@@ -7,5 +7,5 @@
   aria-label: aria-labelledby would need an id this template cannot make
   unique.
 {% endcomment %}
-<c-vars title="" class />
+<c-vars title="" class="" />
 <nav {% if title %}aria-label="{{ title }}" {% endif %}class="{{ class }}" {{ attrs }}>{% if title %}<span class="footer-title">{{ title }}</span>{% endif %}{{ slot }}</nav>
