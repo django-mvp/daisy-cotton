@@ -492,7 +492,7 @@ CORE_CONTROL_CLASSES = (
 
 
 class TestFieldsetCompositionCoreControls:
-    """The core controls in the fieldset's gallery example (FS-007 US-3, scenario 10)."""
+    """The core controls in the fieldset's gallery example (FS-007 US-3, s10)."""
 
     @pytest.fixture
     def composition(self, cotton_render_string_soup):

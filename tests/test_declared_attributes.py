@@ -152,7 +152,9 @@ LEAK_CALLERS = {
     "footer/nav.html": "<c-footer.nav>x</c-footer.nav>",
     "link.html": '<c-link href="/a" text="Guide" />',
     "megamenu/index.html": '<c-megamenu id="m">x</c-megamenu>',
-    "megamenu/item.html": '<c-megamenu.item megamenu="m" key="k" text="T">x</c-megamenu.item>',
+    "megamenu/item.html": (
+        '<c-megamenu.item megamenu="m" key="k" text="T">x</c-megamenu.item>'
+    ),
     "menu/index.html": "<c-menu>x</c-menu>",
     "menu/item.html": '<c-menu.item href="/a" />',
     "menu/submenu.html": '<c-menu.submenu text="S">x</c-menu.submenu>',
