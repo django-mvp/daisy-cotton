@@ -258,3 +258,15 @@ class TestAccordionPageContextDoesNotLeak:
         summary = soup.find("summary", class_="collapse-title")
         assert summary is not None
         assert summary.get_text(strip=True) == ""
+
+
+class TestAccordionTitleSlot:
+    def test_a_title_slot_reaches_the_collapse_summary(self, cotton_render_string_soup):
+        """FS-005 US-5, scenario 5."""
+        soup = cotton_render_string_soup(
+            '<c-accordion name="faq"><c-slot name="title">Question</c-slot>'
+            "Answer</c-accordion>"
+        )
+
+        summary = soup.find("summary", class_="collapse-title")
+        assert summary.get_text(strip=True) == "Question"

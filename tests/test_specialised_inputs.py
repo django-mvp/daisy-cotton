@@ -477,3 +477,79 @@ class TestDemoHeadLoadsCally:
 
         assert "</script>" not in line
         assert "</' + 'script>" in line
+
+
+CORE_CONTROL_CLASSES = (
+    "input",
+    "textarea",
+    "select",
+    "checkbox",
+    "radio",
+    "toggle",
+    "file-input",
+    "range",
+)
+
+
+class TestFieldsetCompositionCoreControls:
+    """The core controls in the fieldset's gallery example (FS-007 US-3, scenario 10)."""
+
+    @pytest.fixture
+    def composition(self, cotton_render_string_soup):
+        return cotton_render_string_soup(_fieldset_composition())
+
+    @pytest.fixture
+    def controls(self, composition):
+        found = []
+        for element in composition.find_all(["input", "textarea", "select"]):
+            kinds = [c for c in CORE_CONTROL_CLASSES if c in element.get("class", [])]
+            if kinds:
+                found.append((kinds[0], element))
+        return found
+
+    @staticmethod
+    def has_accessible_name(composition, element):
+        if element.get("aria-label"):
+            return True
+        labelled_by = element.get("aria-labelledby")
+        if labelled_by and composition.find(id=labelled_by.split()[0]):
+            return True
+        if element.get("id") and composition.find(
+            "label", attrs={"for": element["id"]}
+        ):
+            return True
+        return element.find_parent("label") is not None
+
+    def test_the_example_holds_every_core_control(self, controls):
+        assert {kind for kind, _ in controls} == set(CORE_CONTROL_CLASSES)
+
+    def test_every_core_control_has_an_accessible_name(self, composition, controls):
+        unnamed = [
+            kind
+            for kind, element in controls
+            if not self.has_accessible_name(composition, element)
+        ]
+
+        assert not unnamed
+
+    def test_the_email_field_names_the_help_text_and_the_errors(self, composition):
+        field = composition.find("input", type="email")
+
+        for derived_id in ("account-email-description", "account-email-errors"):
+            assert derived_id in field["aria-describedby"].split()
+            assert composition.find(id=derived_id) is not None
+
+    @pytest.mark.parametrize("state", ["invalid", "disabled"])
+    def test_each_core_control_appears_in_each_state_at_least_once(
+        self, controls, state
+    ):
+        def in_state(element):
+            if state == "invalid":
+                return element.get("aria-invalid") == "true"
+            return element.has_attr("disabled")
+
+        missing = {kind for kind, _ in controls} - {
+            kind for kind, element in controls if in_state(element)
+        }
+
+        assert not missing

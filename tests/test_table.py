@@ -189,3 +189,14 @@ class TestTablePageContextDoesNotLeak:
 
         wrapper = soup.find("div", class_="overflow-x-auto")
         assert wrapper.get("aria-labelledby") is None
+
+
+class TestTablePinAttributesStayOffTheWrapper:
+    def test_pin_rows_and_pin_cols_never_reach_the_wrapper_as_raw_attributes(
+        self, cotton_render_string
+    ):
+        """FS-005 US-2, scenario 5."""
+        html = cotton_render_string(f"<c-table pin-rows pin-cols>{ROWS}</c-table>")
+
+        wrapper = {name for name, _ in _attrs_on(html, "div")}
+        assert wrapper.isdisjoint({"pin-rows", "pin_rows", "pin-cols", "pin_cols"})

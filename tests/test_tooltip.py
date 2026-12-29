@@ -224,3 +224,15 @@ class TestTooltipBlankContentSlot:
 
         content = soup.div.find("div", class_="tooltip-content")
         assert content.get_text(strip=True) == "Copy link"
+
+
+class TestTooltipOrder:
+    def test_the_trigger_comes_before_the_hint(self, cotton_render_string_soup):
+        """FS-006 US-6, scenario 1 and US-8, scenario 1."""
+        tooltip = cotton_render_string_soup(
+            '<c-tooltip tip="Hint"><button>Trigger</button></c-tooltip>'
+        ).find(class_="tooltip")
+
+        children = [child.name for child in tooltip.find_all(recursive=False)]
+        assert children == ["button", "div"]
+        assert "tooltip-content" in tooltip.find_all(recursive=False)[1]["class"]
