@@ -244,7 +244,6 @@ Checked against the code at the source commit. Each item names the material abov
 ### The folder-component links
 
 - **Every sidebar link opens its component, and nothing is skipped** (001's Clarifications on the 404, "The folder-component 404 is a gallery defect", D2, US2 scenarios 2 and 3, FR-008, FR-009, SC-003, and research "The index-file defect"). The locked django-cotton-gallery is 1.1.0 (pull request #197), and its path resolver (`core/catalog/resolver.py`) now falls back to `<name>/index.html`. `tests/test_gallery_links.py::TestGallerySidebarLinks::test_sidebar_link_opens_its_component` passes for every link, folder components included.
-- **The skip is still in the test, and the dependency's minimum was not raised.** The test still skips a folder component when its link returns 404, naming issue #96 (`FOLDER_COMPONENT_ISSUE`, `is_folder_component`). Issue #96 was closed as not planned on 2026-10-08, before the gallery fixed the defect, by which time seventeen links were affected, not six. `pyproject.toml` still allows `django-cotton-gallery>=1.0.0,<2`, so an environment resolving an older gallery would skip those links again without failing.
 
 ### Test settings and the start-up notice
 

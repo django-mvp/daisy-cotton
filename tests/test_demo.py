@@ -1,14 +1,22 @@
 """The demo project is the component gallery alone.
 
-Only what the server renders is asserted here. The preview-only scoping of
-the injected assets, theme switching and its persistence, and alert
-dismissal are browser behaviours that a test client cannot observe through
-an isolated preview iframe — they are checked in the live walkthrough.
+Only what the server renders is asserted here: the gallery's routing, the
+raw preview page's assets and the list of themes the picker offers. Nothing
+tests, because each needs a browser, the picker's switching, its persistence
+across pages and its absence inside frames (FS-009 US-2); that the interface
+page does not load the preview assets (US-4, scenario 2); or that a
+dismissible alert's button removes it and an icon class draws a glyph inside a
+preview (US-4, scenarios 3 and 4).
 """
 
-from django.test import Client
-from django.urls import reverse
+import importlib
+import re
 
+import pytest
+from django.test import Client
+from django.urls import clear_url_caches, reverse
+
+import demo.urls
 from demo import settings as demo_settings
 
 
@@ -79,3 +87,35 @@ class TestNoHostPackageInstalled:
 
     def test_crispy_tailwind_not_installed(self) -> None:
         assert "crispy_tailwind" not in demo_settings.INSTALLED_APPS
+
+
+class TestGalleryRoutedOnlyWithDebugOn:
+    @pytest.fixture
+    def debug_off(self, settings):
+        settings.DEBUG = False
+        importlib.reload(demo.urls)
+        clear_url_caches()
+        yield
+        settings.DEBUG = True
+        importlib.reload(demo.urls)
+        clear_url_caches()
+
+    def test_a_gallery_url_is_not_routed(self, debug_off, client: Client) -> None:
+        """FS-009 US-1, scenario 4."""
+        assert client.get("/django-cotton-gallery/").status_code == 404
+
+    def test_the_gallery_is_routed_with_debug_on(self, client: Client) -> None:
+        assert client.get("/django-cotton-gallery/").status_code == 200
+
+
+class TestThemePickerOffersTenThemes:
+    def test_the_interface_page_carries_ten_distinct_themes(
+        self, client: Client
+    ) -> None:
+        """FS-009 US-2, scenario 1."""
+        html = client.get(reverse("django_cotton_gallery:index")).content.decode()
+
+        themes = re.search(r"const THEMES = \[(.*?)\]", html, re.DOTALL).group(1)
+        names = re.findall(r"'([\w-]+)'", themes)
+        assert len(names) == len(set(names)) == 10
+        assert "light" in names

@@ -416,7 +416,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "django-cotton-gallery", specifier = ">=1.0.0,<2" },
+    { name = "django-cotton-gallery", specifier = ">=1.1.0,<2" },
     { name = "mvp-shared", extras = ["dev", "test"], git = "https://github.com/django-mvp/shared.git?tag=v0.8.0" },
 ]
 

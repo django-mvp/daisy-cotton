@@ -161,8 +161,8 @@ Checked against the code at the source commit. Each item names the material abov
 
 ### Where components are found
 
-- **The fallback to `cotton/` follows django-cotton's own list of candidate paths** (the Clarification on which components are listed, and research "Which copy wins", which give the two-pass rule). `ComponentCatalog.candidate_paths` calls django-cotton's `CottonComponentNode._candidate_template_paths` when it exists, as D12 records, and uses the two-pass rule only when it does not. That method is not part of django-cotton's public API.
-- **The runtime floor is django-cotton 2.9, not 2.6** (D12: "The runtime floor stays at django-cotton 2.6"). `pyproject.toml` requires `django-cotton>=2.9` (CHANGELOG v0.3.0), so every supported version has the candidate-path list, and the two-pass branch of `candidate_paths` runs only under `tests/test_catalog.py::TestComponentCatalogWithoutTheFallback`, which removes the method.
+- **The fallback to `cotton/` follows django-cotton's own list of candidate paths** (the Clarification on which components are listed, and research "Which copy wins", which give the two-pass rule). `ComponentCatalog.candidate_paths` calls django-cotton's `CottonComponentNode._candidate_template_paths` directly and has no two-pass rule of its own. That method is not part of django-cotton's public API.
+- **The runtime floor is django-cotton 2.9, not 2.6** (D12: "The runtime floor stays at django-cotton 2.6"). `pyproject.toml` requires `django-cotton>=2.9` (CHANGELOG v0.3.0), so every supported version has the candidate-path list and `candidate_paths` calls it with no fallback.
 - **Every folder components load from is left out of the usage count** (research "Architecture", "Uses", which says each folder's `COTTON_DIR` subtree). As D13 records, `ComponentCatalog.uses` excludes the configured folder and the `cotton/` fallback (`component_dirs`).
 
 ### The list and the documentation

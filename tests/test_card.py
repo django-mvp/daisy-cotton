@@ -205,3 +205,13 @@ class TestCardModifiers:
         html = cotton_render_string("<c-card image-full>Body</c-card>")
         root = html[: html.index(">") + 1]
         assert "image-full=" not in root
+
+
+class TestCardGivenNoClass:
+    def test_it_adds_no_surface_colour_or_shadow_of_its_own(
+        self, cotton_render_string_soup
+    ):
+        """FS-005 US-1, scenario 7."""
+        card = cotton_render_string_soup("<c-card>Body</c-card>").div
+
+        assert card["class"] == ["card"]

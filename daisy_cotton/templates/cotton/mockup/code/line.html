@@ -3,5 +3,5 @@
 {# @prop text:text | description:"The line's text, shown before the default slot." #}
 {# @prop class:text | description:"Extra classes added to the line, such as a text colour." #}
 {# @slot <strong>done</strong> — Extra content shown after the text. #}
-<c-vars prefix="" text="" class />
+<c-vars prefix="" text="" class="" />
 <pre{% if prefix %} data-prefix="{{ prefix }}"{% endif %} class="{{ class }}" {{ attrs }}><code>{{ text }}{{ slot }}</code></pre>

@@ -1,9 +1,9 @@
 {# @description A row or column of steps showing progress through a process, rendered as an ordered list. Fill the default slot with steps.step components. #}
-{# @prop vertical:boolean | description:"Stack the steps in a column. Pass a breakpoint such as md to do so from that width up." #}
-{# @prop horizontal:boolean | description:"Lay the steps out in a row. Pass a breakpoint such as lg to do so from that width up, for steps that are vertical below it." #}
+{# @prop vertical:select['sm','md','lg','xl','2xl'] | description:"Stack the steps in a column from this width up. The bare attribute applies it at every width, which this select cannot set." #}
+{# @prop horizontal:select['sm','md','lg','xl','2xl'] | description:"Lay the steps out in a row from this width up, for steps that are vertical below it. The bare attribute applies it at every width, which this select cannot set." #}
 {# @prop class:text | description:"Extra classes added to the steps." #}
 {# @slot <c-steps.step text="Register" variant="primary" /><c-steps.step text="Choose plan" variant="primary" current /><c-steps.step text="Purchase" content="?" /><c-steps.step text="Receive" icon="bi bi-gift" /> — The steps, as steps.step components. #}
 {% load daisy_cotton %}
-<c-vars vertical horizontal class:merge="steps" />
+<c-vars vertical="" horizontal="" class:merge="steps" />
 <ol class="{{ class }}{% if vertical %} {% responsive vertical "steps-vertical" %}{% endif %}{% if horizontal %} {% responsive horizontal "steps-horizontal" %}{% endif %}"
     {{ attrs }}>{{ slot }}</ol>

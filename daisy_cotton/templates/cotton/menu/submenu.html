@@ -5,7 +5,7 @@
 {# @prop class:text | description:"Extra classes added to the list item." #}
 {# @slot — The group's entries, as menu.item, menu.divider and menu.submenu components. #}
 {# @slot:text Inbox <c-badge size="sm">3</c-badge> — The summary's label as markup, after the icon, in place of the text attribute: a badge beside the label, or a label wrapped in a span a collapsing sidebar hides. #}
-<c-vars text open="" icon class />
+<c-vars text="" open="" icon="" class="" />
 <li{% if class %} class="{{ class }}"{% endif %} {{ attrs }}>
   <details{% if open %} open{% endif %}>
     <summary>{% if icon %}<c-icon name="{{ icon }}" aria-hidden="true" only />{% endif %}{{ text }}</summary>

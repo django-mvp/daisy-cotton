@@ -106,6 +106,81 @@ class TestDeclaredAttributesAreRead:
         )
 
 
+# Components whose declaration is the contract an override follows
+# (docs/adr/0001-icon-is-an-extension-point.md), so it is left as written.
+DECLARES_WITHOUT_DEFAULTS_ON_PURPOSE = {"icon.html"}
+
+
+def names_without_default(cvars_body):
+    """Every name a ``<c-vars>`` tag declares with no ``=`` default."""
+    missing = []
+    end_of_previous = 0
+    for match in DECLARATION.finditer(cvars_body):
+        if match.start() < end_of_previous:
+            continue
+        end_of_previous = match.end()
+        if "=" not in match.group(0):
+            missing.append(match.group("name").lstrip(":"))
+    return missing
+
+
+class TestEveryDeclaredAttributeHasADefault:
+    """A name with no default reads the page's template context (FS-001 US-6)."""
+
+    def test_no_component_declares_a_name_without_a_default(self):
+        offenders = {}
+        for relpath in COMPONENTS:
+            if relpath in DECLARES_WITHOUT_DEFAULTS_ON_PURPOSE:
+                continue
+            body = CVARS.search((COTTON_DIR / relpath).read_text()).group("body")
+            if missing := names_without_default(body):
+                offenders[relpath] = missing
+
+        assert not offenders, (
+            "These components declare names with no default, so a page "
+            f"variable of the same name changes how they render: {offenders}"
+        )
+
+
+# The caller's markup for each component, giving none of its declared names
+# beyond what the component needs to draw.
+LEAK_CALLERS = {
+    "breadcrumbs/index.html": "<c-breadcrumbs>x</c-breadcrumbs>",
+    "breadcrumbs/item.html": '<c-breadcrumbs.item text="Home" />',
+    "dock/index.html": "<c-dock>x</c-dock>",
+    "dock/item.html": '<c-dock.item label="Home" />',
+    "footer/nav.html": "<c-footer.nav>x</c-footer.nav>",
+    "link.html": '<c-link href="/a" text="Guide" />',
+    "megamenu/index.html": '<c-megamenu id="m">x</c-megamenu>',
+    "megamenu/item.html": (
+        '<c-megamenu.item megamenu="m" key="k" text="T">x</c-megamenu.item>'
+    ),
+    "menu/index.html": "<c-menu>x</c-menu>",
+    "menu/item.html": '<c-menu.item href="/a" />',
+    "menu/submenu.html": '<c-menu.submenu text="S">x</c-menu.submenu>',
+    "menu/title.html": '<c-menu.title text="T" />',
+    "menu/divider.html": "<c-menu.divider />",
+    "mockup/code/line.html": '<c-mockup.code.line text="x" />',
+    "navbar.html": "<c-navbar>x</c-navbar>",
+    "steps/index.html": "<c-steps>x</c-steps>",
+    "steps/step.html": '<c-steps.step text="Order" />',
+    "tabs/index.html": "<c-tabs>x</c-tabs>",
+    "tabs/tab.html": '<c-tabs.tab text="One" />',
+}
+
+
+class TestPageContextDoesNotLeakIntoComponents:
+    @pytest.mark.parametrize("relpath", sorted(LEAK_CALLERS))
+    def test_a_page_variable_named_like_an_attribute_changes_nothing(
+        self, relpath, cotton_render_string
+    ):
+        body = CVARS.search((COTTON_DIR / relpath).read_text()).group("body")
+        page = {name.replace("-", "_"): "leak" for name in declared_names(body)}
+        caller = LEAK_CALLERS[relpath]
+
+        assert cotton_render_string(caller, dict(page)) == cotton_render_string(caller)
+
+
 class TestTheGuardItselfReadsDeclarations:
     def test_a_translated_default_is_one_declaration(self):
         assert declared_names(' label="{% trans "Search" %}" ') == ["label"]

@@ -305,6 +305,37 @@ class TestCottonComponentsShowText:
         assert "No template uses" in output
 
 
+class TestCottonComponentsShowUsageNotice:
+    @pytest.mark.parametrize(
+        ("fixture", "name", "start"),
+        [("rich", "rich", "Used by"), ("configured_project", "badge", "No template")],
+    )
+    def test_the_usage_line_says_dynamic_references_are_not_counted(
+        self, request, fixture, name, start
+    ):
+        """FS-010 US-2, scenarios 6 and 7."""
+        request.getfixturevalue(fixture)
+
+        line = next(
+            line for line in run("--show", name).splitlines() if line.startswith(start)
+        )
+
+        assert "dynamic" in line
+        assert "not counted" in line
+
+    def test_a_component_with_no_description_shows_a_dash_after_the_usage_line(
+        self, configured_project
+    ):
+        """FS-010 US-2, scenario 11."""
+        lines = run("--show", "badge").splitlines()
+
+        usage = next(
+            i for i, line in enumerate(lines) if line.startswith("No template")
+        )
+        assert lines[usage + 1] == ""
+        assert lines[usage + 2] == "\u2014"
+
+
 class TestCottonComponentsShowNotFound:
     def test_an_unknown_name_raises_a_command_error_naming_it(self, configured_project):
         with pytest.raises(CommandError) as caught:
