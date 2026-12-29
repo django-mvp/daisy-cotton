@@ -346,3 +346,21 @@ class TestDrawerAnnotations:
 
     def test_button_documents_class_and_the_focus_ring_condition(self, button):
         assert "class" in {p.clean_name for p in button.props}
+
+
+class TestDrawerPageExample:
+    def test_the_example_keeps_the_responsive_forms_the_gallery_controls_cannot_set(
+        self, cotton_render_string_soup
+    ):
+        """FS-004 US-1, scenario 7."""
+        drawer = AnnotationParser().parse((DRAWER_DIR / "index.html").read_text())
+        content = next(s for s in drawer.slots if s.name is None).content
+
+        soup = cotton_render_string_soup(f'<c-drawer id="d">{content}</c-drawer>')
+
+        assert soup.find(class_="divider-horizontal") is None
+        assert soup.find(class_="sm:divider-horizontal") is not None
+        join = soup.find(class_="join")
+        assert {"join-vertical", "sm:join-horizontal"} <= set(join["class"])
+        footer = soup.find("footer")
+        assert {"footer-vertical", "sm:footer-horizontal"} <= set(footer["class"])

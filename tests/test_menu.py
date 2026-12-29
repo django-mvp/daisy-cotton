@@ -4,6 +4,8 @@ Sources render through the Cotton compiler as a caller's template would, so
 attributes reach ``<c-vars>`` the way they do in a real page.
 """
 
+import pytest
+
 
 class TestMenuRoot:
     def test_bare_menu_is_a_ul_with_only_the_menu_class(
@@ -396,3 +398,17 @@ class TestMenuSubmenuIconIsolation:
         )
         assert "mine" in soup.li["class"]
         assert "mine" not in soup.summary.find("i")["class"]
+
+
+class TestMenuItemIconPosition:
+    @pytest.mark.parametrize("source", ['href="/a"', ""])
+    def test_the_icon_comes_before_the_text(self, cotton_render_string_soup, source):
+        """FS-003 US-1, scenario 3, for a link and for a button."""
+        soup = cotton_render_string_soup(
+            f'<c-menu.item {source} icon="bi bi-gear" text="Docs" />'
+        )
+
+        entry = soup.a or soup.button
+        parts = [part for part in entry.children if part.name or part.strip()]
+        assert parts[0].name == "i"
+        assert parts[1].strip() == "Docs"
