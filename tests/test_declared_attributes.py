@@ -110,6 +110,7 @@ class TestDeclaredAttributesAreRead:
 # (docs/adr/0001-icon-is-an-extension-point.md), so it is left as written.
 DECLARES_WITHOUT_DEFAULTS_ON_PURPOSE = {"icon.html"}
 
+
 def names_without_default(cvars_body):
     """Every name a ``<c-vars>`` tag declares with no ``=`` default."""
     missing = []
@@ -172,9 +173,7 @@ class TestPageContextDoesNotLeakIntoComponents:
         self, relpath, cotton_render_string
     ):
         body = CVARS.search((COTTON_DIR / relpath).read_text()).group("body")
-        page = {
-            name.replace("-", "_"): "leak" for name in declared_names(body)
-        }
+        page = {name.replace("-", "_"): "leak" for name in declared_names(body)}
         caller = LEAK_CALLERS[relpath]
 
         assert cotton_render_string(caller, dict(page)) == cotton_render_string(caller)

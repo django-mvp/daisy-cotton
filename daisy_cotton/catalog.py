@@ -12,13 +12,9 @@ from django.apps import apps
 from django.conf import settings
 from django.template import engines
 from django.template.backends.django import DjangoTemplates
+from django_cotton.templatetags._component import CottonComponentNode
 
 from daisy_cotton.annotations import AnnotationParser, ParsedComponent
-
-try:
-    from django_cotton.templatetags._component import CottonComponentNode
-except ImportError:  # pragma: no cover - django-cotton is a hard dependency
-    CottonComponentNode = None
 
 __all__ = ["Component", "ComponentCatalog", "ComponentNotFound"]
 
@@ -94,8 +90,8 @@ class ComponentCatalog:
     """Every component the project can render, found as the loaders find them.
 
     Components are searched where django-cotton looks, in its order: the
-    configured ``COTTON_DIR`` first, then, in django-cotton 2.9 and later, the
-    default ``cotton/`` folder. Each place is searched across every template
+    configured ``COTTON_DIR`` first, then the default ``cotton/`` folder where
+    django-cotton falls back to it. Each place is searched across every template
     folder in loader order before the next one.
 
     Attributes:
@@ -156,9 +152,9 @@ class ComponentCatalog:
     def candidate_paths(self, name: str) -> tuple[str, ...]:
         """Template paths a tag with this name is rendered from, best first.
 
-        Uses django-cotton's own list when the installed version has one (2.9
-        and later), so the catalog follows its fallback to ``cotton/``. Older
-        versions load the configured file, then its ``index.html``.
+        Asks django-cotton for its own list (it has one from 2.9, the lowest
+        version this package supports), so the catalog follows its fallback to
+        ``cotton/``.
 
         Args:
             name: Dotted component name as it is written in the tag.
@@ -166,12 +162,10 @@ class ComponentCatalog:
         Returns:
             Template paths in the order django-cotton tries them.
         """
-        probe = getattr(CottonComponentNode, "_candidate_template_paths", None)
-        if probe is not None:
-            paths: tuple[str, ...] = probe(name, None)
-            return paths
-        base = f"{self.cotton_dir}/{name.replace('.', '/')}"
-        return (f"{base}.html", f"{base}/index.html")
+        paths: tuple[str, ...] = CottonComponentNode._candidate_template_paths(
+            name, None
+        )
+        return paths
 
     def search(
         self, term: str = "", text: str = "", package: str = ""
