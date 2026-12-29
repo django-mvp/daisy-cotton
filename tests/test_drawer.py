@@ -312,10 +312,11 @@ class TestDrawerAnnotations:
         assert prop.required
         assert not prop.default
 
-    def test_open_is_a_toggle_that_names_the_breakpoint_form(self, drawer):
+    def test_open_is_a_select_of_breakpoints(self, drawer):
         prop = next(p for p in drawer.props if p.clean_name == "open")
 
-        assert prop.type == "boolean"
+        assert prop.type == "select"
+        assert list(prop.options) == ["sm", "md", "lg", "xl", "2xl"]
 
     def test_placement_offers_end(self, drawer):
         prop = next(p for p in drawer.props if p.clean_name == "placement")

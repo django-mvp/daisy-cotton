@@ -1,9 +1,9 @@
 {# @description A list of navigation entries, vertical by default. Fill the default slot with menu.item, menu.title, menu.divider and menu.submenu components. #}
 {# @prop size:select['xs','sm','md','lg','xl'] | description:"Size of the menu." #}
-{# @prop horizontal:boolean | description:"Lay the entries out in a row. Pass a breakpoint such as lg to do so from that width up." #}
+{# @prop horizontal:select['sm','md','lg','xl','2xl'] | description:"Lay the entries out in a row from this width up. The bare attribute applies it at every width, which this select cannot set." #}
 {# @prop paged:boolean | description:"Style the menu as a page-level list." #}
 {# @prop class:text | description:"Extra classes added to the menu." #}
-{# @slot <c-menu.title text="Docs" /><c-menu.item href="#" text="Overview" active /><c-menu.item text="Archived" disabled /><c-menu.divider /><c-menu.submenu text="More" open><c-menu.item href="#" text="Guides" /><c-menu.submenu text="Deeper" open><c-menu.item href="#" text="Reference" /></c-menu.submenu></c-menu.submenu> — The menu's entries, as menu.item, menu.title, menu.divider and menu.submenu components. #}
+{# @slot <c-menu.title text="Docs" /><c-menu.item href="#" text="Overview" active /><c-menu.item href="#" icon="bi bi-gear" aria-label="Settings" /><c-menu.item text="Archived" disabled /><c-menu.divider /><c-menu.submenu text="More" open><c-menu.item href="#" text="Guides" /><c-menu.submenu text="Deeper" open><c-menu.item href="#" text="Reference" /></c-menu.submenu></c-menu.submenu> — The menu's entries, as menu.item, menu.title, menu.divider and menu.submenu components, including an entry with only an icon, named by aria-label. #}
 {% load daisy_cotton %}
 <c-vars size="" horizontal="" paged="" class:merge="menu" />
 <ul class="{{ class }} {% variation size "menu" "xs,sm,md,lg,xl" %} {% responsive horizontal "menu-horizontal" %}{% if paged %} menu-paged{% endif %}"

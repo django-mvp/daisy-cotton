@@ -2,7 +2,7 @@
 {# @prop size:select['xs','sm','md','lg','xl'] | description:"Size of the dock." #}
 {# @prop class:text | description:"Extra classes added to the dock." #}
 {# @prop aria-label:text | description:"Accessible name of the dock. Defaults to a translated Dock." #}
-{# @slot — The dock's items, as dock.item components. #}
+{# @slot <c-dock.item icon="bi bi-house" label="Home" href="#" active /><c-dock.item icon="bi bi-search" label="Search" href="#" /><c-dock.item icon="bi bi-gear" aria-label="Settings" href="#" /> — The dock's items, as dock.item components: one active, one with an icon and a label, and one with only an icon, named by aria-label. #}
 {% load daisy_cotton i18n %}
 <c-vars size="" class:merge="dock" aria-label="" />
 <nav class="{{ class }} {% variation size "dock" "xs,sm,md,lg,xl" %}"

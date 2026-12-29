@@ -201,12 +201,13 @@ class TestFooterAnnotations:
         return AnnotationParser().parse((FOOTER_DIR / "nav.html").read_text())
 
     @pytest.mark.parametrize("name", ["horizontal", "vertical"])
-    def test_direction_props_are_toggles_that_name_the_breakpoint_form(
+    def test_direction_props_are_selects_of_breakpoints(
         self, footer_parsed, name
     ):
         prop = next(p for p in footer_parsed.props if p.clean_name == name)
 
-        assert prop.type == "boolean"
+        assert prop.type == "select"
+        assert list(prop.options) == ["sm", "md", "lg", "xl", "2xl"]
 
     def test_placement_offers_center(self, footer_parsed):
         prop = next(p for p in footer_parsed.props if p.clean_name == "placement")

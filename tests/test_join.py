@@ -160,12 +160,13 @@ class TestJoinAnnotations:
         return AnnotationParser().parse(JOIN.read_text())
 
     @pytest.mark.parametrize("name", ["horizontal", "vertical"])
-    def test_direction_props_are_toggles_that_name_the_breakpoint_form(
+    def test_direction_props_are_selects_of_breakpoints(
         self, parsed, name
     ):
         prop = next(p for p in parsed.props if p.clean_name == name)
 
-        assert prop.type == "boolean"
+        assert prop.type == "select"
+        assert list(prop.options) == ["sm", "md", "lg", "xl", "2xl"]
 
     def test_role_and_class_are_documented(self, parsed):
         props = {p.clean_name: p for p in parsed.props}
