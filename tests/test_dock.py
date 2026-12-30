@@ -212,3 +212,16 @@ class TestDockItemToggleIcon:
         ).label
         assert "mine" in label["class"]
         assert "mine" not in label.find("i")["class"]
+
+
+class TestDockItemToggleBeatsHref:
+    def test_an_item_given_both_is_the_drawer_toggle_and_not_a_link(
+        self, cotton_render_string_soup
+    ):
+        """FS-003 US-12, scenario 4."""
+        soup = cotton_render_string_soup(
+            '<c-dock.item toggle="drawer" href="/a" label="A" />'
+        )
+
+        assert soup.label["for"] == "drawer"
+        assert soup.a is None

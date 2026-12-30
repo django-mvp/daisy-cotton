@@ -1,4 +1,4 @@
-"""Tests for the <c-link> component (issue #122).
+"""Tests for the <c-link> component (FS-003 US-6, `specs/003-navigation/spec.md`).
 
 Mirrors ``test_button.py`` / ``test_class_attribute_merge.py`` conventions:
 compile through the Cotton compiler and render as a real component
@@ -141,3 +141,11 @@ class TestLinkPageContext:
     def test_page_href_does_not_give_the_link_an_href(self):
         html = render('<c-link text="Sign in" />', href="/leak")
         assert "href" not in first_tag_attrs(html, "a")
+
+
+class TestLinkContentOrder:
+    def test_the_text_comes_before_the_slot(self):
+        """FS-003 US-6, scenario 5."""
+        html = render('<c-link href="/a" text="First">Second</c-link>')
+
+        assert html.index("First") < html.index("Second")

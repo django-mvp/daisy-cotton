@@ -5,6 +5,6 @@
 {# @prop text:text | description:"The button's label." #}
 {# @prop class:text | description:"Extra classes added to the panel." #}
 {# @slot <c-menu><c-menu.item href="#" text="Overview" /><c-menu.item href="#" text="Pricing" /></c-menu> — The content of the panel the button opens. #}
-<c-vars megamenu="{% inject 'megamenu' 'id' %}" key text class />
+<c-vars megamenu="{% inject 'megamenu' 'id' %}" key="" text="" class="" />
 <button type="button" popovertarget="{{ megamenu }}-{{ key }}">{{ text }}</button>
 <div id="{{ megamenu }}-{{ key }}" popover class="{{ class }}" {{ attrs }}>{{ slot }}</div>

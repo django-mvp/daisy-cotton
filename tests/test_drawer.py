@@ -312,10 +312,11 @@ class TestDrawerAnnotations:
         assert prop.required
         assert not prop.default
 
-    def test_open_is_a_toggle_that_names_the_breakpoint_form(self, drawer):
+    def test_open_is_a_select_of_breakpoints(self, drawer):
         prop = next(p for p in drawer.props if p.clean_name == "open")
 
-        assert prop.type == "boolean"
+        assert prop.type == "select"
+        assert list(prop.options) == ["sm", "md", "lg", "xl", "2xl"]
 
     def test_placement_offers_end(self, drawer):
         prop = next(p for p in drawer.props if p.clean_name == "placement")
@@ -379,3 +380,21 @@ class TestDrawerButtonSharedId:
             '<c-drawer.button drawer="nav">Open</c-drawer.button>'
         )
         assert soup.find("label", class_="drawer-button")["for"] == "nav"
+
+
+class TestDrawerPageExample:
+    def test_the_example_keeps_the_responsive_forms_the_gallery_controls_cannot_set(
+        self, cotton_render_string_soup
+    ):
+        """FS-004 US-1, scenario 7."""
+        drawer = AnnotationParser().parse((DRAWER_DIR / "index.html").read_text())
+        content = next(s for s in drawer.slots if s.name is None).content
+
+        soup = cotton_render_string_soup(f'<c-drawer id="d">{content}</c-drawer>')
+
+        assert soup.find(class_="divider-horizontal") is None
+        assert soup.find(class_="sm:divider-horizontal") is not None
+        join = soup.find(class_="join")
+        assert {"join-vertical", "sm:join-horizontal"} <= set(join["class"])
+        footer = soup.find("footer")
+        assert {"footer-vertical", "sm:footer-horizontal"} <= set(footer["class"])

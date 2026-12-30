@@ -2,7 +2,11 @@
 alerts, carrying no role or live region of its own.
 """
 
+from pathlib import Path
+
 import pytest
+from django.contrib.messages import constants
+from django.contrib.messages.storage.base import Message
 
 
 class TestToastRoot:
@@ -106,3 +110,50 @@ class TestToastPageContextDoesNotLeak:
         div = soup.div
         assert not any("top" in cls for cls in div["class"])
         assert not any("center" in cls for cls in div["class"])
+
+
+README = Path(__file__).resolve().parent.parent / "README.md"
+
+
+def messages_example():
+    """The template the README's toast section tells a project to copy."""
+    text = README.read_text(encoding="utf-8")
+    start = text.index('<c-toast placement="top end">')
+    return text[start : text.index("</c-toast>", start) + len("</c-toast>")]
+
+
+class TestReadmeMessagesExample:
+    @pytest.fixture
+    def alerts(self, cotton_render_string_soup):
+        messages = [
+            Message(level, f"Level {level}")
+            for level in (
+                constants.DEBUG,
+                constants.INFO,
+                constants.SUCCESS,
+                constants.WARNING,
+                constants.ERROR,
+            )
+        ]
+        template = "{% load i18n %}" + messages_example()
+        soup = cotton_render_string_soup(template, {"messages": messages})
+        return soup.find_all(class_="alert")
+
+    def test_each_message_is_one_dismissible_alert(self, alerts):
+        """FS-006 US-11, scenarios 5 and 6."""
+        assert len(alerts) == 5
+        assert all(alert.find("button") for alert in alerts)
+
+    def test_the_levels_above_debug_take_their_colour_and_debug_takes_none(
+        self, alerts
+    ):
+        """FS-006 US-11, scenarios 5 and 6."""
+        classes = [set(alert["class"]) - {"alert"} for alert in alerts]
+
+        assert classes[0] == set()
+        assert classes[1:] == [
+            {"alert-info"},
+            {"alert-success"},
+            {"alert-warning"},
+            {"alert-error"},
+        ]

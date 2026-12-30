@@ -210,7 +210,7 @@ Checked against the code at the source commit. Each item names the material abov
 ### The component gallery
 
 - **Components kept in a folder now have a gallery page at their own address** (R3, "reached at `/django-cotton-gallery/<name>/index/` until a gallery release fixes the resolver"). The lock file resolves django-cotton-gallery 1.1.0 (`uv.lock`), whose `core/catalog/resolver.py` tries `<path>.html` first and then `<path>/index.html`, so `/django-cotton-gallery/menu/` opens the menu. `tests/test_gallery_links.py::TestGallerySidebarLinks::test_sidebar_link_opens_its_component` passes for `menu`, `tabs`, `dock`, `steps`, `megamenu` and `breadcrumbs` without skipping. https://github.com/django-mvp/daisy-cotton/issues/96 was closed as not planned. `pyproject.toml` still allows 1.0.0 (`django-cotton-gallery>=1.0.0,<2`), and the test keeps its skip for a release that 404s such a page.
-- **Some examples FR-008 asked for are not in the entries.** `breadcrumbs/index.html` and `dock/index.html` give their default `@slot` no example, so their previews hold no items; no entry shows an icon-only menu or dock item named by `aria-label` (Edge Cases); and the tabs entry shows a set of button tabs only, as D10 chose, with link and radio tabs left to the tab's own page (`tabs/index.html`).
+- **Some examples FR-008 asked for are not in the entries.** The tabs entry shows a set of button tabs only, as D10 chose, with link and radio tabs left to the tab's own page (`tabs/index.html`).
 
 ### Declared hyphenated names, and the breadcrumbs' accessible name
 

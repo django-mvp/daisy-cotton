@@ -229,3 +229,18 @@ class TestButtonVocabulary:
         html = render('<c-button text="Save" small />')
         assert "btn-sm" not in html
         assert re.search(r"<button[^>]*\bsmall\b[^>]*>", html)
+
+
+class TestButtonContentOrder:
+    def test_the_icon_comes_first_then_the_text_in_a_span_then_the_slot(
+        self, cotton_render_string_soup
+    ):
+        """FS-002 US-1, scenarios 3 and 5."""
+        button = cotton_render_string_soup(
+            '<c-button icon="bi bi-plus" text="Add">Rest</c-button>'
+        ).button
+
+        parts = [part for part in button.children if part.name or part.strip()]
+        assert [part.name for part in parts[:2]] == ["i", "span"]
+        assert parts[1].get_text() == "Add"
+        assert parts[2].strip() == "Rest"

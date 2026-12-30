@@ -1,6 +1,6 @@
 {# @description A sidebar drawer around the page. It shares its id with the drawer.button components inside it, so they open it without being given the id. The default slot is the page, the side slot is the sidebar, and a checkbox toggles it. In the gallery, set id to demo-drawer so the opener in the trigger opens this drawer. #}
 {# @prop id:text | required | example:"nav" | description:"Id of the drawer's toggle checkbox. A drawer.button opens the drawer through this id, and a drawer.button inside the drawer takes it from here, so it must be unique on the page." #}
-{# @prop open:boolean | description:"Keep the sidebar open beside the page. Accepts a breakpoint such as lg to keep it open from that width up." #}
+{# @prop open:select['sm','md','lg','xl','2xl'] | description:"Keep the sidebar open beside the page from this width up. The bare attribute applies it at every width, which this select cannot set." #}
 {# @prop placement:select['end'] | description:"Put the sidebar on the end side. Leave empty for the start side." #}
 {# @prop class:text | description:"Extra classes added to the drawer." #}
 {# @prop side_class:text | description:"Extra classes added to the drawer-side element that holds the overlay and the sidebar, such as is-drawer-close:overflow-visible so tooltips on a sidebar collapsed to icons are not clipped." #}

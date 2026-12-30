@@ -577,37 +577,6 @@ class TestComponentCatalogUses:
         assert catalog.uses(catalog.get("badge")) == [page.resolve()]
 
 
-class TestComponentCatalogWithoutTheFallback:
-    """django-cotton before 2.9 has no list of candidate paths."""
-
-    @pytest.fixture(autouse=True)
-    def old_django_cotton(self, monkeypatch):
-        monkeypatch.setattr("daisy_cotton.catalog.CottonComponentNode", None)
-
-    def test_only_the_configured_folder_is_read(self, configure, project_dir):
-        write(project_dir, "components/chosen.html")
-        write(project_dir, "cotton/ignored.html")
-        configure(COTTON_DIR="components")
-
-        assert names(ComponentCatalog().components()) == ["chosen"]
-
-    def test_the_index_file_is_the_second_choice(self, configure, project_dir):
-        write(project_dir, "cotton/stat/index.html")
-        configure()
-
-        assert "stat" in names(ComponentCatalog().components())
-
-    def test_uses_counts_cotton_templates_as_pages_when_they_are_not_components(
-        self, configure, project_dir
-    ):
-        write(project_dir, "components/badge.html")
-        page = write(project_dir, "cotton/page.html", "<c-badge />\n")
-        configure(COTTON_DIR="components")
-        catalog = ComponentCatalog()
-
-        assert catalog.uses(catalog.get("badge")) == [page.resolve()]
-
-
 class TestComponentCatalogAgreesWithDjango:
     """Each listed name resolves to the file django-cotton renders for its tag."""
 

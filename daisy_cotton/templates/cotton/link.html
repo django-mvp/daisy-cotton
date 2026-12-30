@@ -10,9 +10,9 @@
   Laid out to emit no whitespace around the element, with no final newline:
   see "Components used inside a sentence" in CONTRIBUTING.md.
 {% endcomment %}<c-vars href=""
-        text
-        variant
-        hover
+        text=""
+        variant=""
+        hover=""
         class:merge="link" /><a{% if href %} href="{{ href }}"{% endif %}
    class="{{ class }} {% variation variant "link" "neutral,primary,secondary,accent,info,success,warning,error" %}{% if hover %} link-hover{% endif %}"
    {{ attrs }}>{{ text }}{{ slot }}</a>

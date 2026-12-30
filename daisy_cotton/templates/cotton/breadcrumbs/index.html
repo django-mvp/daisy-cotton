@@ -2,9 +2,9 @@
 {# @prop items:text | description:"A list of dictionaries, each holding the attributes of one breadcrumbs.item (text, href, class). When given, the default slot is not shown." #}
 {# @prop class:text | description:"Extra classes added to the trail." #}
 {# @prop aria-label:text | description:"Accessible name of the trail. Defaults to a translated Breadcrumbs." #}
-{# @slot — The trail's steps, as breadcrumbs.item components. Shown when no items are passed. #}
+{# @slot <c-breadcrumbs.item text="Home" href="/" /><c-breadcrumbs.item text="Library" href="/library/" /><c-breadcrumbs.item text="Data" /> — The trail's steps, as breadcrumbs.item components: two links and a last step with no href, which is the current page. Shown when no items are passed. #}
 {% load i18n %}
-<c-vars items class:merge="breadcrumbs" aria-label />
+<c-vars items="" class:merge="breadcrumbs" aria-label="" />
 {# `only` is load-bearing: a Cotton child reads a prop it wasn't given (here `class`) from the parent, so every <li> would get the trail's class (#3). #}
 <nav class="{{ class }}"
      aria-label="{% if aria_label %}{{ aria_label }}{% else %}{% trans "Breadcrumbs" %}{% endif %}"

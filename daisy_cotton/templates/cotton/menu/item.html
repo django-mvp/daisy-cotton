@@ -8,7 +8,7 @@
 {# @prop type:select['button','submit','reset'] | description:"The button's type, for an entry without an href. With submit and a form attribute naming a form, the entry submits it." #}
 {# @prop aria-label:text | description:"Accessible name of the link or button, for an entry that shows only an icon." #}
 {# @slot — Extra content shown after the text. #}
-<c-vars text href="" active="" disabled="" icon class type="button" aria-label />
+<c-vars text="" href="" active="" disabled="" icon="" class="" type="button" aria-label="" />
 <li{% if disabled %} class="menu-disabled"{% endif %}>
   {% if href %}
     <a {% if not disabled %}href="{{ href }}"{% else %}role="link" aria-disabled="true"{% endif %}

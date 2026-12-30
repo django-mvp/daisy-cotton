@@ -244,3 +244,28 @@ class TestAvatarGroupPageContextDoesNotLeak:
         root_classes = _class_attrs_on(html, "div")
         assert len(root_classes) == 1
         assert "leaked-class" not in root_classes[0]
+
+
+class TestAvatarFrameDefaults:
+    def test_a_photo_avatar_draws_a_round_frame_of_the_default_width(
+        self, cotton_render_string_soup
+    ):
+        """FS-005 US-8, scenario 5."""
+        soup = cotton_render_string_soup('<c-avatar src="/p.jpg" />')
+
+        frame = soup.find("div", class_="avatar").find("div", recursive=False)
+        assert frame["class"] == ["w-12", "rounded-full"]
+
+    def test_an_avatar_without_a_photo_adds_the_neutral_colours(
+        self, cotton_render_string_soup
+    ):
+        """FS-005 US-8, scenario 5."""
+        soup = cotton_render_string_soup('<c-avatar placeholder="AL" />')
+
+        frame = soup.find("div", class_="avatar").find("div", recursive=False)
+        assert frame["class"] == [
+            "w-12",
+            "rounded-full",
+            "bg-neutral",
+            "text-neutral-content",
+        ]

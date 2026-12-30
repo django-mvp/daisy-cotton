@@ -1,6 +1,6 @@
 [project]
 name = "daisy-cotton"
-version = "0.4.0"
+version = "0.4.1"
 description = "Base daisyUI-styled django-cotton components: buttons, inputs, cards, alerts and the rest of an application's furniture"
 authors = [
     { name = "Samuel Jennings", email = "samuel.scott.jennings@gmail.com" },
@@ -40,11 +40,11 @@ Issues = "https://github.com/django-mvp/daisy-cotton/issues"
 dev = [
     "mvp-shared[dev,test]",
     # Dev-only: serves component source, and its URLs mount under DEBUG only.
-    "django-cotton-gallery>=1.0.0,<2",
+    "django-cotton-gallery>=1.1.0,<2",
 ]
 
 [tool.uv.sources]
-mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.7.0" }
+mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.8.0" }
 
 [build-system]
 requires = ["hatchling"]
@@ -215,6 +215,12 @@ non-mirror-paths = [
     "tests/test_gallery_links.py",
     # Reads every component template for literal colours (Article XII).
     "tests/test_semantic_palette.py",
+    # Checks conventions that every component template follows (FS-001), so
+    # no single Python module is its subject.
+    "tests/test_conventions.py",
+    # Renders the slot examples of several component entries; the subject is
+    # the gallery content of the templates, not a Python module.
+    "tests/test_gallery_examples.py",
     # Reads the source of the navigation templates for scripts; there is no
     # Python module to mirror.
     "tests/test_navigation_markup.py",

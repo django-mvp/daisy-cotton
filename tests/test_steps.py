@@ -137,3 +137,11 @@ class TestStepPageContext:
     def test_page_content_does_not_set_the_marker_text(self, cotton_render_string_soup):
         li = cotton_render_string_soup('<c-steps.step text="A" />', {"content": "x"}).li
         assert li.get("data-content") is None
+
+
+class TestStepsResponsiveVertical:
+    def test_vertical_with_a_breakpoint_is_responsive(self, cotton_render_string_soup):
+        """FS-003 US-14, scenario 1."""
+        ol = cotton_render_string_soup('<c-steps vertical="md">x</c-steps>').ol
+
+        assert "md:steps-vertical" in ol["class"]
