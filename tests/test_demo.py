@@ -104,6 +104,10 @@ class TestGalleryRoutedOnlyWithDebugOn:
         """FS-009 US-1, scenario 4."""
         assert client.get("/django-cotton-gallery/").status_code == 404
 
+    def test_the_root_url_is_not_routed(self, debug_off, client: Client) -> None:
+        """FS-009 US-1, scenario 4."""
+        assert client.get("/").status_code == 404
+
     def test_the_gallery_is_routed_with_debug_on(self, client: Client) -> None:
         assert client.get("/django-cotton-gallery/").status_code == 200
 
