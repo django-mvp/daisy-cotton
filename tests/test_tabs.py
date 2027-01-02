@@ -144,7 +144,7 @@ class TestTabButton:
 
 class TestTabRadio:
     SET = (
-        '<c-tabs><c-tabs.tab name="g" text="One" active>panel one</c-tabs.tab>'
+        '<c-tabs radio><c-tabs.tab name="g" text="One" active>panel one</c-tabs.tab>'
         '<c-tabs.tab name="g" text="Two">panel two</c-tabs.tab>'
         '<c-tabs.tab name="g" text="Three" disabled>panel three</c-tabs.tab></c-tabs>'
     )
@@ -179,8 +179,8 @@ class TestTabRadio:
         inputs = cotton_render_string_soup(self.SET).find_all("input")
         assert [i.has_attr("disabled") for i in inputs] == [False, False, True]
 
-    def test_root_keeps_the_tablist_role(self, cotton_render_string_soup):
-        assert cotton_render_string_soup(self.SET).div["role"] == "tablist"
+    def test_radio_drops_the_tablist_role(self, cotton_render_string_soup):
+        assert not cotton_render_string_soup(self.SET).div.has_attr("role")
 
     def test_class_and_attributes_reach_the_input(self, cotton_render_string_soup):
         i = cotton_render_string_soup(
@@ -200,6 +200,12 @@ class TestTabRadio:
 
 
 class TestTabsPageContext:
+    def test_page_radio_does_not_drop_the_tablist_role(
+        self, cotton_render_string_soup
+    ):
+        root = cotton_render_string_soup("<c-tabs />", context={"radio": True}).div
+        assert root["role"] == "tablist"
+
     def test_page_links_does_not_drop_the_tablist_role(self, cotton_render_string_soup):
         root = cotton_render_string_soup("<c-tabs>x</c-tabs>", {"links": True}).div
         assert root["role"] == "tablist"

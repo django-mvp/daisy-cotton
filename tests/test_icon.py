@@ -31,3 +31,14 @@ class TestIconAttributePassThrough:
         )
 
         assert soup.find("i")["aria-hidden"] == "true"
+
+
+class TestIconIgnoresThePageContext:
+    def test_a_class_in_the_page_context_does_not_reach_the_icon(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-icon name="bi bi-house" />', context={"class": "leaked"}
+        )
+
+        assert soup.find("i")["class"] == ["bi", "bi-house"]
