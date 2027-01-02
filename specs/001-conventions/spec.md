@@ -66,8 +66,6 @@ Delivered before this spec was written; described from the code in https://githu
 
 Delivered before this spec was written; described from the code in https://github.com/django-mvp/daisy-cotton/pull/201
 
-`<c-icon>` written directly on a page is left open: whether its `class` gets a default is undecided (Behaviour, "Defaults and the page's context").
-
 **Acceptance scenarios**
 
 1. **Given** a page whose template context holds a variable with the same name as an attribute the developer left out (`title`, `href`, `icon`, `text`, `class`), **When** a component renders on it, **Then** the component uses its own default and the page variable has no effect.
@@ -208,7 +206,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### Defaults and the page's context
 
 - A Cotton component renders its slot in the caller's context and cannot read its parent's attributes, so anything an item needs from its parent is given to the item (a radio tab's `name`, a megamenu item's `megamenu`).
-- A name declared in `<c-vars>` with no default reads a variable of the same name from the page's context, or from an enclosing component's, when the caller leaves it out. So every declared name has a default (`=""`, or a value such as `placement="start"`), named slots included, and a component that calls another inside its template passes what it needs and ends the call with `only` (`<c-icon name="{{ icon }}" aria-hidden="true" only />`). Nineteen templates, the navigation components and two others, still declare names with no default, and `icon.html` declares `name` and `class` with none, as `docs/adr/0001-icon-is-an-extension-point.md` quotes it (all listed in [decisions.md](decisions.md), "Where the code differs").
+- A name declared in `<c-vars>` with no default reads a variable of the same name from the page's context, or from an enclosing component's, when the caller leaves it out. So every declared name has a default (`=""`, or a value such as `placement="start"`), named slots included, and a component that calls another inside its template passes what it needs and ends the call with `only` (`<c-icon name="{{ icon }}" aria-hidden="true" only />`). Nineteen templates, the navigation components and two others, still declare names with no default, and `icon.html` declares `name` with none, since an icon without one renders nothing useful; its `class` defaults to empty, as `docs/adr/0001-icon-is-an-extension-point.md` quotes it (all listed in [decisions.md](decisions.md), "Where the code differs").
 - A value Cotton passes is a string when written literally (`value="0"`) and the Python value when bound (`:value="done"`), so a template tests a meaningful falsy value against `""`, not for truthiness.
 
 ### Every declared name is read
@@ -244,7 +242,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 ### `<c-icon>`
 
-- `icon.html` writes `<i class="{{ name }} {{ class }}" {{ attrs }}></i>`: `name` is a literal class string, and nothing is resolved (`docs/adr/0001-icon-is-an-extension-point.md`). A project that wants names resolved (an icon font, an SVG sprite, an icon package) provides its own `cotton/icon.html`, and every component that draws an icon calls `<c-icon name="…">` exactly as it would call that override.
+- `icon.html` writes `<i class="{{ name }} {{ class }}" {{ attrs }}></i>`: `name` is a literal class string, and nothing is resolved (`docs/adr/0001-icon-is-an-extension-point.md`). `class` defaults to empty, so a page's `class` never reaches the icon, and an override declares the same default. A project that wants names resolved (an icon font, an SVG sprite, an icon package) provides its own `cotton/icon.html`, and every component that draws an icon calls `<c-icon name="…">` exactly as it would call that override.
 
 ### Inline components
 
