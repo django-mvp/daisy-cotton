@@ -224,7 +224,7 @@ Checked against the code at the source commit. Each item names the material abov
 
 ### Radio tabs and the tablist role
 
-- **The accessibility run did report the violation D8 expected, and the root still carries `role="tablist"`.** The description of https://github.com/django-mvp/daisy-cotton/pull/101 records axe reporting `aria-required-children` on radio tabs and leaves it as an open question; no answer is recorded. `daisy_cotton/templates/cotton/tabs/index.html` writes `role="tablist"` unless `links` is given, so radio tabs keep it (`tests/test_tabs.py::TestTabRadio::test_root_keeps_the_tablist_role`).
+- **Radio tabs drop the tablist role, the change D8 named.** The description of https://github.com/django-mvp/daisy-cotton/pull/101 records axe reporting `aria-required-children` on radio tabs, and https://github.com/django-mvp/daisy-cotton/issues/202 decided it. Since the root cannot tell which shape its tabs take (D1), the caller gives `<c-tabs>` a `radio` attribute, alongside `links`; `daisy_cotton/templates/cotton/tabs/index.html` writes `role="tablist"` only when neither is given (`tests/test_tabs.py::TestTabRadio::test_radio_drops_the_tablist_role`).
 
 ### The dock's drawer toggle
 

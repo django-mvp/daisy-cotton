@@ -50,12 +50,12 @@ class Provided:                       # what one container shares; falsy when no
 class ComponentStack:
     def __init__(self, context): ...       # reads context["cotton_data"]["stack"]
     def find(self, name) -> Provided       # nearest enclosing provider of name, skipping the asking component
-    # private: _provides(frame), _template(frame), _resolve(frame, prop)
+    def provides(frame), template(frame), resolve(frame, prop), vars_nodes(frame)
 ```
 
 - **`find(name)`** walks the stack from the entry below the asking component (the top entry is the component whose template or `<c-vars>` is rendering) towards the root. For each entry it reads the shared names from that component's template once and keeps them on the entry under a key of this package's own (`daisy_cotton_provides`), so a container's template is looked up once per render, not once per child. The first entry that provides `name` wins. `encloses` is whether that entry sits directly below the asking component.
-- **`_template(frame)`** loads the component's template with `select_template(CottonComponentNode._candidate_template_paths(key, attrs.get("is")))`, the same candidates in the same order django-cotton renders with, cached in `context.render_context` for the render. `<c-component is="…">` resolves through the same `is` argument.
-- **`_resolve(frame, prop)`**, in this order:
+- **`template(frame)`** loads the component's template with `select_template(CottonComponentNode._candidate_template_paths(key, attrs.get("is")))`, the same candidates in the same order django-cotton renders with, cached in `context.render_context` for the render. `<c-component is="…">` resolves through the same `is` argument.
+- **`resolve(frame, prop)`**, in this order:
   1. The attribute written on the container's tag (`frame["attrs"].dict`), including an empty string.
   2. A named slot the container has already rendered (`frame["slots"]`): the fieldset's description or errors given as a slot written before the controls.
   3. Values the container recorded while its own template renders. `ProvideNode.render(context)` runs at the top of the container's template, after its `<c-vars>`, and writes the resolved value of each shared prop onto the container's stack entry (the top entry at that moment) under `daisy_cotton_values`. A component inside the container's own template reads that record. It does not search the template context, which `only` and context isolation replace.

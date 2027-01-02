@@ -7,9 +7,15 @@
 `daisy_cotton`'s `<c-icon>` component does no icon-name resolution. Its entire body is:
 
 ```html
-<c-vars name class />
+<c-vars name class="" />
 <i class="{{ name }} {{ class }}" {{ attrs }}></i>
 ```
+
+`class` defaults to empty. A name declared with no default reads a variable of the same name from
+the page's context when the caller leaves it out, so without the default a `<c-icon>` on a page
+whose context holds `class` would take that value. An override declares the same default. `name`
+has none: an icon without one renders nothing useful, and it is the one attribute a caller always
+gives.
 
 `name` is a literal CSS class string, not a semantic name looked up against an icon pack. A
 project that wants name-to-glyph resolution — an icon font, an SVG sprite system, a component

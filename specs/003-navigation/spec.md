@@ -110,8 +110,8 @@ Delivered before this spec was written; described from the code in https://githu
 1. **Given** `<c-tabs>` with `box`, `border` or `lift`, `size="lg"` and `placement="bottom"`, **When** it renders, **Then** the root `<div>` carries `tabs` with `tabs-box`, `tabs-border` or `tabs-lift`, `tabs-lg` and `tabs-bottom`; `placement="top"` gives `tabs-top`, and an unknown size or placement adds nothing.
 2. **Given** a tab with neither `href` nor `name`, **When** it renders, **Then** it is a `<button type="button" role="tab">` carrying `tab`, for a project that adds its own switching script; `active` adds `tab-active`, and `disabled` adds `tab-disabled` and the native `disabled` attribute.
 3. **Given** a tab with `href`, **When** it renders, **Then** it is an `<a href>` carrying `tab`; `active` adds `tab-active`, and `disabled` adds `tab-disabled` and drops the `href`.
-4. **Given** `<c-tabs links>` holding link tabs, **When** it renders, **Then** the root has no role. **Given** tabs without `links`, **Then** the root has `role="tablist"`.
-5. **Given** three `<c-tabs.tab name="settings" text="…">` with panel content in their slots, **When** they render, **Then** each is an `<input type="radio" name="settings">` carrying `tab`, named by its `text` through `aria-label` and followed at once by a `<div class="tab-content">` holding its slot; `active` checks that input, `disabled` disables it, and the root keeps `role="tablist"`.
+4. **Given** `<c-tabs links>` holding link tabs, **When** it renders, **Then** the root has no role. **Given** tabs with neither `links` nor `radio`, **Then** the root has `role="tablist"`.
+5. **Given** `<c-tabs radio>` holding three `<c-tabs.tab name="settings" text="…">` with panel content in their slots, **When** they render, **Then** each is an `<input type="radio" name="settings">` carrying `tab`, named by its `text` through `aria-label` and followed at once by a `<div class="tab-content">` holding its slot; `active` checks that input, `disabled` disables it, and the root has no role.
 6. **Given** `class` or another attribute on a tab, **When** it renders, **Then** it reaches the link, button or radio input.
 7. **Given** a page variable named `name`, `href`, `active` or `disabled`, **When** a button tab renders, **Then** it stays an enabled, inactive button tab.
 
@@ -239,7 +239,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### Tabs
 
 - A tab's shape follows the attributes it is given: `href` makes it a link, `name` a radio input followed by its `tab-content` panel, and neither a `<button type="button" role="tab">` carrying `aria-selected`. A radio tab needs `text`, its accessible name.
-- The row is a `role="tablist"` unless given `links`, which a row of link tabs takes, since a set of page links is navigation and not a tab list. Radio tabs keep the `tablist` role.
+- The row is a `role="tablist"` unless given `links`, which a row of link tabs takes, since a set of page links is navigation and not a tab list, or `radio`, which a row of radio tabs takes, since a `tablist` may own only tabs. Radio inputs sharing a name are already announced as a group and move with the arrow keys. The root cannot tell which shape its tabs take, so the caller says so.
 - Radio tabs switch panels through the browser's radio group and daisyUI's CSS. Button tabs do not switch anything; a project adds its own script for that.
 
 ### Dock
@@ -271,7 +271,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **An item is given what it needs from its parent**, since a Cotton component cannot read its parent's attributes: each radio tab is given its group's `name`, each megamenu item its megamenu's id and a `key`.
 - **The menu item's `class` and undeclared attributes go to its link or button**, where daisyUI's menu markup puts everything a caller configures (https://github.com/django-mvp/daisy-cotton/issues/120). Breadcrumb and step items keep theirs on the `<li>`.
 - **Script-only menu classes are not attributes**; a project passes them through `class`.
-- **A tab with no destination is a button with `role="tab"`**; link tabs drop the tablist role through `links`.
+- **A tab with no destination is a button with `role="tab"`**; link tabs drop the tablist role through `links`, radio tabs through `radio`.
 - **The navigation regions are landmarks**: navbar, breadcrumbs, dock and megamenu; the menu, tabs and steps are not.
 - **The megamenu requires an id and includes its small-screen toggle**, as daisyUI documents it.
 - **The link writes no `href` it was not given**, and the breadcrumbs and dock drop classes daisyUI does not define for them (`text-sm`, `bg-transparent backdrop-blur`, `daisy-cotton-breadcrumb-text`).

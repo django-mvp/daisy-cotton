@@ -67,6 +67,9 @@ addopts = [
     "--tb=short",
     "-ra",
 ]
+# Browser tests. CI runs them on one leg only, through the shared workflow's
+# install-playwright and browser-marker inputs; they skip without Chromium.
+markers = ["e2e: Tests that drive Chromium through Playwright"]
 filterwarnings = [
     # tests/settings.py installs the gallery directly, so silence its
     # "mounted and serving" notice.
@@ -153,6 +156,7 @@ non-mirror-paths = [
     "tests/test_text_rotate.py",
     "tests/test_countdown.py",
     "tests/test_icon.py",
+    "tests/test_keyboard.py",
     "tests/test_link.py",
     "tests/test_divider.py",
     "tests/test_join.py",

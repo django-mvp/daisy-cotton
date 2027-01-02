@@ -15,7 +15,7 @@ Delivered before this spec was written; described from the code in https://githu
 1. **Given** a checkout with its development dependencies installed, **When** a contributor opens the demo's root URL, **Then** they are redirected to the gallery's index, and the demo serves no page of its own.
 2. **Given** the demo's settings, **When** they are read, **Then** they install Django, Cotton, the gallery and the development toolchain's live reload, and no other package that supplies components, menus, icons or forms.
 3. **Given** the test settings, **When** the suite runs, **Then** the gallery is installed and reached through the demo's URLs, and no other package is needed.
-4. **Given** the demo running with `DEBUG` off, **When** a gallery URL is requested, **Then** it is not routed, because the gallery serves component source.
+4. **Given** the demo running with `DEBUG` off, **When** a gallery URL or the root URL is requested, **Then** it is not routed, because the gallery serves component source and the root URL only leads to it.
 
 ### US-2 — A contributor picks the theme every preview renders in — **delivered**
 
@@ -107,7 +107,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### The demo
 
 - The `demo/` project is a development target, never deployed. Its root URL is a redirect named `home` to `django_cotton_gallery:index`, at `/django-cotton-gallery/`, because every route the gallery defines carries that prefix (https://github.com/django-mvp/daisy-cotton/issues/98). The demo has no other page and supplies no error pages of its own.
-- `demo/urls.py` includes the gallery's URLs only when `DEBUG` is on. `demo/settings.py` sets it, lists `daisy_cotton` above `demo` in `INSTALLED_APPS` so the gallery indexes the package's components, and installs `django_browser_reload` from the shared development toolchain for live reload.
+- `demo/urls.py` includes the gallery's URLs and the `home` redirect only when `DEBUG` is on. `demo/settings.py` sets it, lists `daisy_cotton` above `demo` in `INSTALLED_APPS` so the gallery indexes the package's components, and installs `django_browser_reload` from the shared development toolchain for live reload.
 - The demo installs no package that supplies components, menus, icons or forms. Making the package name no host project, in its documents, demo and tests, is FS-001's.
 - The test settings (`tests/settings.py`) install the gallery and use the demo's URLconf, so the suite reaches the gallery's pages. The gallery's start-up notice is silenced by a warning filter in `pyproject.toml`.
 
