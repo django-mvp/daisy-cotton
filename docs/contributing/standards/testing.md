@@ -161,6 +161,19 @@ code to make a test pass.
 
 <!-- Rules that apply to this repository only. Leave empty when there are none. -->
 
+### Browser tests
+
+The components ship no script, so their keyboard support rests on native elements and daisyUI's
+CSS. A behaviour only a browser can show (a key press, focus, what axe-core reports) is tested in
+`tests/test_keyboard.py`, marked `e2e`, in Chromium through Playwright:
+
+- Install the browser once with `uv run playwright install chromium`. Without it the tests skip.
+- Run them alone with `uv run pytest -m e2e`, or leave them out with `-m "not e2e"`.
+- They download daisyUI, the Tailwind browser build and axe-core once per run, at the versions
+  pinned at the top of the module, so they need network access.
+- A new test renders its component with the `show` fixture, drives it with the keyboard, and finds
+  elements by role, label or attribute, never by what they look like.
+
 ---
 
 **Version**: 1.0.0
