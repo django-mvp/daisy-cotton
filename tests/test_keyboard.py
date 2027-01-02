@@ -31,7 +31,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import Browser, Page
+from playwright.sync_api import Browser, Page, expect
 
 pytestmark = pytest.mark.e2e
 
@@ -68,13 +68,13 @@ AXE_VIOLATIONS = """async () => {
   });
   return result.violations.map((violation) => violation.id);
 }"""
-POPOVER_OPEN = "(id) => document.getElementById(id).matches(':popover-open')"
 
 
 @pytest.fixture(scope="session")
 def assets() -> dict[str, bytes]:
     """daisyUI, the Tailwind browser build and axe-core, downloaded once."""
     return {
+        # The three URLs are the fixed https addresses above.
         url: urllib.request.urlopen(url, timeout=60).read()  # noqa: S310
         for url in (DAISYUI, TAILWIND, AXE)
     }
@@ -179,7 +179,7 @@ class TestMenu:
         page = show(self.MENU)
         press(page, "Tab", "Tab", "Tab", "Enter")
 
-        assert page.evaluate("document.querySelector('details').open")
+        expect(page.locator("details")).to_have_attribute("open", "")
         assert press(page, "Tab") == "Child"
 
     def test_a_closed_submenu_hides_its_entries_from_tab(self, show):
@@ -215,8 +215,8 @@ class TestTabs:
         page = show(self.RADIOS)
 
         assert press(page, "Tab", "ArrowRight") == "Two"
-        assert page.get_by_text("panel two").is_visible()
-        assert not page.get_by_text("panel one").is_visible()
+        expect(page.get_by_text("panel two")).to_be_visible()
+        expect(page.get_by_text("panel one")).to_be_hidden()
 
     def test_the_arrow_keys_skip_a_disabled_radio_tab(self, show):
         assert press(show(self.RADIOS), "Tab", "ArrowRight", "ArrowRight") == "One"
@@ -248,14 +248,14 @@ class TestMegamenu:
         page = show(self.MEGAMENU)
         press(page, "Tab", "Enter")
 
-        assert page.evaluate(POPOVER_OPEN, "site-products")
+        expect(page.locator("#site-products")).to_be_visible()
         assert press(page, "Tab") == "Alpha"
 
     def test_escape_closes_the_panel_and_returns_focus_to_its_item(self, show):
         page = show(self.MEGAMENU)
 
         assert press(page, "Tab", "Enter", "Tab", "Escape") == "Products"
-        assert not page.evaluate(POPOVER_OPEN, "site-products")
+        expect(page.locator("#site-products")).to_be_hidden()
 
     def test_a_focused_item_shows_a_focus_style(self, show):
         assert shows_focus(show(self.MEGAMENU), "button[popovertarget='site-products']")
@@ -274,14 +274,14 @@ class TestDropdown:
         page = show(self.DROPDOWN)
         press(page, "Tab", "Enter")
 
-        assert page.evaluate(POPOVER_OPEN, "options")
+        expect(page.locator("#options")).to_be_visible()
         assert press(page, "Tab") == "Edit"
 
     def test_escape_closes_the_panel_and_returns_focus_to_the_trigger(self, show):
         page = show(self.DROPDOWN)
 
         assert press(page, "Tab", "Enter", "Escape") == "Options"
-        assert not page.evaluate(POPOVER_OPEN, "options")
+        expect(page.locator("#options")).to_be_hidden()
 
     def test_the_closed_panel_is_not_a_tab_stop(self, show):
         assert tab_order(show(self.DROPDOWN), 2) == ["Options", None]
@@ -303,7 +303,6 @@ class TestModal:
         '<c-modal id="confirm" title="Confirm" closable><p>Body</p>'
         '<c-slot name="actions"><button type="button">Keep</button></c-slot></c-modal>'
     )
-    IS_OPEN = "document.getElementById('confirm').open"
 
     def test_opening_moves_focus_into_the_dialog(self, show):
         assert press(show(self.MODAL), "Tab", "Enter") == "Close"
@@ -318,13 +317,13 @@ class TestModal:
         page = show(self.MODAL)
 
         assert press(page, "Tab", "Enter", "Escape") == "Open"
-        assert not page.evaluate(self.IS_OPEN)
+        expect(page.locator("#confirm")).to_be_hidden()
 
     def test_the_close_button_closes_it_from_the_keyboard(self, show):
         page = show(self.MODAL)
 
         assert press(page, "Tab", "Enter", "Enter") == "Open"
-        assert not page.evaluate(self.IS_OPEN)
+        expect(page.locator("#confirm")).to_be_hidden()
 
     def test_no_accessibility_violations(self, show, axe_violations):
         page = show(self.MODAL)
@@ -342,13 +341,13 @@ class TestCollapse:
         page = show(self.COLLAPSE)
 
         assert tab_order(page, 2) == ["Details", None]
-        assert not page.get_by_role("link").is_visible()
+        expect(page.get_by_role("link")).to_be_hidden()
 
     def test_enter_opens_it_and_tab_reaches_its_content(self, show):
         page = show(self.COLLAPSE)
         press(page, "Tab", "Enter")
 
-        assert page.get_by_role("link").is_visible()
+        expect(page.get_by_role("link")).to_be_visible()
         assert press(page, "Tab") == "inside"
 
     def test_the_focused_title_shows_a_focus_outline(self, show):
@@ -375,7 +374,7 @@ class TestDrawer:
         page = show(self.DRAWER)
         press(page, "Tab", "Space")
 
-        assert page.get_by_role("link", name="Side").is_visible()
+        expect(page.get_by_role("link", name="Side")).to_be_visible()
         assert press(page, "Tab") == "Side"
 
     def test_no_accessibility_violations(self, show, axe_violations):

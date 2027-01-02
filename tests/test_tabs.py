@@ -200,9 +200,7 @@ class TestTabRadio:
 
 
 class TestTabsPageContext:
-    def test_page_radio_does_not_drop_the_tablist_role(
-        self, cotton_render_string_soup
-    ):
+    def test_page_radio_does_not_drop_the_tablist_role(self, cotton_render_string_soup):
         root = cotton_render_string_soup("<c-tabs />", context={"radio": True}).div
         assert root["role"] == "tablist"
 
