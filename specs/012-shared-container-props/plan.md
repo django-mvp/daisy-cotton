@@ -50,7 +50,7 @@ class Provided:                       # what one container shares; falsy when no
 class ComponentStack:
     def __init__(self, context): ...       # reads context["cotton_data"]["stack"]
     def find(self, name) -> Provided       # nearest enclosing provider of name, skipping the asking component
-    def provides(frame), template(frame), resolve(frame, prop), vars_nodes(frame)
+    # also: provides(frame), template(frame), resolve(frame, prop), vars_nodes(frame)
 ```
 
 - **`find(name)`** walks the stack from the entry below the asking component (the top entry is the component whose template or `<c-vars>` is rendering) towards the root. For each entry it reads the shared names from that component's template once and keeps them on the entry under a key of this package's own (`daisy_cotton_provides`), so a container's template is looked up once per render, not once per child. The first entry that provides `name` wins. `encloses` is whether that entry sits directly below the asking component.
