@@ -59,11 +59,16 @@ FOCUSED = """() => {
 }"""
 FOCUS_STYLE = """(selector) => {
   const style = getComputedStyle(document.querySelector(selector));
-  return [style.outlineStyle, style.outlineWidth, style.backgroundColor, style.boxShadow];
+  return [
+    style.outlineStyle, style.outlineWidth, style.backgroundColor, style.boxShadow,
+  ];
 }"""
 AXE_VIOLATIONS = """async () => {
   const result = await axe.run(document, {
-    runOnly: {type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]},
+    runOnly: {
+      type: "tag",
+      values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+    },
     rules: {"color-contrast": {enabled: false}},
   });
   return result.violations.map((violation) => violation.id);
@@ -298,8 +303,8 @@ class TestDropdown:
 
 class TestModal:
     MODAL = (
-        '<button type="button" onclick="document.getElementById(\'confirm\').showModal()">'
-        "Open</button>"
+        '<button type="button"'
+        " onclick=\"document.getElementById('confirm').showModal()\">Open</button>"
         '<c-modal id="confirm" title="Confirm" closable><p>Body</p>'
         '<c-slot name="actions"><button type="button">Keep</button></c-slot></c-modal>'
     )
