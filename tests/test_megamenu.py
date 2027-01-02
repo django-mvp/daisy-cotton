@@ -158,3 +158,39 @@ class TestMegamenuItem:
         assert "mine" in panel["class"]
         assert panel["data-x"] == "1"
         assert "aria-expanded" not in html
+
+
+class TestMegamenuItemSharedId:
+    def test_an_item_in_a_megamenu_uses_its_id_for_button_and_panel(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-megamenu id="site"><c-megamenu.item key="docs" text="Docs">'
+            "x</c-megamenu.item></c-megamenu>"
+        )
+        assert soup.find_all("button")[-1]["popovertarget"] == "site-docs"
+        assert soup.find("div", id="site-docs") is not None
+
+    def test_a_component_between_megamenu_and_item_does_not_matter(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-megamenu id="site"><c-card id="x"><c-megamenu.item key="docs" '
+            'text="Docs">x</c-megamenu.item></c-card></c-megamenu>'
+        )
+        assert soup.find_all("button")[-1]["popovertarget"] == "site-docs"
+
+    def test_an_items_own_megamenu_wins(self, cotton_render_string_soup):
+        soup = cotton_render_string_soup(
+            '<c-megamenu id="site"><c-megamenu.item megamenu="other" key="docs" '
+            'text="Docs">x</c-megamenu.item></c-megamenu>'
+        )
+        assert soup.find_all("button")[-1]["popovertarget"] == "other-docs"
+
+    def test_an_item_outside_a_megamenu_renders_as_today(
+        self, cotton_render_string_soup
+    ):
+        soup = cotton_render_string_soup(
+            '<c-megamenu.item megamenu="mm" key="a" text="A">x</c-megamenu.item>'
+        )
+        assert soup.find_all("button")[-1]["popovertarget"] == "mm-a"

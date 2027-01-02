@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "daisy_cotton",
+    "tests.fixtures.shared_props",
     "demo",
     "django_cotton",
     "django_cotton_gallery",

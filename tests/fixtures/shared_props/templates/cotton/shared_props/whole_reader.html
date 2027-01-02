@@ -1,0 +1,3 @@
+{% load daisy_cotton %}
+{% inject "group" as group %}
+<b data-found="{% if group %}yes{% else %}no{% endif %}" data-name="{{ group.name }}" data-encloses="{{ group.encloses }}"></b>

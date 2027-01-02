@@ -23,6 +23,22 @@ The Django project that installs daisy-cotton. It owns daisyUI, the active theme
 template. This package never reaches into any of them.
 _Avoid_: consumer, client, downstream, user.
 
+**Container**:
+A component that shares some of its props with the components inside it, such as `tabs` sharing its
+`name` with `tabs.tab`. A project component that wraps one and shares under the same name stands in
+for it.
+_Avoid_: parent, wrapper (a wrapper is a project's component round a container).
+
+**Share**:
+To declare, with `{% provide %}` in a container's template, which of its props the components inside
+it may read, under a name the container chooses.
+_Avoid_: export, publish.
+
+**Read a shared value**:
+To take one of a container's shared props with `{% inject %}`, as the default of a prop or as a
+whole. The nearest enclosing container sharing under the name is the one read.
+_Avoid_: inherit, look up.
+
 **Theme**:
 A daisyUI theme, supplied and selected by the host project. Components are built from the semantic
 palette so they follow whatever theme is active.

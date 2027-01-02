@@ -1,4 +1,4 @@
-{# @description A native multi-line text box. Its value is the slot exactly as the caller wrote it, with nothing added around it. A control still needs a c-form.label, an aria-label or an aria-labelledby for its accessible name. See the fieldset gallery entry for labelled, disabled and invalid examples. #}
+{# @description A native multi-line text box. Its value is the slot exactly as the caller wrote it, with nothing added around it. A control still needs a c-form.label, an aria-label or an aria-labelledby for its accessible name. See the fieldset gallery entry for labelled, disabled and invalid examples. Inside a form.fieldset with an id, it points aria-describedby at the fieldset's description and errors, unless given its own aria-describedby. #}
 {# @prop variant:select['neutral','primary','secondary','accent','info','success','warning','error'] | description:"Colour variant." #}
 {# @prop size:select['xs','sm','md','lg','xl'] | description:"Textarea size. daisyUI's scale, not the native rows or cols attributes." #}
 {# @prop ghost:boolean | description:"Draw the textarea with no background until focused." #}
@@ -6,6 +6,7 @@
 {# @slot Hello — The textarea's value, exactly as the caller wrote it. #}
 {% load daisy_cotton %}
 <c-vars variant="" size="" ghost="" class:merge="textarea" />
+{% inject "fieldset" as fieldset %}{% described_by fieldset as describedby %}
 {# djlint:off #}
-<textarea class="{{ class }} {% variation variant "textarea" "neutral,primary,secondary,accent,info,success,warning,error" %} {% variation size "textarea" "xs,sm,md,lg,xl" %}{% if ghost %} textarea-ghost{% endif %}" {{ attrs }}>{{ slot }}</textarea>
+<textarea class="{{ class }} {% variation variant "textarea" "neutral,primary,secondary,accent,info,success,warning,error" %} {% variation size "textarea" "xs,sm,md,lg,xl" %}{% if ghost %} textarea-ghost{% endif %}" {% if describedby and "aria-describedby" not in attrs.dict %}aria-describedby="{{ describedby }}" {% endif %}{{ attrs }}>{{ slot }}</textarea>
 {# djlint:on #}
